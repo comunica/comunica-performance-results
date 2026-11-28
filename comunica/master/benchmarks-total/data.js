@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795869743888,
+  "lastUpdate": 1795872325797,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -19207,6 +19207,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 209184.66666666672,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4d9faa8a2f0f6c8c0c390a764e2ef633b2b5e919",
+          "message": "Fix Nodes actor returning duplicate nodes and helper variables (#2055)",
+          "timestamp": "2026-11-28T14:09:34+01:00",
+          "tree_id": "89559560bf98f6265953c155025206b70c8b7cab",
+          "url": "https://github.com/comunica/comunica/commit/4d9faa8a2f0f6c8c0c390a764e2ef633b2b5e919"
+        },
+        "date": 1795872324826,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 218.6,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17950,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 33.227000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 74.201,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1532.3099999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 10938,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 216967,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 100027,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 182795.33333333334,
             "unit": "ms"
           }
         ]
