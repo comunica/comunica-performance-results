@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795879447715,
+  "lastUpdate": 1795896171042,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -137,6 +137,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 255692.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9f3ee51f97f3b19ca3162115dd86ea5f92a089b3",
+          "message": "Do not pass blank nodes to sources in bind-source joins (#2063)\n\nThis fixes SPARQL endpoint errors when intermediary results\ncontain blank nodes, as they are not allowed in VALUES blocks.",
+          "timestamp": "2026-11-28T20:38:04+01:00",
+          "tree_id": "a8d14fe46f93c6f3465d823ec7a1ffbdf6169cb4",
+          "url": "https://github.com/comunica/comunica/commit/9f3ee51f97f3b19ca3162115dd86ea5f92a089b3"
+        },
+        "date": 1795896170061,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 152.2,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 15296.999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 34.787000000000006,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 58.047,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1358.5359999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14730.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 281634,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 74195,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 208102.33333333326,
             "unit": "ms"
           }
         ]
