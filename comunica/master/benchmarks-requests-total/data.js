@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795795406007,
+  "lastUpdate": 1795869751724,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -286,6 +286,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58082,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "14288e2ff90514200ffb2debeb51d1bb20ae7aba",
+          "message": "Skip computing log data for disabled log levels (#2059)",
+          "timestamp": "2026-11-28T13:24:37+01:00",
+          "tree_id": "249147f8279fc4f84d19e84477bd96447e176a9f",
+          "url": "https://github.com/comunica/comunica/commit/14288e2ff90514200ffb2debeb51d1bb20ae7aba"
+        },
+        "date": 1795869750801,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58118,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
