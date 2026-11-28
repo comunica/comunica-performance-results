@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795869751724,
+  "lastUpdate": 1795872332678,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -322,6 +322,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58118,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4d9faa8a2f0f6c8c0c390a764e2ef633b2b5e919",
+          "message": "Fix Nodes actor returning duplicate nodes and helper variables (#2055)",
+          "timestamp": "2026-11-28T14:09:34+01:00",
+          "tree_id": "89559560bf98f6265953c155025206b70c8b7cab",
+          "url": "https://github.com/comunica/comunica/commit/4d9faa8a2f0f6c8c0c390a764e2ef633b2b5e919"
+        },
+        "date": 1795872331613,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58081,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
