@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795972879910,
+  "lastUpdate": 1795981470239,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -214,6 +214,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 4883,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a974ee02a6b117be29aad6b442bd8a1258d6bfe7",
+          "message": "Abort SPARQL requests when results are not fully consumed (#1996)",
+          "timestamp": "2026-11-29T18:59:13+01:00",
+          "tree_id": "3cdc8860dd6ddc025094073eec09543e4de5adc5",
+          "url": "https://github.com/comunica/comunica/commit/a974ee02a6b117be29aad6b442bd8a1258d6bfe7"
+        },
+        "date": 1795981469004,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 4837,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
