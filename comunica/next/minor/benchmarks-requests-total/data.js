@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795939578438,
+  "lastUpdate": 1795971347487,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -142,6 +142,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 15772,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5061287d94370a842718cd5872a4e90a9f516cf7",
+          "message": "Reuse results of identical bound operations in bind joins (#1983)\n\nThis reduces the number of (identical) HTTP requests in federated queries.",
+          "timestamp": "2026-11-29T17:32:42+01:00",
+          "tree_id": "ee690e7d85abfacef920110587dfc5289dc32969",
+          "url": "https://github.com/comunica/comunica/commit/5061287d94370a842718cd5872a4e90a9f516cf7"
+        },
+        "date": 1795971346412,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 5651,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
