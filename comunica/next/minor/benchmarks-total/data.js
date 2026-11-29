@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795971340342,
+  "lastUpdate": 1795972871660,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -344,6 +344,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 215609.66666666663,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1f66533ed4429bd32bf5601e0274ebbd54529844",
+          "message": "Set default block size of bound join to 25 (#1987)\n\nIn practise this leads to better performance than 16.",
+          "timestamp": "2026-11-29T18:03:23+01:00",
+          "tree_id": "bd44ecc1ebc032f7a37266cffb281b3efc60461b",
+          "url": "https://github.com/comunica/comunica/commit/1f66533ed4429bd32bf5601e0274ebbd54529844"
+        },
+        "date": 1795972870630,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 168.39999999999995,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 14213.333333333336,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 47.857,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 84.327,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1588.1880000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 11933,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 231031,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 44961,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 218154.00000000006,
             "unit": "ms"
           }
         ]
