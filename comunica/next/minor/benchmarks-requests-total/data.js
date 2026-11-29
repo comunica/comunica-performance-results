@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795971347487,
+  "lastUpdate": 1795972879910,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -178,6 +178,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 5651,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1f66533ed4429bd32bf5601e0274ebbd54529844",
+          "message": "Set default block size of bound join to 25 (#1987)\n\nIn practise this leads to better performance than 16.",
+          "timestamp": "2026-11-29T18:03:23+01:00",
+          "tree_id": "bd44ecc1ebc032f7a37266cffb281b3efc60461b",
+          "url": "https://github.com/comunica/comunica/commit/1f66533ed4429bd32bf5601e0274ebbd54529844"
+        },
+        "date": 1795972878791,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 4883,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
