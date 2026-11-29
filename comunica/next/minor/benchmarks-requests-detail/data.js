@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795939581656,
+  "lastUpdate": 1795971350302,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request detailed results": [
@@ -990,6 +990,264 @@ window.BENCHMARK_DATA = {
             "value": 1983,
             "unit": "requests",
             "extra": "Failed: 0/1; Requests: [1983]"
+          },
+          {
+            "name": "LargeRDFBench-File - S2",
+            "value": 39,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [39]"
+          },
+          {
+            "name": "LargeRDFBench-File - S3",
+            "value": 66,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [66]"
+          },
+          {
+            "name": "LargeRDFBench-File - S4",
+            "value": 74,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [74]"
+          },
+          {
+            "name": "LargeRDFBench-File - S5",
+            "value": 57,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [57]"
+          },
+          {
+            "name": "LargeRDFBench-File - S6",
+            "value": 58,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [58]"
+          },
+          {
+            "name": "LargeRDFBench-File - S7",
+            "value": 59,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [59]"
+          },
+          {
+            "name": "LargeRDFBench-File - S8",
+            "value": 29,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [29]"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5061287d94370a842718cd5872a4e90a9f516cf7",
+          "message": "Reuse results of identical bound operations in bind joins (#1983)\n\nThis reduces the number of (identical) HTTP requests in federated queries.",
+          "timestamp": "2026-11-29T17:32:42+01:00",
+          "tree_id": "ee690e7d85abfacef920110587dfc5289dc32969",
+          "url": "https://github.com/comunica/comunica/commit/5061287d94370a842718cd5872a4e90a9f516cf7"
+        },
+        "date": 1795971349221,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF - C1",
+            "value": 4700,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [940,940,940,940,940]"
+          },
+          {
+            "name": "WatDiv-TPF - C2",
+            "value": 10955,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [2191,2191,2191,2191,2191]"
+          },
+          {
+            "name": "WatDiv-TPF - C3",
+            "value": 102270,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [20454,20454,20454,20454,20454]"
+          },
+          {
+            "name": "WatDiv-TPF - F1",
+            "value": 215,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [43,43,43,43,43]"
+          },
+          {
+            "name": "WatDiv-TPF - F2",
+            "value": 1671,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [444,84,381,381,381]"
+          },
+          {
+            "name": "WatDiv-TPF - F3",
+            "value": 986,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [274,274,19,229,190]"
+          },
+          {
+            "name": "WatDiv-TPF - F4",
+            "value": 1498,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [305,305,296,296,296]"
+          },
+          {
+            "name": "WatDiv-TPF - F5",
+            "value": 1859,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [338,338,400,594,189]"
+          },
+          {
+            "name": "WatDiv-TPF - L1",
+            "value": 238,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [42,44,56,40,56]"
+          },
+          {
+            "name": "WatDiv-TPF - L2",
+            "value": 55,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [10,10,10,15,10]"
+          },
+          {
+            "name": "WatDiv-TPF - L3",
+            "value": 200,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [35,34,48,48,35]"
+          },
+          {
+            "name": "WatDiv-TPF - L4",
+            "value": 25,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [5,5,5,5,5]"
+          },
+          {
+            "name": "WatDiv-TPF - L5",
+            "value": 55,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [10,10,10,15,10]"
+          },
+          {
+            "name": "WatDiv-TPF - S1",
+            "value": 2963,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [410,346,1003,410,794]"
+          },
+          {
+            "name": "WatDiv-TPF - S2",
+            "value": 550,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [155,80,80,155,80]"
+          },
+          {
+            "name": "WatDiv-TPF - S3",
+            "value": 35,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [7,7,7,7,7]"
+          },
+          {
+            "name": "WatDiv-TPF - S4",
+            "value": 369,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [90,90,9,90,90]"
+          },
+          {
+            "name": "WatDiv-TPF - S5",
+            "value": 35,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [7,7,7,7,7]"
+          },
+          {
+            "name": "WatDiv-TPF - S6",
+            "value": 138,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [96,4,18,14,6]"
+          },
+          {
+            "name": "WatDiv-TPF - S7",
+            "value": 26,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [4,4,4,4,10]"
+          },
+          {
+            "name": "LargeRDFBench-File - C1",
+            "value": 459,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [459]"
+          },
+          {
+            "name": "LargeRDFBench-File - C3",
+            "value": 200,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [200]"
+          },
+          {
+            "name": "LargeRDFBench-File - C4",
+            "value": 153,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [153]"
+          },
+          {
+            "name": "LargeRDFBench-File - C5",
+            "value": 278,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [278]"
+          },
+          {
+            "name": "LargeRDFBench-File - C7",
+            "value": 357,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [357]"
+          },
+          {
+            "name": "LargeRDFBench-File - C8",
+            "value": 439,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [439]"
+          },
+          {
+            "name": "LargeRDFBench-File - C9",
+            "value": 804,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [804]"
+          },
+          {
+            "name": "LargeRDFBench-File - S10",
+            "value": 333,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [333]"
+          },
+          {
+            "name": "LargeRDFBench-File - S11",
+            "value": 76,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [76]"
+          },
+          {
+            "name": "LargeRDFBench-File - S12",
+            "value": 642,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [642]"
+          },
+          {
+            "name": "LargeRDFBench-File - S13",
+            "value": 82,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [82]"
+          },
+          {
+            "name": "LargeRDFBench-File - S14",
+            "value": 1446,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [1446]"
           },
           {
             "name": "LargeRDFBench-File - S2",
