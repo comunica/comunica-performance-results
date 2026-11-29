@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795896171042,
+  "lastUpdate": 1795939570045,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -206,6 +206,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 208102.33333333326,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1f1e5aeeae49355ef56f8598f1418d0a85ea495a",
+          "message": "Fix batched bind joins not being able to cross multiple sources (#1982)\n\nThis lead to many optimizations not taking effect.",
+          "timestamp": "2026-11-29T08:25:40+01:00",
+          "tree_id": "11e080a19a92cc65cc576a416b5a8c1d478036df",
+          "url": "https://github.com/comunica/comunica/commit/1f1e5aeeae49355ef56f8598f1418d0a85ea495a"
+        },
+        "date": 1795939568900,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 223.20000000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 14282.000000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 36.154999999999994,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 67.134,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1175.3159999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 12888,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 217951,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 40591,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 180053.6666666667,
             "unit": "ms"
           }
         ]
