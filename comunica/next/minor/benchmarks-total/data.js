@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795981462011,
+  "lastUpdate": 1796064110056,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -482,6 +482,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 221862.6666666667,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8cb60eac5e6b37b1523c61d0ed19a090239f1d6f",
+          "message": "Join bound values inside filters and BINDs to SPARQL endpoints (#1990)\n\nWhen passing bindings as VALUES to SPARQL endpoints,\nbindings would be passed in a separate outer join operation,\noutside of FILTERS and BINDs.\nSince many engines do not optimize such joins, we push the\nVALUES deeper where possible so they are executed more\nefficiently.",
+          "timestamp": "2026-11-30T19:24:07+01:00",
+          "tree_id": "843bd6a4fffbdc03eca15c0775d27a97e4d22409",
+          "url": "https://github.com/comunica/comunica/commit/8cb60eac5e6b37b1523c61d0ed19a090239f1d6f"
+        },
+        "date": 1796064108761,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 234.99999999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 24700.666666666664,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 32.569,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 68.201,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1411.2890000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 13756.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 323365,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 15078,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 190006.33333333328,
             "unit": "ms"
           }
         ]
