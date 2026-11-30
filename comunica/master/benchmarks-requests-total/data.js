@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795872332678,
+  "lastUpdate": 1796057807328,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -358,6 +358,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58081,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8426a1f2d71b84f13b449a9ede740433d4c9ab04",
+          "message": "Fix Extend reporting its bound variable as never undefined (#2066)\n\nThis could go wrong, as expression evaluation errors lead to undefs.",
+          "timestamp": "2026-11-30T17:15:49+01:00",
+          "tree_id": "ec9900faee5ab2e046171e5a42f1a712c0baec88",
+          "url": "https://github.com/comunica/comunica/commit/8426a1f2d71b84f13b449a9ede740433d4c9ab04"
+        },
+        "date": 1796057805546,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58096,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
