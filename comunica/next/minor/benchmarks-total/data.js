@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796069016184,
+  "lastUpdate": 1796246750836,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -620,6 +620,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 134108.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5cdcb2b0aeeeef7be0db5af1ab98c1ab0f9b665f",
+          "message": "Avoid flow-mode for streams within EXISTS (#2019)\n\nWe now only read the first binding, instead of eagerly starting\nthe full internal bindingsstream.",
+          "timestamp": "2026-12-02T21:02:22+01:00",
+          "tree_id": "558d5e73348d3937e40c2fe5e8b4742d6b4fa378",
+          "url": "https://github.com/comunica/comunica/commit/5cdcb2b0aeeeef7be0db5af1ab98c1ab0f9b665f"
+        },
+        "date": 1796246749523,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 159.79999999999995,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 16601.66666666666,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 44.847,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 86.14000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1212.0230000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 19029,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 206495,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 19274,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 264495.3333333333,
             "unit": "ms"
           }
         ]
