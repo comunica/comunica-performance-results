@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796057807328,
+  "lastUpdate": 1796204363670,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -394,6 +394,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58096,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "e527f011eba82e82f62e2c8c4132788e02344e7c",
+          "message": "Run the XPath test suite as spec tests (#1866)",
+          "timestamp": "2026-12-02T10:23:11+01:00",
+          "tree_id": "e2f4845ce648ebb6bbe665916a583cc0a5699841",
+          "url": "https://github.com/comunica/comunica/commit/e527f011eba82e82f62e2c8c4132788e02344e7c"
+        },
+        "date": 1796204361919,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58035,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
