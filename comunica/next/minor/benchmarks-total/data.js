@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796312865432,
+  "lastUpdate": 1796318053494,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -758,6 +758,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 155701,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "11976a1ff6344a30fa3f29244d6754f861366a83",
+          "message": "Also run LargeRDFBench with ASK and VoID in CI (#2020)",
+          "timestamp": "2026-12-03T17:23:39+01:00",
+          "tree_id": "e2e6cb019edd00b6ab7b73b20124984cca7a8f9b",
+          "url": "https://github.com/comunica/comunica/commit/11976a1ff6344a30fa3f29244d6754f861366a83"
+        },
+        "date": 1796318051937,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 174.39999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 18239,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 44.75000000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 74.04099999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1091.2040000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 11509,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 271910,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 15978,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 276503,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 20968,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 231052,
             "unit": "ms"
           }
         ]
