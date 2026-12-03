@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796204363670,
+  "lastUpdate": 1796312066207,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -430,6 +430,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58035,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "33a0302f8f3230488acc041f05426f399a80fae7",
+          "message": "Fix SPARQL sources marking unbound projected variables with canBeUndef: false (#2070)",
+          "timestamp": "2026-12-03T16:00:52+01:00",
+          "tree_id": "58dce5eb7bad6af29dbb2cbc3b276c32f72261c0",
+          "url": "https://github.com/comunica/comunica/commit/33a0302f8f3230488acc041f05426f399a80fae7"
+        },
+        "date": 1796312064843,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58070,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
