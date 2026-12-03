@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796312066207,
+  "lastUpdate": 1796326258766,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -466,6 +466,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58070,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "dc8c6895b1942c9d5e04af6923a8885afbebc3a5",
+          "message": "Mention queries with significant performance changes in PR comments (#2081)",
+          "timestamp": "2026-12-03T19:58:16+01:00",
+          "tree_id": "998e1c20bb2be77ff18f158fbc8773677ec45a9d",
+          "url": "https://github.com/comunica/comunica/commit/dc8c6895b1942c9d5e04af6923a8885afbebc3a5"
+        },
+        "date": 1796326257153,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58113,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
