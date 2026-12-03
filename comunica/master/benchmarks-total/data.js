@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796204352650,
+  "lastUpdate": 1796312053445,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -19414,6 +19414,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 187094,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "33a0302f8f3230488acc041f05426f399a80fae7",
+          "message": "Fix SPARQL sources marking unbound projected variables with canBeUndef: false (#2070)",
+          "timestamp": "2026-12-03T16:00:52+01:00",
+          "tree_id": "58dce5eb7bad6af29dbb2cbc3b276c32f72261c0",
+          "url": "https://github.com/comunica/comunica/commit/33a0302f8f3230488acc041f05426f399a80fae7"
+        },
+        "date": 1796312052044,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 172.99999999999994,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17746.333333333336,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 30.858999999999995,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 77.978,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1229.6409999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 30528,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 220675,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 63354,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 208490.99999999997,
             "unit": "ms"
           }
         ]
