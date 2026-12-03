@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796312877231,
+  "lastUpdate": 1796318063940,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -394,6 +394,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 4783,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "11976a1ff6344a30fa3f29244d6754f861366a83",
+          "message": "Also run LargeRDFBench with ASK and VoID in CI (#2020)",
+          "timestamp": "2026-12-03T17:23:39+01:00",
+          "tree_id": "e2e6cb019edd00b6ab7b73b20124984cca7a8f9b",
+          "url": "https://github.com/comunica/comunica/commit/11976a1ff6344a30fa3f29244d6754f861366a83"
+        },
+        "date": 1796318062345,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 4807,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 217958,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2661,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
