@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796394436191,
+  "lastUpdate": 1796418152208,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -19690,6 +19690,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 204445.33333333328,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2104efd52e3fe73071aa0e6db255aba69df46a82",
+          "message": "Fix isNumeric and arithmetic accepting invalid numeric lexical forms (#1976)\n\nNumeric literals were parsed with Number(), which accepts forms outside\nthe XSD lexical spaces (e.g. \"1.5\"^^xsd:integer).\n\nCloses #1973",
+          "timestamp": "2026-12-04T20:38:30+01:00",
+          "tree_id": "0f60f5db9ab23296c2deda861c7dbdff9496c600",
+          "url": "https://github.com/comunica/comunica/commit/2104efd52e3fe73071aa0e6db255aba69df46a82"
+        },
+        "date": 1796418151023,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 230.4,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 19899.000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 35.186,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 88.68099999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 988.421,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14071,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 249403,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 106337,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 158065.33333333334,
             "unit": "ms"
           }
         ]
