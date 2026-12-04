@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796390744469,
+  "lastUpdate": 1796394436191,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -19621,6 +19621,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 157763,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "434a3a352c78113fee659903891a49304cff3bc2",
+          "message": "Fix large integers and decimals being serialized in exponential notation (#2085)\n\ntoFixed falls back to exponential notation from 1e21 on, so e.g.\n\"100000000000000000000\"^^xsd:integer * 10 produced \"1e+21\"^^xsd:integer,\nand the decimal equivalent \"1e+21.0\"^^xsd:decimal, which are not valid\nlexical forms.",
+          "timestamp": "2026-12-04T14:55:44+01:00",
+          "tree_id": "81d3354f92f75a5fd3b15638b840e8cdcbcb2e58",
+          "url": "https://github.com/comunica/comunica/commit/434a3a352c78113fee659903891a49304cff3bc2"
+        },
+        "date": 1796394434779,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 200.39999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 23928.000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 31.654999999999994,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 94.70999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1169.802,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14982,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 207411,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 111006,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 204445.33333333328,
             "unit": "ms"
           }
         ]
