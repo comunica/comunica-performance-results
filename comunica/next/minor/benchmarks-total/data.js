@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796398490534,
+  "lastUpdate": 1796404222984,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -916,6 +916,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 214825.00000000006,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a9f666437ff6e4dabf675deae5596da1942f2cb0",
+          "message": "Add Filter Equality Join optimize actor (#2002)\n\nWhen join entries are implicitly joined through FILTER\nexpressions such as `FILTER(STR(?x) = STR(?y))`,\nthis optimize actor now adds explicit variables to both\njoin entries so that our join optimizers can produce better\nquery plans.",
+          "timestamp": "2026-12-04T17:52:14+01:00",
+          "tree_id": "465bc9e39cd118c8eea4b5f3f9d50aa9a4c7b802",
+          "url": "https://github.com/comunica/comunica/commit/a9f666437ff6e4dabf675deae5596da1942f2cb0"
+        },
+        "date": 1796404221260,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 222.59999999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 22663.000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 43.75399999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 99.414,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1588.864,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14021,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 217895,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 11417,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 362383,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 13824,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 158390.33333333326,
             "unit": "ms"
           }
         ]
