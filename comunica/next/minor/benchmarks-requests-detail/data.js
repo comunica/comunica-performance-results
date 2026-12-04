@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796404239209,
+  "lastUpdate": 1796415460890,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request detailed results": [
@@ -4224,6 +4224,492 @@ window.BENCHMARK_DATA = {
             "value": 755,
             "unit": "requests",
             "extra": "Failed: 0/1; Requests: [755]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S10",
+            "value": 188,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [188]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S11",
+            "value": 12,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [12]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S12",
+            "value": 382,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [382]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S13",
+            "value": 30,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [30]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S14",
+            "value": 309,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [309]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S2",
+            "value": 20,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S3",
+            "value": 20,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S4",
+            "value": 29,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [29]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S5",
+            "value": 20,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S6",
+            "value": 20,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S7",
+            "value": 24,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [24]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S8",
+            "value": 10,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [10]"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9d3e341ea576932f7ff215abf51965c3013c3617",
+          "message": "Enable cardinalityEstimateConstruction by default (#2018)\n\nWe now have empirical proof that overall federation performance\nimproves if we estimate cardinalities of non-triple-patterns\ninstead of sending COUNT queries for those more complex queries.\nSo the estimations are accurate enough.",
+          "timestamp": "2026-12-04T18:35:34+01:00",
+          "tree_id": "cb088ab98fcde1303f934da7737d8435e654518b",
+          "url": "https://github.com/comunica/comunica/commit/9d3e341ea576932f7ff215abf51965c3013c3617"
+        },
+        "date": 1796415459557,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF - C1",
+            "value": 4700,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [940,940,940,940,940]"
+          },
+          {
+            "name": "WatDiv-TPF - C2",
+            "value": 10955,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [2191,2191,2191,2191,2191]"
+          },
+          {
+            "name": "WatDiv-TPF - C3",
+            "value": 102270,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [20454,20454,20454,20454,20454]"
+          },
+          {
+            "name": "WatDiv-TPF - F1",
+            "value": 215,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [43,43,43,43,43]"
+          },
+          {
+            "name": "WatDiv-TPF - F2",
+            "value": 1671,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [444,84,381,381,381]"
+          },
+          {
+            "name": "WatDiv-TPF - F3",
+            "value": 986,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [274,274,19,229,190]"
+          },
+          {
+            "name": "WatDiv-TPF - F4",
+            "value": 1498,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [305,305,296,296,296]"
+          },
+          {
+            "name": "WatDiv-TPF - F5",
+            "value": 1859,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [338,338,400,594,189]"
+          },
+          {
+            "name": "WatDiv-TPF - L1",
+            "value": 238,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [42,44,56,40,56]"
+          },
+          {
+            "name": "WatDiv-TPF - L2",
+            "value": 55,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [10,10,10,15,10]"
+          },
+          {
+            "name": "WatDiv-TPF - L3",
+            "value": 200,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [35,34,48,48,35]"
+          },
+          {
+            "name": "WatDiv-TPF - L4",
+            "value": 25,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [5,5,5,5,5]"
+          },
+          {
+            "name": "WatDiv-TPF - L5",
+            "value": 55,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [10,10,10,15,10]"
+          },
+          {
+            "name": "WatDiv-TPF - S1",
+            "value": 2963,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [410,346,1003,410,794]"
+          },
+          {
+            "name": "WatDiv-TPF - S2",
+            "value": 550,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [155,80,80,155,80]"
+          },
+          {
+            "name": "WatDiv-TPF - S3",
+            "value": 35,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [7,7,7,7,7]"
+          },
+          {
+            "name": "WatDiv-TPF - S4",
+            "value": 369,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [90,90,9,90,90]"
+          },
+          {
+            "name": "WatDiv-TPF - S5",
+            "value": 35,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [7,7,7,7,7]"
+          },
+          {
+            "name": "WatDiv-TPF - S6",
+            "value": 138,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [96,4,18,14,6]"
+          },
+          {
+            "name": "WatDiv-TPF - S7",
+            "value": 26,
+            "unit": "requests",
+            "extra": "Failed: 0/5; Requests: [4,4,4,4,10]"
+          },
+          {
+            "name": "LargeRDFBench-File - C1",
+            "value": 424,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [424]"
+          },
+          {
+            "name": "LargeRDFBench-File - C3",
+            "value": 160,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [160]"
+          },
+          {
+            "name": "LargeRDFBench-File - C4",
+            "value": 145,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [145]"
+          },
+          {
+            "name": "LargeRDFBench-File - C5",
+            "value": 205,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [205]"
+          },
+          {
+            "name": "LargeRDFBench-File - C7",
+            "value": 349,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [349]"
+          },
+          {
+            "name": "LargeRDFBench-File - C8",
+            "value": 344,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [344]"
+          },
+          {
+            "name": "LargeRDFBench-File - C9",
+            "value": 835,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [835]"
+          },
+          {
+            "name": "LargeRDFBench-File - S10",
+            "value": 233,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [233]"
+          },
+          {
+            "name": "LargeRDFBench-File - S11",
+            "value": 74,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [74]"
+          },
+          {
+            "name": "LargeRDFBench-File - S12",
+            "value": 436,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [436]"
+          },
+          {
+            "name": "LargeRDFBench-File - S13",
+            "value": 74,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [74]"
+          },
+          {
+            "name": "LargeRDFBench-File - S14",
+            "value": 353,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [353]"
+          },
+          {
+            "name": "LargeRDFBench-File - S2",
+            "value": 38,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [38]"
+          },
+          {
+            "name": "LargeRDFBench-File - S3",
+            "value": 64,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [64]"
+          },
+          {
+            "name": "LargeRDFBench-File - S4",
+            "value": 72,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [72]"
+          },
+          {
+            "name": "LargeRDFBench-File - S5",
+            "value": 55,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [55]"
+          },
+          {
+            "name": "LargeRDFBench-File - S6",
+            "value": 54,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [54]"
+          },
+          {
+            "name": "LargeRDFBench-File - S7",
+            "value": 58,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [58]"
+          },
+          {
+            "name": "LargeRDFBench-File - S8",
+            "value": 28,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [28]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C1",
+            "value": 3863,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [3863]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C3",
+            "value": 7177,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [7177]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C4",
+            "value": 389,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [389]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C5",
+            "value": 18538,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [18538]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C7",
+            "value": 33980,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [33980]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C8",
+            "value": 17721,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [17721]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C9",
+            "value": 7267,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [7267]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S10",
+            "value": 6665,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [6665]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S11",
+            "value": 74,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [74]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S12",
+            "value": 3062,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [3062]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S13",
+            "value": 20120,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [20120]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S14",
+            "value": 4348,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [4348]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S2",
+            "value": 38,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [38]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S3",
+            "value": 3825,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [3825]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S4",
+            "value": 34051,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [34051]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S5",
+            "value": 3816,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [3816]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S6",
+            "value": 5101,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [5101]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S7",
+            "value": 48616,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [48616]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S8",
+            "value": 28,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [28]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C1",
+            "value": 357,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [357]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C3",
+            "value": 89,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [89]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C4",
+            "value": 38,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [38]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C5",
+            "value": 133,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [133]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C7",
+            "value": 146,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [146]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C8",
+            "value": 247,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [247]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C9",
+            "value": 190,
+            "unit": "requests",
+            "extra": "Failed: 0/1; Requests: [190]"
           },
           {
             "name": "LargeRDFBench-File-VoID - S10",
