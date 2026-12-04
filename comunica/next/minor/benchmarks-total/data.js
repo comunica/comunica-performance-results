@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796404222984,
+  "lastUpdate": 1796415449448,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -995,6 +995,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 158390.33333333326,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9d3e341ea576932f7ff215abf51965c3013c3617",
+          "message": "Enable cardinalityEstimateConstruction by default (#2018)\n\nWe now have empirical proof that overall federation performance\nimproves if we estimate cardinalities of non-triple-patterns\ninstead of sending COUNT queries for those more complex queries.\nSo the estimations are accurate enough.",
+          "timestamp": "2026-12-04T18:35:34+01:00",
+          "tree_id": "cb088ab98fcde1303f934da7737d8435e654518b",
+          "url": "https://github.com/comunica/comunica/commit/9d3e341ea576932f7ff215abf51965c3013c3617"
+        },
+        "date": 1796415447987,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 221.4,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 22316.000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 32.948,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 100.82400000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1015.326,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 9639.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 211565,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 9144,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 375911,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 16083,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 155629.6666666667,
             "unit": "ms"
           }
         ]
