@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796326258766,
+  "lastUpdate": 1796390756557,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -502,6 +502,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58113,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "59120d701904ce4f5ba3fb2a42ce12e58e970c70",
+          "message": "Fix blank nodes localization sometimes producing clashing labels (#2065)\n\nFor example, per-solution blank nodes in CONSTRUCT queries\nthat were localized as <label><counter> could clash when\nfor example we had _:a in solution 11 and _:a1 in solution 1.",
+          "timestamp": "2026-12-04T13:51:45+01:00",
+          "tree_id": "9ef2db8d8929df02201ca031d425a995b63b0417",
+          "url": "https://github.com/comunica/comunica/commit/59120d701904ce4f5ba3fb2a42ce12e58e970c70"
+        },
+        "date": 1796390754673,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58084,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
