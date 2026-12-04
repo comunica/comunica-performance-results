@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796326246515,
+  "lastUpdate": 1796390744469,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -19552,6 +19552,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 229587.33333333326,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "59120d701904ce4f5ba3fb2a42ce12e58e970c70",
+          "message": "Fix blank nodes localization sometimes producing clashing labels (#2065)\n\nFor example, per-solution blank nodes in CONSTRUCT queries\nthat were localized as <label><counter> could clash when\nfor example we had _:a in solution 11 and _:a1 in solution 1.",
+          "timestamp": "2026-12-04T13:51:45+01:00",
+          "tree_id": "9ef2db8d8929df02201ca031d425a995b63b0417",
+          "url": "https://github.com/comunica/comunica/commit/59120d701904ce4f5ba3fb2a42ce12e58e970c70"
+        },
+        "date": 1796390743013,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 146.79999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 18721.66666666666,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 33.751000000000005,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 104.055,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1506.923,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14488,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 251276,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 95971,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 157763,
             "unit": "ms"
           }
         ]
