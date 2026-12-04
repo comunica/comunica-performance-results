@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796394446924,
+  "lastUpdate": 1796418160006,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -574,6 +574,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 58064,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2104efd52e3fe73071aa0e6db255aba69df46a82",
+          "message": "Fix isNumeric and arithmetic accepting invalid numeric lexical forms (#1976)\n\nNumeric literals were parsed with Number(), which accepts forms outside\nthe XSD lexical spaces (e.g. \"1.5\"^^xsd:integer).\n\nCloses #1973",
+          "timestamp": "2026-12-04T20:38:30+01:00",
+          "tree_id": "0f60f5db9ab23296c2deda861c7dbdff9496c600",
+          "url": "https://github.com/comunica/comunica/commit/2104efd52e3fe73071aa0e6db255aba69df46a82"
+        },
+        "date": 1796418158517,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58077,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
