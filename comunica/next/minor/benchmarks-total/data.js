@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796318053494,
+  "lastUpdate": 1796398490534,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -837,6 +837,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 231052,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f691861630363a0affb95d993d0a4385a2a73e0d",
+          "message": "Add an optional bound join that sends optional bindings in blocks to sources (#1988)\n\nThis significantly improves the performance of OPTIONALs in federated queries.",
+          "timestamp": "2026-12-04T16:16:58+01:00",
+          "tree_id": "2ee8ff5358c2a4bc15c9c59167f05bc734c76ae7",
+          "url": "https://github.com/comunica/comunica/commit/f691861630363a0affb95d993d0a4385a2a73e0d"
+        },
+        "date": 1796398488863,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 230.99999999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 13693,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 33.01,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 96.27800000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1457.794,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 15035.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 267976,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 18614,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 393832,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 16982,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 214825.00000000006,
             "unit": "ms"
           }
         ]
