@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796415449448,
+  "lastUpdate": 1796465113645,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -1074,6 +1074,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 155629.6666666667,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8621b86ef4fd6e5aca893b62544112f83fb1937f",
+          "message": "Only pass relevant variables in bind-source joins (#2011)\n\nThe bind-source join passed all variables of its left bindings to the source,\neven if they were not necessary, which produced unnecessary overhead.",
+          "timestamp": "2026-12-05T10:17:26+01:00",
+          "tree_id": "41cbad2edcfdca18afebd8214ead8cb00a71c05a",
+          "url": "https://github.com/comunica/comunica/commit/8621b86ef4fd6e5aca893b62544112f83fb1937f"
+        },
+        "date": 1796465112509,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 145.20000000000005,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 24367.333333333336,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 54.147999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 94.241,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1565.623,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 11079.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 249758,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 13274,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 323566,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 14288,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 207631.6666666667,
             "unit": "ms"
           }
         ]
