@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796481550735,
+  "lastUpdate": 1796495390248,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -682,6 +682,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2701,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "57cffee911cec936968add07d5510c2b0fb05fa4",
+          "message": "Fix timeout of COUNT queries starting too early (#2040)\n\nThe timeout starting counting before the actual request was\nbeing sent, which for example caused things such as rate limits\nto be taken into account as well.",
+          "timestamp": "2026-12-05T19:13:26+01:00",
+          "tree_id": "dc8480e29abc740752ae3f2f6a7fb6c86c9871cd",
+          "url": "https://github.com/comunica/comunica/commit/57cffee911cec936968add07d5510c2b0fb05fa4"
+        },
+        "date": 1796495389184,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 4525,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 218625,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: [C2]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2669,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
