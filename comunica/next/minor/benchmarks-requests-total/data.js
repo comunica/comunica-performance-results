@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796495390248,
+  "lastUpdate": 1796499156512,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -730,6 +730,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2669,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3c735bd9df94e8a4899a13042b391db2ee7c3a0e",
+          "message": "Use the default engine config for the VoID mode of LargeRDFBench in CI (#2089)",
+          "timestamp": "2026-12-05T20:04:37+01:00",
+          "tree_id": "8d685ab820ddfb1d23853ba43b78e791480bfbf1",
+          "url": "https://github.com/comunica/comunica/commit/3c735bd9df94e8a4899a13042b391db2ee7c3a0e"
+        },
+        "date": 1796499155502,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 4497,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 218630,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: [C2]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2664,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
