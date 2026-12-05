@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796465113645,
+  "lastUpdate": 1796481539836,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -1153,6 +1153,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 207631.6666666667,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3b281cdc561fe223498943addd56e9a37cd3cfb4",
+          "message": "Use different variables for each batched ASK query (#2035)\n\nThis should not be necessary, but some endpoints, such as\nBeeld en Geluid (https://cat.apis.beeldengeluid.nl/sparql) will\nincorrectly correlate variables over independent EXISTS blocks.",
+          "timestamp": "2026-12-05T14:22:41+01:00",
+          "tree_id": "56eb9f2a7997037e3ec9a9ace120bafa43906143",
+          "url": "https://github.com/comunica/comunica/commit/3b281cdc561fe223498943addd56e9a37cd3cfb4"
+        },
+        "date": 1796481538602,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 229.40000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17770,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 48.41300000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 74.21399999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1157.661,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 13833.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 199812,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 10844,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 250651,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 16524,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 238335.33333333334,
             "unit": "ms"
           }
         ]
