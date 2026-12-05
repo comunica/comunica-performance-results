@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796465124742,
+  "lastUpdate": 1796481550735,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -636,6 +636,54 @@ window.BENCHMARK_DATA = {
             "value": 2262,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3b281cdc561fe223498943addd56e9a37cd3cfb4",
+          "message": "Use different variables for each batched ASK query (#2035)\n\nThis should not be necessary, but some endpoints, such as\nBeeld en Geluid (https://cat.apis.beeldengeluid.nl/sparql) will\nincorrectly correlate variables over independent EXISTS blocks.",
+          "timestamp": "2026-12-05T14:22:41+01:00",
+          "tree_id": "56eb9f2a7997037e3ec9a9ace120bafa43906143",
+          "url": "https://github.com/comunica/comunica/commit/3b281cdc561fe223498943addd56e9a37cd3cfb4"
+        },
+        "date": 1796481549501,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 4498,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 218628,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: [C2]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2701,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
           }
         ]
       }
