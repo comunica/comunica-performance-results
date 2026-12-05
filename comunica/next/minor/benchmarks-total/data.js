@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796495382535,
+  "lastUpdate": 1796499149612,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -1311,6 +1311,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 173749.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3c735bd9df94e8a4899a13042b391db2ee7c3a0e",
+          "message": "Use the default engine config for the VoID mode of LargeRDFBench in CI (#2089)",
+          "timestamp": "2026-12-05T20:04:37+01:00",
+          "tree_id": "8d685ab820ddfb1d23853ba43b78e791480bfbf1",
+          "url": "https://github.com/comunica/comunica/commit/3c735bd9df94e8a4899a13042b391db2ee7c3a0e"
+        },
+        "date": 1796499148583,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 199.39999999999995,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 19146.666666666668,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 32.045,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 89.90599999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1225.66,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 16803.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 252306,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 11754,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 303795,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 12333,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 149727,
             "unit": "ms"
           }
         ]
