@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796481539836,
+  "lastUpdate": 1796495382535,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -1232,6 +1232,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 238335.33333333334,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "57cffee911cec936968add07d5510c2b0fb05fa4",
+          "message": "Fix timeout of COUNT queries starting too early (#2040)\n\nThe timeout starting counting before the actual request was\nbeing sent, which for example caused things such as rate limits\nto be taken into account as well.",
+          "timestamp": "2026-12-05T19:13:26+01:00",
+          "tree_id": "dc8480e29abc740752ae3f2f6a7fb6c86c9871cd",
+          "url": "https://github.com/comunica/comunica/commit/57cffee911cec936968add07d5510c2b0fb05fa4"
+        },
+        "date": 1796495381444,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 221.8,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 15255.000000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 32.465999999999994,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 77.4,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1515.78,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 17168,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 200397,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 16414,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 240163,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 11191,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 173749.66666666666,
             "unit": "ms"
           }
         ]
