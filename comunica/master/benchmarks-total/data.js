@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796418152208,
+  "lastUpdate": 1796484197200,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -19759,6 +19759,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 158065.33333333334,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "096191730d95f43a9d77c4cbc763756152e6f668",
+          "message": "Reduce macOS runner usage for PRs (#2088)\n\nGitHub limits their use, which delays CI workflows from\nstarting when we have many parallel PRs.",
+          "timestamp": "2026-12-05T15:58:34+01:00",
+          "tree_id": "9dd185698feb26e259ff9e0dcd0ebd9455fb378d",
+          "url": "https://github.com/comunica/comunica/commit/096191730d95f43a9d77c4cbc763756152e6f668"
+        },
+        "date": 1796484196108,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 132.6,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 25032,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 46.61899999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 75.874,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 941.382,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 11212.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 159930,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 115991,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 148949.33333333334,
             "unit": "ms"
           }
         ]
