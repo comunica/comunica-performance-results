@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796499156512,
+  "lastUpdate": 1796542519976,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -778,6 +778,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2664,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "152995c9c059161da241cd4d9da7186980129c67",
+          "message": "Fix optional bind-source join not handling OPTIONAL over multiple sources (#2041)\n\nThis now mirrors our normal bind-source join actor more closely.",
+          "timestamp": "2026-12-06T07:55:25+01:00",
+          "tree_id": "6cbbf97469b604a439db9ff2cbf38a018aa0cc7b",
+          "url": "https://github.com/comunica/comunica/commit/152995c9c059161da241cd4d9da7186980129c67"
+        },
+        "date": 1796542518988,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3826,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12068,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2531,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
