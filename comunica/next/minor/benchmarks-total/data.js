@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796542513248,
+  "lastUpdate": 1796556836559,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -1469,6 +1469,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 190055.33333333326,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b9788352e1d03f36675a3e13e636c453ed2e8c4a",
+          "message": "Fix HTTP timeouts keeping process alive after responses are done (#2094)",
+          "timestamp": "2026-12-06T11:08:04+01:00",
+          "tree_id": "9a8b8d4ba9a274d0b97deca8cd5e44e5e793fb08",
+          "url": "https://github.com/comunica/comunica/commit/b9788352e1d03f36675a3e13e636c453ed2e8c4a"
+        },
+        "date": 1796556835500,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 148.00000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 18948.66666666667,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 45.952000000000005,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 75.012,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1559.491,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 11735.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 262660,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 11429,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 13706,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 13082,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 147797.33333333337,
             "unit": "ms"
           }
         ]
