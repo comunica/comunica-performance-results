@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796647005228,
+  "lastUpdate": 1796652813707,
   "repoUrl": "https://github.com/comunica/traqula",
   "entries": {
     "Benchmarks": [
@@ -323,6 +323,330 @@ window.BENCHMARK_DATA = {
             "name": "SPARQL 1.2 parser > construct parser",
             "value": 14.388307985714215,
             "range": "±3.4%",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d0a13c3bc9a06c026ef20c471c8f38cbea6430e4",
+          "message": "Add performance benchmarks badge to README (#269)",
+          "timestamp": "2026-12-07T14:53:50+01:00",
+          "tree_id": "a2a508db8ff22246c3b27665c04e2fdb9860dc1f",
+          "url": "https://github.com/comunica/traqula/commit/d0a13c3bc9a06c026ef20c471c8f38cbea6430e4"
+        },
+        "date": 1796652812400,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra ldbc-snb-interactive/v1",
+            "value": 3.777248573584913,
+            "range": "±3.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst ldbc-snb-interactive/v1",
+            "value": 5.118626112244901,
+            "range": "±2.8%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra sib-examples/v1",
+            "value": 23.357240093023222,
+            "range": "±4.3%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst sib-examples/v1",
+            "value": 29.934326470588342,
+            "range": "±1.6%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra traqula-problematic/v1",
+            "value": 2.966032171597575,
+            "range": "±1.6%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst traqula-problematic/v1",
+            "value": 0.8421197348484912,
+            "range": "±6.8%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra wikidata-logs/v1",
+            "value": 31.876240874999894,
+            "range": "±2.2%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst wikidata-logs/v1",
+            "value": 57.50875772222207,
+            "range": "±1.3%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra ldbc-snb-interactive/v1",
+            "value": 4.116384254098369,
+            "range": "±3.7%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst ldbc-snb-interactive/v1",
+            "value": 5.332486005319163,
+            "range": "±2.7%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra sib-examples/v1",
+            "value": 24.849222243902425,
+            "range": "±4.0%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst sib-examples/v1",
+            "value": 32.46871712903219,
+            "range": "±2.3%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra traqula-problematic/v1",
+            "value": 3.2594130162866226,
+            "range": "±0.9%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst traqula-problematic/v1",
+            "value": 1.1217929024663802,
+            "range": "±6.7%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra wikidata-logs/v1",
+            "value": 33.59731673333348,
+            "range": "±1.7%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst wikidata-logs/v1",
+            "value": 60.62082882352917,
+            "range": "±1.1%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate ldbc-snb-interactive/v1",
+            "value": 6.259902956249995,
+            "range": "±4.1%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate ldbc-snb-interactive/v1 with source tracking",
+            "value": 3.7741565094339764,
+            "range": "±2.0%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate sib-examples/v1",
+            "value": 35.92323778571431,
+            "range": "±2.3%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate sib-examples/v1 with source tracking",
+            "value": 24.761766804877947,
+            "range": "±1.1%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate traqula-problematic/v1",
+            "value": 7.617492492424217,
+            "range": "±0.8%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate traqula-problematic/v1 with source tracking",
+            "value": 5.135070379487148,
+            "range": "±0.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate wikidata-logs/v1",
+            "value": 53.23060721052637,
+            "range": "±0.5%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate wikidata-logs/v1 with source tracking",
+            "value": 38.27562155555555,
+            "range": "±0.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate ldbc-snb-interactive/v1",
+            "value": 6.5098659155844265,
+            "range": "±4.0%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate ldbc-snb-interactive/v1 with source tracking",
+            "value": 4.295447746781122,
+            "range": "±1.9%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate sib-examples/v1",
+            "value": 40.301752999999955,
+            "range": "±2.6%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate sib-examples/v1 with source tracking",
+            "value": 28.595363314285635,
+            "range": "±1.0%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate traqula-problematic/v1",
+            "value": 8.91618382300887,
+            "range": "±0.3%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate traqula-problematic/v1 with source tracking",
+            "value": 6.472477825806451,
+            "range": "±0.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate wikidata-logs/v1",
+            "value": 55.80513405555515,
+            "range": "±0.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate wikidata-logs/v1 with source tracking",
+            "value": 41.48665331999997,
+            "range": "±0.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse ldbc-snb-interactive/v1",
+            "value": 8.621558681034479,
+            "range": "±4.9%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse ldbc-snb-interactive/v1 with source tracking",
+            "value": 10.729058872340422,
+            "range": "±4.5%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse sib-examples/v1",
+            "value": 49.08189414285709,
+            "range": "±1.9%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse sib-examples/v1 with source tracking",
+            "value": 55.27524284210521,
+            "range": "±0.6%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse traqula-problematic/v1",
+            "value": 5.610784921787742,
+            "range": "±0.6%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse traqula-problematic/v1 with source tracking",
+            "value": 6.75216226174496,
+            "range": "±0.7%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse wikidata-logs/v1",
+            "value": 77.06727269230788,
+            "range": "±0.8%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse wikidata-logs/v1 with source tracking",
+            "value": 91.13774772727282,
+            "range": "±1.6%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.1 parser > construct parser",
+            "value": 20.678856387755314,
+            "range": "±4.8%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse ldbc-snb-interactive/v1",
+            "value": 9.830216431372548,
+            "range": "±4.8%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse ldbc-snb-interactive/v1 with source tracking",
+            "value": 11.994171797619044,
+            "range": "±4.3%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse sib-examples/v1",
+            "value": 54.52974763157901,
+            "range": "±3.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse sib-examples/v1 with source tracking",
+            "value": 60.28354364705876,
+            "range": "±1.2%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse traqula-problematic/v1",
+            "value": 6.567207797385623,
+            "range": "±0.6%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse traqula-problematic/v1 with source tracking",
+            "value": 7.86602789843748,
+            "range": "±0.7%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse wikidata-logs/v1",
+            "value": 86.86495841666708,
+            "range": "±1.4%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse wikidata-logs/v1 with source tracking",
+            "value": 98.90261700000006,
+            "range": "±1.0%",
+            "unit": "ms"
+          },
+          {
+            "name": "SPARQL 1.2 parser > construct parser",
+            "value": 24.30757171428567,
+            "range": "±4.5%",
             "unit": "ms"
           }
         ]
