@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796662136254,
+  "lastUpdate": 1796667438511,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -1864,6 +1864,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 146402.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "95c4dd5d7610b355d523f3a9c99bea8947761514",
+          "message": "Improve join selectivity accuracy by counting per-source copies of a pattern once (#2106)",
+          "timestamp": "2026-12-07T18:58:58+01:00",
+          "tree_id": "d11dfb6e71c06220a3eeda48ffcf14aba99c7aa7",
+          "url": "https://github.com/comunica/comunica/commit/95c4dd5d7610b355d523f3a9c99bea8947761514"
+        },
+        "date": 1796667436662,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 185.40000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 18170.999999999993,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 43.072,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 106.20299999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1255.0680000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 10989.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 276110,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 15170,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 15464,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 9992,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 224517.33333333334,
             "unit": "ms"
           }
         ]
