@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796806028290,
+  "lastUpdate": 1796811607405,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -2259,6 +2259,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 253641.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "48c20812d4565c29b9ce63ab4c8870d41a96af20",
+          "message": "Support distinct over more than 2^23 solutions using big-collections (#2062)",
+          "timestamp": "2026-12-09T11:00:47+01:00",
+          "tree_id": "549fe6a61755e186c90921c452efcaa536c31d74",
+          "url": "https://github.com/comunica/comunica/commit/48c20812d4565c29b9ce63ab4c8870d41a96af20"
+        },
+        "date": 1796811606154,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 200.19999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 22820.999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 43.08,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 89.337,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 988.752,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 15335.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 208392,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 13782,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 21452,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 14415,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 223026.6666666667,
             "unit": "ms"
           }
         ]
