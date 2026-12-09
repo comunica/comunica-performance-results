@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796801283563,
+  "lastUpdate": 1796806036881,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1258,6 +1258,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2562,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1b530980728f11462d012e5e441c1cd514ee112f",
+          "message": "Page results of SPARQL endpoints that silently limit their results (#2037)\n\nSome endpoints silently return at most a fixed number of results per\nquery, such as 10,000, which we now detect and page over using OFFSETs.\n\nRelated to #606",
+          "timestamp": "2026-12-09T09:26:46+01:00",
+          "tree_id": "cd1f9376af14bff6ddc5c938b6af08a9b6788e57",
+          "url": "https://github.com/comunica/comunica/commit/1b530980728f11462d012e5e441c1cd514ee112f"
+        },
+        "date": 1796806035688,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3819,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12137,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2574,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
