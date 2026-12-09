@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796754019022,
+  "lastUpdate": 1796801283563,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1210,6 +1210,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2531,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "eee830a6d648949fbcf7ea3d51f4c1e969206560",
+          "message": "Update asynciterator to 3.12.0 and asyncjoin to 2.1.0 (#2117)",
+          "timestamp": "2026-12-09T08:08:39+01:00",
+          "tree_id": "4ae38e0793b7b85fd9de6d7d68985ede2ee1f4b7",
+          "url": "https://github.com/comunica/comunica/commit/eee830a6d648949fbcf7ea3d51f4c1e969206560"
+        },
+        "date": 1796801282361,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3844,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12146,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2562,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
