@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796754007778,
+  "lastUpdate": 1796801275042,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -2101,6 +2101,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 157204.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "eee830a6d648949fbcf7ea3d51f4c1e969206560",
+          "message": "Update asynciterator to 3.12.0 and asyncjoin to 2.1.0 (#2117)",
+          "timestamp": "2026-12-09T08:08:39+01:00",
+          "tree_id": "4ae38e0793b7b85fd9de6d7d68985ede2ee1f4b7",
+          "url": "https://github.com/comunica/comunica/commit/eee830a6d648949fbcf7ea3d51f4c1e969206560"
+        },
+        "date": 1796801273777,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 147.4,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 20204.00000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 51.251999999999995,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 64.60799999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1357.1719999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 17256.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 276596,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 7737,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 19228,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 13877,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 229284,
             "unit": "ms"
           }
         ]
