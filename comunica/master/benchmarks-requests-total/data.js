@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796800458197,
+  "lastUpdate": 1796928053942,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -682,6 +682,42 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File",
             "value": 62275,
+            "unit": "requests",
+            "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a3fa0a9d0e538a34f171cb9b15bad806180045aa",
+          "message": "Fix triple term patterns not supported in variable-length property path endpoints (#2124)\n\nPaths like `?s :p+ <<( ?x :p ?y )>>` considered the triple term\nas a constant, so its inner variables were not bound to.",
+          "timestamp": "2026-12-10T19:03:31+01:00",
+          "tree_id": "48968b0a42279ffb39c96c9c9fbf64d61bda58d5",
+          "url": "https://github.com/comunica/comunica/commit/a3fa0a9d0e538a34f171cb9b15bad806180045aa"
+        },
+        "date": 1796928052195,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 58048,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
           }
