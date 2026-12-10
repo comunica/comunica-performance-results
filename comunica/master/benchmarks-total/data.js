@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796800450608,
+  "lastUpdate": 1796928043559,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -19897,6 +19897,75 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 216822.33333333334,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a3fa0a9d0e538a34f171cb9b15bad806180045aa",
+          "message": "Fix triple term patterns not supported in variable-length property path endpoints (#2124)\n\nPaths like `?s :p+ <<( ?x :p ?y )>>` considered the triple term\nas a constant, so its inner variables were not bound to.",
+          "timestamp": "2026-12-10T19:03:31+01:00",
+          "tree_id": "48968b0a42279ffb39c96c9c9fbf64d61bda58d5",
+          "url": "https://github.com/comunica/comunica/commit/a3fa0a9d0e538a34f171cb9b15bad806180045aa"
+        },
+        "date": 1796928042093,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 226.6,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17040.33333333333,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 43.849,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 63.416000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1484.797,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14544,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 206257,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 107856,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 150305.66666666666,
             "unit": "ms"
           }
         ]
