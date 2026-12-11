@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796995563198,
+  "lastUpdate": 1796997475698,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -20124,6 +20124,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 154471.33333333337,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ac2c3565a014d47ac7cab0d77b292d9027c40169",
+          "message": "Emphasize performance and use rdf-stores in READMEs (#2129)",
+          "timestamp": "2026-12-11T14:41:05+01:00",
+          "tree_id": "d8f82e8cbcc87695d5067fea42fd19e7cafe011f",
+          "url": "https://github.com/comunica/comunica/commit/ac2c3565a014d47ac7cab0d77b292d9027c40169"
+        },
+        "date": 1796997474337,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 199.99999999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 23954.333333333336,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 49.992000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 78.067,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1298.718,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14337.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 241543,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 14869,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12851,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 13824,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 151497.00000000003,
             "unit": "ms"
           }
         ]
