@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796928053942,
+  "lastUpdate": 1796983632025,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -720,6 +720,54 @@ window.BENCHMARK_DATA = {
             "value": 58048,
             "unit": "requests",
             "extra": "Queries: 19; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ruben.taelman@ugent.be",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "ruben.taelman@ugent.be",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "distinct": true,
+          "id": "842c8c639e4c79f7747ce36565365f315516fbfa",
+          "message": "Merge remote-tracking branch 'origin/next/minor'",
+          "timestamp": "2026-12-11T10:43:53+01:00",
+          "tree_id": "30e2f5c18d83bf381eb2ed08efdc14113ca15778",
+          "url": "https://github.com/comunica/comunica/commit/842c8c639e4c79f7747ce36565365f315516fbfa"
+        },
+        "date": 1796983630343,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3816,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12170,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2568,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
           }
         ]
       }
