@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796811607405,
+  "lastUpdate": 1796978685841,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -2338,6 +2338,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 223026.6666666667,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f0d37c8356a1d1d9d39eedc1a9fc01fca8949dff",
+          "message": "Make compact binding strings unambiguous (#2122)\n\nbindingsToCompactString concatenated term strings without separators\nwhich could cause clashes.",
+          "timestamp": "2026-12-11T09:30:21+01:00",
+          "tree_id": "1530e7e370ba2ec00768da7906300483c137b994",
+          "url": "https://github.com/comunica/comunica/commit/f0d37c8356a1d1d9d39eedc1a9fc01fca8949dff"
+        },
+        "date": 1796978684486,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 190.00000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 22841,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 46.758,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 71.871,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1282.5549999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 17371.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 232323,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 10761,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 16749,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 11713,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 147092.66666666666,
             "unit": "ms"
           }
         ]
