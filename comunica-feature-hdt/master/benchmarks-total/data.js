@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795835925714,
+  "lastUpdate": 1797032427643,
   "repoUrl": "https://github.com/comunica/comunica-feature-hdt",
   "entries": {
     "Benchmarks total results": [
@@ -3095,6 +3095,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "BSBM-HDT-10k",
             "value": 903.683,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "5e39a79ec6dbb7bee8c6c05e2f16ef7456ddf99a",
+          "message": "Update Comunica monorepo packages to ^5.6.0",
+          "timestamp": "2026-12-11T15:52:53Z",
+          "tree_id": "fa520d235a56e8203cfe4fc7948237174db4c441",
+          "url": "https://github.com/comunica/comunica-feature-hdt/commit/5e39a79ec6dbb7bee8c6c05e2f16ef7456ddf99a"
+        },
+        "date": 1797032426448,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-HDT",
+            "value": 620,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 10705.000000000005,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT",
+            "value": 120.29999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 816.564,
             "unit": "ms"
           }
         ]
