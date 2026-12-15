@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797255068306,
+  "lastUpdate": 1797327233235,
   "repoUrl": "https://github.com/comunica/traqula",
   "entries": {
     "Benchmarks": [
@@ -4114,6 +4114,380 @@ window.BENCHMARK_DATA = {
             "range": "±8.9%",
             "unit": "ratio to reference",
             "extra": "Current: 17 ms ±4.3%, 1.5.0: 16.1 ms ±4.6%\nMachine: AMD EPYC 9V45 96-Core Processor"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "15f059db7846cd03955f3f159a5feda65e80e79f",
+          "message": "Translate empty unions and reject empty paths in toAst (#283)\n\n* Translate empty unions to an empty VALUES and reject empty paths in toAst\n\nA union without inputs has no solutions, so toAst now writes it as VALUES () {} instead of crashing.\nAlt and seq paths without inputs have no SPARQL syntax, so toAst throws a clear error for them.\nalgToSparql now reports why a query failed to translate instead of the update fallback's error.\n\n* Guard empty paths in their own rules and keep both errors in algToSparql\n\nMove the empty alt and seq check into translateAlgAlt and translateAlgSeq, so patching either rule reaches it.\nThrow an AggregateError when an operation fails as both a query and an update, so neither error is lost.\nShare one generateFromAlgebra helper across the extra coverage tests.\n\n* Reject empty negated property sets and reset the context before the update fallback in toAst\n\nThrow a clear error for negated property sets without IRIs, also under an inverse path.\nReset the context after a failed query translation so the update translation starts clean.\nInclude the inner error messages in the AggregateError message.\n\n* Test empty unions with static fixtures and prefer statics over extra coverage tests\n\nMove the empty union cases to sparql-1.1-algebra-only fixtures, so both engines run them and check their round-trip.\nNote at the top of each engine's extra coverage tests that static fixtures are preferred.",
+          "timestamp": "2026-12-15T10:25:46+01:00",
+          "tree_id": "6bf095284091310a593c6124ee4fb24753533887",
+          "url": "https://github.com/comunica/traqula/commit/15f059db7846cd03955f3f159a5feda65e80e79f"
+        },
+        "date": 1797327231047,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.4759670320555066,
+            "range": "±6.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.24 ms ±3.4%, 1.5.0: 2.61 ms ±3.0%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.4232940128111171,
+            "range": "±7.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.34 ms ±4.0%, 1.5.0: 3.17 ms ±3.0%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra sib-examples/v1 vs 1.5.0",
+            "value": 0.533578199570733,
+            "range": "±5.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 8.16 ms ±4.1%, 1.5.0: 15.3 ms ±1.4%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst sib-examples/v1 vs 1.5.0",
+            "value": 0.37339433509847497,
+            "range": "±6.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.25 ms ±4.6%, 1.5.0: 19.4 ms ±2.2%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra traqula-problematic/v1 vs 1.5.0",
+            "value": 0.47893400144714415,
+            "range": "±1.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.12 ms ±1.0%, 1.5.0: 2.34 ms ±0.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst traqula-problematic/v1 vs 1.5.0",
+            "value": 0.5883859479824403,
+            "range": "±15.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.474 ms ±9.6%, 1.5.0: 0.806 ms ±5.9%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra wikidata-logs/v1 vs 1.5.0",
+            "value": 0.40567573451143446,
+            "range": "±8.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 9.22 ms ±3.6%, 1.5.0: 22.7 ms ±4.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst wikidata-logs/v1 vs 1.5.0",
+            "value": 0.3347609823048331,
+            "range": "±5.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 12.5 ms ±3.9%, 1.5.0: 37.4 ms ±1.1%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.2825692233074775,
+            "range": "±4.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.24 ms ±1.6%, 1.5.0: 4.39 ms ±2.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 0.22379929040113555,
+            "range": "±2.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.666 ms ±1.0%, 1.5.0: 2.97 ms ±1.6%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate sib-examples/v1 vs 1.5.0",
+            "value": 0.29391104652417666,
+            "range": "±3.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.57 ms ±1.2%, 1.5.0: 25.7 ms ±2.3%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 0.2424893501462094,
+            "range": "±1.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.52 ms ±0.6%, 1.5.0: 18.7 ms ±0.5%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate traqula-problematic/v1 vs 1.5.0",
+            "value": 0.26227375594333435,
+            "range": "±1.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.54 ms ±0.8%, 1.5.0: 5.89 ms ±0.5%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 0.19219679284922842,
+            "range": "±0.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.863 ms ±0.4%, 1.5.0: 4.49 ms ±0.5%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate wikidata-logs/v1 vs 1.5.0",
+            "value": 0.2834497512600151,
+            "range": "±1.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 10.7 ms ±0.9%, 1.5.0: 37.7 ms ±0.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 0.2318504673270265,
+            "range": "±1.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.4 ms ±1.0%, 1.5.0: 27.6 ms ±0.9%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.2886419906419269,
+            "range": "±4.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.21 ms ±1.6%, 1.5.0: 4.21 ms ±2.6%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 0.22552217561973548,
+            "range": "±2.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.613 ms ±1.0%, 1.5.0: 2.72 ms ±1.4%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate sib-examples/v1 vs 1.5.0",
+            "value": 0.28675578499522303,
+            "range": "±3.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.1 ms ±1.1%, 1.5.0: 24.8 ms ±2.5%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 0.2369605915493285,
+            "range": "±1.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.1 ms ±0.6%, 1.5.0: 17.3 ms ±0.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate traqula-problematic/v1 vs 1.5.0",
+            "value": 0.2682421176065533,
+            "range": "±1.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.43 ms ±0.4%, 1.5.0: 5.32 ms ±0.6%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 0.19752920875330038,
+            "range": "±1.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.758 ms ±0.5%, 1.5.0: 3.84 ms ±0.4%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate wikidata-logs/v1 vs 1.5.0",
+            "value": 0.2831699968308579,
+            "range": "±2.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 10.3 ms ±1.1%, 1.5.0: 36.3 ms ±1.3%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 0.23414433744992194,
+            "range": "±1.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.23 ms ±0.6%, 1.5.0: 26.6 ms ±1.2%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.9217766434947715,
+            "range": "±7.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.81 ms ±3.8%, 1.5.0: 5.22 ms ±3.7%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 0.9259387805977326,
+            "range": "±7.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.15 ms ±3.5%, 1.5.0: 6.64 ms ±3.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse sib-examples/v1 vs 1.5.0",
+            "value": 0.9299272150666582,
+            "range": "±4.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 27.9 ms ±2.3%, 1.5.0: 30 ms ±1.7%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 0.8961662666949608,
+            "range": "±2.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 30.7 ms ±0.8%, 1.5.0: 34.3 ms ±1.4%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse traqula-problematic/v1 vs 1.5.0",
+            "value": 1.0773202239698694,
+            "range": "±1.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.12 ms ±0.6%, 1.5.0: 3.82 ms ±0.7%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 1.0142382678818298,
+            "range": "±2.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.73 ms ±1.4%, 1.5.0: 4.67 ms ±1.2%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse wikidata-logs/v1 vs 1.5.0",
+            "value": 0.9535494548613686,
+            "range": "±4.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 43.8 ms ±2.2%, 1.5.0: 46 ms ±2.1%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 0.9262748330591579,
+            "range": "±1.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 48.4 ms ±0.8%, 1.5.0: 52.2 ms ±1.0%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 parser > construct parser vs 1.5.0",
+            "value": 1.0678390597206555,
+            "range": "±6.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 17.1 ms ±3.6%, 1.5.0: 16 ms ±3.1%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.9708468677052104,
+            "range": "±8.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 5.51 ms ±4.3%, 1.5.0: 5.67 ms ±4.0%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 0.9604833686682192,
+            "range": "±7.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.92 ms ±3.7%, 1.5.0: 7.2 ms ±3.6%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse sib-examples/v1 vs 1.5.0",
+            "value": 0.9922784782394218,
+            "range": "±3.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 31.7 ms ±1.9%, 1.5.0: 32 ms ±1.6%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 0.9497268043008594,
+            "range": "±4.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 36.3 ms ±2.3%, 1.5.0: 38.2 ms ±2.0%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse traqula-problematic/v1 vs 1.5.0",
+            "value": 1.0715150941377158,
+            "range": "±1.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.78 ms ±0.7%, 1.5.0: 4.46 ms ±0.7%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 1.0442785966533095,
+            "range": "±1.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 5.57 ms ±0.7%, 1.5.0: 5.34 ms ±0.7%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse wikidata-logs/v1 vs 1.5.0",
+            "value": 0.9866465523958367,
+            "range": "±3.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 49.4 ms ±1.6%, 1.5.0: 50 ms ±1.6%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 0.9704287198450029,
+            "range": "±2.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 54.8 ms ±1.5%, 1.5.0: 56.5 ms ±0.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.2 parser > construct parser vs 1.5.0",
+            "value": 1.0513725411472001,
+            "range": "±6.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 19.6 ms ±3.4%, 1.5.0: 18.6 ms ±3.3%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.4551575348598801,
+            "range": "±6.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.15 ms ±3.5%, 1.5.0: 2.52 ms ±3.4%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.41902267675898414,
+            "range": "±6.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.26 ms ±3.6%, 1.5.0: 3.01 ms ±2.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra sib-examples/v1 vs 1.5.0",
+            "value": 0.5167568973920191,
+            "range": "±7.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.79 ms ±4.0%, 1.5.0: 15.1 ms ±3.3%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst sib-examples/v1 vs 1.5.0",
+            "value": 0.35640632230081654,
+            "range": "±7.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.66 ms ±3.4%, 1.5.0: 18.7 ms ±3.5%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra traqula-problematic/v1 vs 1.5.0",
+            "value": 0.497708589799765,
+            "range": "±1.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.08 ms ±1.1%, 1.5.0: 2.17 ms ±0.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst traqula-problematic/v1 vs 1.5.0",
+            "value": 0.6501215409178596,
+            "range": "±14.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.408 ms ±8.8%, 1.5.0: 0.627 ms ±5.8%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra wikidata-logs/v1 vs 1.5.0",
+            "value": 0.403303812743502,
+            "range": "±5.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 8.59 ms ±3.8%, 1.5.0: 21.3 ms ±1.5%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst wikidata-logs/v1 vs 1.5.0",
+            "value": 0.3367476128729352,
+            "range": "±4.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 11.9 ms ±3.6%, 1.5.0: 35.3 ms ±1.1%\nMachine: INTEL(R) XEON(R) PLATINUM 8573C"
           }
         ]
       }
