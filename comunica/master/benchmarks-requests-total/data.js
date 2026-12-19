@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797678167082,
+  "lastUpdate": 1797680557007,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1054,6 +1054,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2605,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "92fd6e100855b86d24cf8a3fd37350e9ca66e4bf",
+          "message": "Fix broken backwards-compatibility on the SPARQL source actor (#2148)\n\nCloses #2147",
+          "timestamp": "2026-12-19T12:17:00+01:00",
+          "tree_id": "c2fb1b2d6ce4f49bf14918b659fdd38228b1d4ae",
+          "url": "https://github.com/comunica/comunica/commit/92fd6e100855b86d24cf8a3fd37350e9ca66e4bf"
+        },
+        "date": 1797680555151,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3843,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12307,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2608,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
