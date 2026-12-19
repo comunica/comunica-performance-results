@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797682362409,
+  "lastUpdate": 1797685932805,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -20677,6 +20677,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 238213.6666666667,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f4673cb7edcda32bd72f790a708ad0ce21347239",
+          "message": "Add CI check for previously published engine backwards-compat (#2149)\n\nThis should avoid issues like #2147 in the future.",
+          "timestamp": "2026-12-19T13:49:20+01:00",
+          "tree_id": "c836609898d7c81c4fd0c61dc810abe87c727ffd",
+          "url": "https://github.com/comunica/comunica/commit/f4673cb7edcda32bd72f790a708ad0ce21347239"
+        },
+        "date": 1797685931676,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 200.99999999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 18904.000000000007,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 37.45100000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 73.112,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1296.0330000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 13662,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 279281,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 14375,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 21569,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 14735,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 143608,
             "unit": "ms"
           }
         ]
