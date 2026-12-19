@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797682369791,
+  "lastUpdate": 1797685939935,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1150,6 +1150,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2564,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f4673cb7edcda32bd72f790a708ad0ce21347239",
+          "message": "Add CI check for previously published engine backwards-compat (#2149)\n\nThis should avoid issues like #2147 in the future.",
+          "timestamp": "2026-12-19T13:49:20+01:00",
+          "tree_id": "c836609898d7c81c4fd0c61dc810abe87c727ffd",
+          "url": "https://github.com/comunica/comunica/commit/f4673cb7edcda32bd72f790a708ad0ce21347239"
+        },
+        "date": 1797685938799,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3895,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12211,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2601,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
