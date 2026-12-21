@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797685932805,
+  "lastUpdate": 1797855336642,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -20756,6 +20756,85 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 143608,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "98ac757f0c3833e31a0eaeb7191d022b978643b1",
+          "message": "Update dependency bun to v1.5.0",
+          "timestamp": "2026-12-21T01:07:31Z",
+          "tree_id": "cbcaf622ae362a5ce77f0a9a33675c40ad691612",
+          "url": "https://github.com/comunica/comunica/commit/98ac757f0c3833e31a0eaeb7191d022b978643b1"
+        },
+        "date": 1797855335012,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 246.79999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 24293.666666666668,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 33.334,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 67.71600000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1170.4450000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 16271.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 232440,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 9255,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 14086,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 7673,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 182540.33333333337,
             "unit": "ms"
           }
         ]
