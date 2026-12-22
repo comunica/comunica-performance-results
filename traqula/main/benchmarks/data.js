@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797964189864,
+  "lastUpdate": 1797967158102,
   "repoUrl": "https://github.com/comunica/traqula",
   "entries": {
     "Benchmarks": [
@@ -6358,6 +6358,380 @@ window.BENCHMARK_DATA = {
             "range": "±5.7%",
             "unit": "ratio to reference",
             "extra": "Current: 15.3 ms ±3.0%, 1.5.0: 13.6 ms ±2.6%\nMachine: Intel(R) Xeon(R) 6973P-C"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d8996fa5f49131ce674866376953b560fa39aa4d",
+          "message": "Add a contributing guide (#290)\n\nOutside contributors run into a pre-commit hook that runs all checks,\na 100% coverage threshold, a CLA, and fixtures that are partly generated,\nof which only the algebra fixtures were documented.",
+          "timestamp": "2026-12-22T20:10:16+01:00",
+          "tree_id": "24066219a0188a9ba20e3b00fdaf4e0741d381e3",
+          "url": "https://github.com/comunica/traqula/commit/d8996fa5f49131ce674866376953b560fa39aa4d"
+        },
+        "date": 1797967156533,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.4981889443893093,
+            "range": "±7.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.29 ms ±3.6%, 1.5.0: 2.58 ms ±3.3%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.3898005280090244,
+            "range": "±6.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.27 ms ±3.8%, 1.5.0: 3.25 ms ±2.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra sib-examples/v1 vs 1.5.0",
+            "value": 0.5381395616359324,
+            "range": "±6.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 8.27 ms ±4.2%, 1.5.0: 15.4 ms ±1.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst sib-examples/v1 vs 1.5.0",
+            "value": 0.3650713586497493,
+            "range": "±5.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.25 ms ±3.9%, 1.5.0: 19.9 ms ±2.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra traqula-problematic/v1 vs 1.5.0",
+            "value": 0.5060487093669049,
+            "range": "±2.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.05 ms ±1.1%, 1.5.0: 2.07 ms ±1.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst traqula-problematic/v1 vs 1.5.0",
+            "value": 0.6152541014465358,
+            "range": "±15.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.449 ms ±9.0%, 1.5.0: 0.73 ms ±6.8%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAlgebra wikidata-logs/v1 vs 1.5.0",
+            "value": 0.4230988752450979,
+            "range": "±7.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 9.67 ms ±3.8%, 1.5.0: 22.8 ms ±3.5%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 algebra > toAst wikidata-logs/v1 vs 1.5.0",
+            "value": 0.3420415097462175,
+            "range": "±5.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 13.5 ms ±4.2%, 1.5.0: 39.5 ms ±1.4%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.2649003695865147,
+            "range": "±4.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.27 ms ±1.6%, 1.5.0: 4.78 ms ±3.2%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 0.2145066781333526,
+            "range": "±2.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.632 ms ±1.0%, 1.5.0: 2.95 ms ±1.7%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate sib-examples/v1 vs 1.5.0",
+            "value": 0.2865895126642193,
+            "range": "±3.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 8.01 ms ±1.2%, 1.5.0: 28 ms ±1.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 0.21510084223938325,
+            "range": "±4.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.4 ms ±0.8%, 1.5.0: 20.4 ms ±3.7%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate traqula-problematic/v1 vs 1.5.0",
+            "value": 0.26946417846598075,
+            "range": "±1.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.69 ms ±0.9%, 1.5.0: 6.28 ms ±0.6%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 0.19154725936794104,
+            "range": "±1.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.806 ms ±0.6%, 1.5.0: 4.21 ms ±0.7%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate wikidata-logs/v1 vs 1.5.0",
+            "value": 0.28401287253737834,
+            "range": "±2.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 12.6 ms ±1.0%, 1.5.0: 44.3 ms ±1.2%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 generator > generate wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 0.21850978937703858,
+            "range": "±1.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.99 ms ±0.7%, 1.5.0: 32 ms ±1.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.4945937577660365,
+            "range": "±7.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.31 ms ±3.8%, 1.5.0: 2.65 ms ±3.4%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.39719182743937065,
+            "range": "±6.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.38 ms ±3.9%, 1.5.0: 3.47 ms ±3.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra sib-examples/v1 vs 1.5.0",
+            "value": 0.5316273380062062,
+            "range": "±6.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 8.59 ms ±4.2%, 1.5.0: 16.1 ms ±2.3%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst sib-examples/v1 vs 1.5.0",
+            "value": 0.3617561153870302,
+            "range": "±8.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.56 ms ±4.1%, 1.5.0: 20.9 ms ±4.6%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra traqula-problematic/v1 vs 1.5.0",
+            "value": 0.44238489937749725,
+            "range": "±1.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.03 ms ±1.0%, 1.5.0: 2.33 ms ±0.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst traqula-problematic/v1 vs 1.5.0",
+            "value": 0.5609719449662774,
+            "range": "±16.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.511 ms ±9.8%, 1.5.0: 0.912 ms ±7.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAlgebra wikidata-logs/v1 vs 1.5.0",
+            "value": 0.4586973007545193,
+            "range": "±8.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 11.2 ms ±4.7%, 1.5.0: 24.5 ms ±3.3%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 algebra > toAst wikidata-logs/v1 vs 1.5.0",
+            "value": 0.3702216962595197,
+            "range": "±4.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 14.2 ms ±3.7%, 1.5.0: 38.4 ms ±1.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.26905770953173663,
+            "range": "±4.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.36 ms ±1.5%, 1.5.0: 5.06 ms ±2.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 0.21586093509506,
+            "range": "±2.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.687 ms ±1.0%, 1.5.0: 3.18 ms ±1.6%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate sib-examples/v1 vs 1.5.0",
+            "value": 0.274721471101303,
+            "range": "±2.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 8.38 ms ±1.2%, 1.5.0: 30.5 ms ±1.6%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 0.21440607064061418,
+            "range": "±2.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.69 ms ±0.9%, 1.5.0: 21.9 ms ±1.7%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate traqula-problematic/v1 vs 1.5.0",
+            "value": 0.24019502921005947,
+            "range": "±1.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 1.73 ms ±0.7%, 1.5.0: 7.19 ms ±1.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 0.16943191776941052,
+            "range": "±1.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 0.895 ms ±0.7%, 1.5.0: 5.28 ms ±1.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate wikidata-logs/v1 vs 1.5.0",
+            "value": 0.28394342550777985,
+            "range": "±2.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 12.7 ms ±1.1%, 1.5.0: 44.8 ms ±1.1%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 generator > generate wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 0.22242383646413902,
+            "range": "±1.5%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.22 ms ±0.9%, 1.5.0: 32.5 ms ±0.6%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 0.9833163868159844,
+            "range": "±7.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 5.19 ms ±4.2%, 1.5.0: 5.28 ms ±3.5%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 1.0033665659725324,
+            "range": "±7.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.57 ms ±3.2%, 1.5.0: 6.55 ms ±4.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse sib-examples/v1 vs 1.5.0",
+            "value": 1.0732515101723061,
+            "range": "±4.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 30.5 ms ±1.9%, 1.5.0: 28.4 ms ±2.4%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 1.0537588729471288,
+            "range": "±3.3%",
+            "unit": "ratio to reference",
+            "extra": "Current: 36.1 ms ±1.4%, 1.5.0: 34.3 ms ±1.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse traqula-problematic/v1 vs 1.5.0",
+            "value": 1.2269447487834024,
+            "range": "±1.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 4.74 ms ±0.6%, 1.5.0: 3.86 ms ±0.6%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 1.1090042131295241,
+            "range": "±1.7%",
+            "unit": "ratio to reference",
+            "extra": "Current: 5.44 ms ±0.8%, 1.5.0: 4.91 ms ±0.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse wikidata-logs/v1 vs 1.5.0",
+            "value": 1.057191221425979,
+            "range": "±3.6%",
+            "unit": "ratio to reference",
+            "extra": "Current: 46.5 ms ±1.8%, 1.5.0: 44 ms ±1.8%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > parse wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 1.0870990109723953,
+            "range": "±1.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 56.3 ms ±1.4%, 1.5.0: 51.8 ms ±0.4%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.1 parser > construct parser vs 1.5.0",
+            "value": 1.120698979319693,
+            "range": "±8.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 18 ms ±5.4%, 1.5.0: 16.1 ms ±3.5%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse ldbc-snb-interactive/v1 vs 1.5.0",
+            "value": 1.0711435170026553,
+            "range": "±8.0%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.18 ms ±4.1%, 1.5.0: 5.77 ms ±3.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse ldbc-snb-interactive/v1 with source tracking vs 1.5.0",
+            "value": 1.0631551343817447,
+            "range": "±7.8%",
+            "unit": "ratio to reference",
+            "extra": "Current: 7.63 ms ±3.5%, 1.5.0: 7.17 ms ±4.3%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse sib-examples/v1 vs 1.5.0",
+            "value": 1.122408081419521,
+            "range": "±5.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 36.6 ms ±3.2%, 1.5.0: 32.6 ms ±1.9%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse sib-examples/v1 with source tracking vs 1.5.0",
+            "value": 1.0753636210056123,
+            "range": "±3.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 40.3 ms ±1.8%, 1.5.0: 37.5 ms ±1.5%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse traqula-problematic/v1 vs 1.5.0",
+            "value": 1.2069828416745227,
+            "range": "±1.2%",
+            "unit": "ratio to reference",
+            "extra": "Current: 5.87 ms ±0.6%, 1.5.0: 4.86 ms ±0.6%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse traqula-problematic/v1 with source tracking vs 1.5.0",
+            "value": 1.1412942719084818,
+            "range": "±1.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 6.82 ms ±0.7%, 1.5.0: 5.97 ms ±0.7%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse wikidata-logs/v1 vs 1.5.0",
+            "value": 1.1009776357922725,
+            "range": "±3.1%",
+            "unit": "ratio to reference",
+            "extra": "Current: 57.1 ms ±1.4%, 1.5.0: 51.9 ms ±1.7%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > parse wikidata-logs/v1 with source tracking vs 1.5.0",
+            "value": 1.0871840510437103,
+            "range": "±1.9%",
+            "unit": "ratio to reference",
+            "extra": "Current: 65.2 ms ±0.8%, 1.5.0: 60 ms ±1.0%\nMachine: AMD EPYC 9V74 80-Core Processor"
+          },
+          {
+            "name": "SPARQL 1.2 parser > construct parser vs 1.5.0",
+            "value": 1.1151530459260535,
+            "range": "±7.4%",
+            "unit": "ratio to reference",
+            "extra": "Current: 22.8 ms ±3.6%, 1.5.0: 20.4 ms ±3.8%\nMachine: AMD EPYC 9V74 80-Core Processor"
           }
         ]
       }
