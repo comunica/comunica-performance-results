@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797855340570,
+  "lastUpdate": 1797954867393,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks ingestion results": [
@@ -4872,6 +4872,102 @@ window.BENCHMARK_DATA = {
             "value": 100,
             "unit": "MiB",
             "extra": "Triples: 1093014; Per triple: 96 bytes; Runs: [100,100,100,103,103]"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a8aea4adc73879b2104aecd1b724af6572017c50",
+          "message": "Fix joins with property paths losing solutions over ordered sources (#2152)",
+          "timestamp": "2026-12-22T16:26:47+01:00",
+          "tree_id": "d9ae3a4f784b29ff7b25abd788959c280dd6751a",
+          "url": "https://github.com/comunica/comunica/commit/a8aea4adc73879b2104aecd1b724af6572017c50"
+        },
+        "date": 1797954865088,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "bsbm-file-10k - ingestion time",
+            "value": 8241,
+            "unit": "ms",
+            "extra": "Triples: 3564773; Throughput: 432566 triples/s; Runs: [8464,8062,8154,8461,8241]"
+          },
+          {
+            "name": "bsbm-file-10k - memory after ingestion",
+            "value": 790,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 232 bytes; Runs: [790,777,792,793,786]; Heap used: [351,351,351,351,351]; External: [248,248,248,248,248]"
+          },
+          {
+            "name": "bsbm-file-10k - store size after ingestion",
+            "value": 558,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 164 bytes; Runs: [558,558,558,558,558]"
+          },
+          {
+            "name": "bsbm-file - ingestion time",
+            "value": 1410,
+            "unit": "ms",
+            "extra": "Triples: 374911; Throughput: 265894 triples/s; Runs: [1428,1405,1672,1410,1393]"
+          },
+          {
+            "name": "bsbm-file - memory after ingestion",
+            "value": 249,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 696 bytes; Runs: [250,249,245,251,248]; Heap used: [74,74,74,74,74]; External: [32,32,32,32,32]"
+          },
+          {
+            "name": "bsbm-file - store size after ingestion",
+            "value": 64,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 179 bytes; Runs: [64,64,64,64,64]"
+          },
+          {
+            "name": "ldbc-snb-file - ingestion time",
+            "value": 11354,
+            "unit": "ms",
+            "extra": "Triples: 4028513; Throughput: 354810 triples/s; Runs: [11354,11162,11792,11473,11245]"
+          },
+          {
+            "name": "ldbc-snb-file - memory after ingestion",
+            "value": 767,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 200 bytes; Runs: [764,765,783,767,783]; Heap used: [330,330,330,330,330]; External: [284,284,284,284,284]"
+          },
+          {
+            "name": "ldbc-snb-file - store size after ingestion",
+            "value": 573,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 149 bytes; Runs: [573,573,573,573,573]"
+          },
+          {
+            "name": "watdiv-file - ingestion time",
+            "value": 2259,
+            "unit": "ms",
+            "extra": "Triples: 1093014; Throughput: 483849 triples/s; Runs: [2137,2259,2201,2371,2272]"
+          },
+          {
+            "name": "watdiv-file - memory after ingestion",
+            "value": 270,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 259 bytes; Runs: [272,266,271,266,270]; Heap used: [56,53,53,53,53]; External: [88,88,88,88,88]"
+          },
+          {
+            "name": "watdiv-file - store size after ingestion",
+            "value": 100,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 96 bytes; Runs: [103,100,100,100,100]"
           }
         ]
       }
