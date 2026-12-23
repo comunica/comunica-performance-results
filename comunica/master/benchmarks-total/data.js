@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797954861811,
+  "lastUpdate": 1798016376521,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -20914,6 +20914,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 194104.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0b0e51d522b879df061948a311bcde9e4b179345",
+          "message": "Add Sparqloscope benchmark to CI (#2154)",
+          "timestamp": "2026-12-23T09:37:39+01:00",
+          "tree_id": "a7e14ff0773bd80a39cce0bde6f426a08a3d19ed",
+          "url": "https://github.com/comunica/comunica/commit/0b0e51d522b879df061948a311bcde9e4b179345"
+        },
+        "date": 1798016374911,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 155.4,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 20080.333333333336,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 35.833999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 101.46300000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1571.4970000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 10689.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 239203,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 382207,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 9100,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 16694,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 8706,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 225434.00000000003,
             "unit": "ms"
           }
         ]
