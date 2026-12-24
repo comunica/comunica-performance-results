@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798088440048,
+  "lastUpdate": 1798093355838,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -2837,6 +2837,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 147709,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4bab32ebb87d30281e26a80457ed34ffa182ca23",
+          "message": "Initialize aggregators once per query instead of once per group (#2162)\n\nEvery group mediated and compiled its own aggregators,\nwhich was expensive for queries with many groups.",
+          "timestamp": "2026-12-24T07:08:00+01:00",
+          "tree_id": "dfae800a225e0061560ca1db10de760e073870f8",
+          "url": "https://github.com/comunica/comunica/commit/4bab32ebb87d30281e26a80457ed34ffa182ca23"
+        },
+        "date": 1798093354347,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 143.60000000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 19172.66666666666,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 28.945999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 78.94599999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1167.8909999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 13702.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 175241,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 146749,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 11365,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 15078,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 8240,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 145915.66666666663,
             "unit": "ms"
           }
         ]
