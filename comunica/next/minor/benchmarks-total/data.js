@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798093355838,
+  "lastUpdate": 1798096864314,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -2921,6 +2921,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 145915.66666666663,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3a409a0b9c802eeb618f788496a1e356a55ce83b",
+          "message": "Fix the WHERE clause not being executed before DELETE/INSERT (#2046)",
+          "timestamp": "2026-12-24T08:06:22+01:00",
+          "tree_id": "2c8c396f656fa4dc86e9de247cd64607be130c30",
+          "url": "https://github.com/comunica/comunica/commit/3a409a0b9c802eeb618f788496a1e356a55ce83b"
+        },
+        "date": 1798096862989,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 230.40000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 21558.333333333343,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 31.521,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 78.67099999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1095.55,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14924,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 184250,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 76363,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 7929,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 13495,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 12851,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 153303.66666666663,
             "unit": "ms"
           }
         ]
