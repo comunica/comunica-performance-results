@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798108923232,
+  "lastUpdate": 1798128851248,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -21334,6 +21334,95 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 215660.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0d4d75f203124dd34217a0aecdf9a0ae9e30285a",
+          "message": "Add FedShop federated benchmark to CI (#2175)",
+          "timestamp": "2026-12-24T16:42:16+01:00",
+          "tree_id": "8bc9660a8a442a3acf8e510503bdc178a2e0e46d",
+          "url": "https://github.com/comunica/comunica/commit/0d4d75f203124dd34217a0aecdf9a0ae9e30285a"
+        },
+        "date": 1798128849722,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 164.79999999999995,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 24683,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 28.633000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 70.30999999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1240.214,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 16577,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 219924,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 254675,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 14520,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 15850,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 10865,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 9098,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 189975.33333333334,
             "unit": "ms"
           }
         ]
