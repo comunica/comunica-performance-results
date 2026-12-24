@@ -926,17 +926,25 @@
       ];
     }
 
+    // The change spans the chart's range: median of its last runs against median of its first, so one noisy run can't flip it
     function cardHead(b, runs) {
       const U = unitOf(b.unit);
-      const last = b.values.length - 1;
-      const v = b.values[last];
-      const base = trailingBase([...(b.before ?? []), ...b.values], (b.before ?? []).length + last, 10);
-      const info = ratioInfo(v, base, b.unit, b.higher);
+      const v = b.values[b.values.length - 1];
+      const measured = b.values.flatMap((x, i) => Number.isFinite(x) ? [i] : []);
+      const n = Math.min(5, measured.length >> 1);
+      let delta = null;
+      if (n > 0) {
+        const first = measured.slice(0, n), last = measured.slice(-n);
+        const info = ratioInfo(median(last.map(i => b.values[i])), median(first.map(i => b.values[i])), b.unit, b.higher);
+        const runsText = n === 1 ? 'the latest run against the first run' : `median of the last ${n} runs against the first ${n}`;
+        delta = h('span', { class: 'pf-card-delta', title: `Change over the shown range: ${runsText}` },
+          h('span', { class: deltaClass(info), text: info.text }), h('span', { class: 'pf-muted', text: ` since ${fmtDate(runs[first[0]].date)}` }));
+      }
       return h('div', { class: 'pf-card-head' },
         h('h3', { class: 'pf-card-title', text: b.short || b.name }),
         b.group ? h('span', { class: 'pf-card-sub', text: b.group }) : null,
         h('span', { class: 'pf-card-value', text: Number.isFinite(v) ? U.fmt(v) : 'failed' }),
-        h('span', { class: 'pf-card-delta' }, h('span', { class: deltaClass(info), text: info.text }), h('span', { class: 'pf-muted', text: ' latest run vs. the 10 before it' })));
+        delta);
     }
 
     function cardsView(view, marks) {
