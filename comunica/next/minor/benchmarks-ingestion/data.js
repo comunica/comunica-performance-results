@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798083821866,
+  "lastUpdate": 1798087246159,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks ingestion results": [
@@ -3414,6 +3414,120 @@ window.BENCHMARK_DATA = {
             "value": 103,
             "unit": "MiB",
             "extra": "Triples: 1093014; Per triple: 99 bytes; Runs: [100,106,100,106,103]"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "60f2bb25a53319b766a2936f8baf1924513be898",
+          "message": "Evaluate filter expressions without promises when possible (#2005)\n\nThe filter actor awaited evaluateAsEBV for every binding, in an async\ntransform. Most filter expressions only use term functions (comparisons,\narithmetic, string and type functions) and the logical operators, which\nneed no I/O, so the promises and microtask hops per binding were pure\noverhead.",
+          "timestamp": "2026-12-24T05:17:29+01:00",
+          "tree_id": "7afda235a0173914dbe737c9e46ce749111fdd7e",
+          "url": "https://github.com/comunica/comunica/commit/60f2bb25a53319b766a2936f8baf1924513be898"
+        },
+        "date": 1798087244645,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "bsbm-file-10k - ingestion time",
+            "value": 9014,
+            "unit": "ms",
+            "extra": "Triples: 3564773; Throughput: 395471 triples/s; Runs: [8891,9037,8953,9014,9032]"
+          },
+          {
+            "name": "bsbm-file-10k - memory after ingestion",
+            "value": 790,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 232 bytes; Runs: [790,797,799,785,774]; Heap used: [352,352,352,352,352]; External: [248,248,248,248,248]"
+          },
+          {
+            "name": "bsbm-file-10k - store size after ingestion",
+            "value": 557,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 164 bytes; Runs: [557,557,557,557,557]"
+          },
+          {
+            "name": "bsbm-file - ingestion time",
+            "value": 1086,
+            "unit": "ms",
+            "extra": "Triples: 374911; Throughput: 345222 triples/s; Runs: [1086,1074,1099,1086,1103]"
+          },
+          {
+            "name": "bsbm-file - memory after ingestion",
+            "value": 247,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 691 bytes; Runs: [253,245,245,247,247]; Heap used: [74,74,74,74,74]; External: [32,32,32,32,32]"
+          },
+          {
+            "name": "bsbm-file - store size after ingestion",
+            "value": 64,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 179 bytes; Runs: [64,64,64,64,64]"
+          },
+          {
+            "name": "ldbc-snb-file - ingestion time",
+            "value": 15099,
+            "unit": "ms",
+            "extra": "Triples: 4028513; Throughput: 266807 triples/s; Runs: [15099,15069,14825,15424,15371]"
+          },
+          {
+            "name": "ldbc-snb-file - memory after ingestion",
+            "value": 795,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 207 bytes; Runs: [795,795,803,789,794]; Heap used: [331,331,331,331,331]; External: [284,284,284,284,284]"
+          },
+          {
+            "name": "ldbc-snb-file - store size after ingestion",
+            "value": 573,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 149 bytes; Runs: [573,573,573,573,573]"
+          },
+          {
+            "name": "sparqloscope-file - ingestion time",
+            "value": 4961,
+            "unit": "ms",
+            "extra": "Triples: 1988323; Throughput: 400791 triples/s; Runs: [5064,4937,4904,5027,4961]"
+          },
+          {
+            "name": "sparqloscope-file - memory after ingestion",
+            "value": 468,
+            "unit": "MiB",
+            "extra": "Triples: 1988323; Per triple: 247 bytes; Runs: [467,471,468,466,470]; Heap used: [149,149,149,149,149]; External: [142,142,142,142,142]"
+          },
+          {
+            "name": "sparqloscope-file - store size after ingestion",
+            "value": 249,
+            "unit": "MiB",
+            "extra": "Triples: 1988323; Per triple: 131 bytes; Runs: [249,249,249,249,249]"
+          },
+          {
+            "name": "watdiv-file - ingestion time",
+            "value": 2044,
+            "unit": "ms",
+            "extra": "Triples: 1093014; Throughput: 534743 triples/s; Runs: [2044,2070,2093,1984,1996]"
+          },
+          {
+            "name": "watdiv-file - memory after ingestion",
+            "value": 271,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 260 bytes; Runs: [271,272,270,270,272]; Heap used: [54,54,54,54,54]; External: [88,88,88,88,88]"
+          },
+          {
+            "name": "watdiv-file - store size after ingestion",
+            "value": 100,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 96 bytes; Runs: [100,100,100,100,100]"
           }
         ]
       }
