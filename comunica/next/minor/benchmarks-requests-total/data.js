@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798082274156,
+  "lastUpdate": 1798083825672,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1498,6 +1498,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2550,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5b0ec947841552fca459514911c0c955021778c3",
+          "message": "Aggregate bindings without a promise per solution (#2158)\n\nThe group actor started asynchronous work for every solution of its input\nwithout waiting for it, so the promises of all solutions piled up in memory.\n\nAggregates over a variable or term are now evaluated synchronously, and at\nmost 256 solutions are aggregated concurrently otherwise.",
+          "timestamp": "2026-12-24T04:26:42+01:00",
+          "tree_id": "a2b223b5d69daabf651dc1c87cadac113a3eb0d4",
+          "url": "https://github.com/comunica/comunica/commit/5b0ec947841552fca459514911c0c955021778c3"
+        },
+        "date": 1798083824255,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3844,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12286,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2565,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
