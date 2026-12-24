@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798056700450,
+  "lastUpdate": 1798092531442,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1438,6 +1438,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2568,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "e4d82c1a73f34aa46195dd01786dcd0ac8f3789b",
+          "message": "Fix crash when CLI output is piped (#2169)",
+          "timestamp": "2026-12-24T06:55:33+01:00",
+          "tree_id": "ea2d2f0952ad8c716d87028ab9f99a89af779b27",
+          "url": "https://github.com/comunica/comunica/commit/e4d82c1a73f34aa46195dd01786dcd0ac8f3789b"
+        },
+        "date": 1798092530211,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3903,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12251,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2564,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
