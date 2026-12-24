@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798057887625,
+  "lastUpdate": 1798082274156,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1450,6 +1450,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2558,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1e99bc0ddad023109970094034e1fc011a56c46a",
+          "message": "Count the cost of sub-queries in the optional bind join (#2164)\n\nThis adds the same `subQueryCost` option as we already have for inner multi-bind.",
+          "timestamp": "2026-12-24T03:59:00+01:00",
+          "tree_id": "5a3ac35ebb62a648620e776e746bda9e8b74676b",
+          "url": "https://github.com/comunica/comunica/commit/1e99bc0ddad023109970094034e1fc011a56c46a"
+        },
+        "date": 1798082272829,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3871,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12221,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2550,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
