@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798096868322,
+  "lastUpdate": 1798098236735,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks ingestion results": [
@@ -3870,6 +3870,120 @@ window.BENCHMARK_DATA = {
             "value": 100,
             "unit": "MiB",
             "extra": "Triples: 1093014; Per triple: 96 bytes; Runs: [100,100,100,100,100]"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f759cb6c85204de533d09892568de775f249b871",
+          "message": "Decorrelate EXISTS filters into semi-joins and anti-joins (#2159)\n\nWhen the EXISTS pattern is simple enough and the estimate says it is cheaper,\nwe evaluate it once and join it with the filtered bindings (an inner join for EXISTS,\na MINUS for NOT EXISTS) instead of evaluating it again for every binding.",
+          "timestamp": "2026-12-24T08:27:27+01:00",
+          "tree_id": "029bcf948f95aae388ec1bc12b6a10d11f76a49c",
+          "url": "https://github.com/comunica/comunica/commit/f759cb6c85204de533d09892568de775f249b871"
+        },
+        "date": 1798098235153,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "bsbm-file-10k - ingestion time",
+            "value": 12580,
+            "unit": "ms",
+            "extra": "Triples: 3564773; Throughput: 283368 triples/s; Runs: [12580,12950,12386,12507,12677]"
+          },
+          {
+            "name": "bsbm-file-10k - memory after ingestion",
+            "value": 788,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 232 bytes; Runs: [788,788,774,792,791]; Heap used: [352,352,352,352,352]; External: [248,248,248,248,248]"
+          },
+          {
+            "name": "bsbm-file-10k - store size after ingestion",
+            "value": 557,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 164 bytes; Runs: [557,557,557,557,557]"
+          },
+          {
+            "name": "bsbm-file - ingestion time",
+            "value": 1380,
+            "unit": "ms",
+            "extra": "Triples: 374911; Throughput: 271675 triples/s; Runs: [1368,1380,1345,1410,1380]"
+          },
+          {
+            "name": "bsbm-file - memory after ingestion",
+            "value": 247,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 691 bytes; Runs: [243,242,247,248,253]; Heap used: [74,74,74,74,74]; External: [32,32,32,32,32]"
+          },
+          {
+            "name": "bsbm-file - store size after ingestion",
+            "value": 64,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 179 bytes; Runs: [64,64,64,64,64]"
+          },
+          {
+            "name": "ldbc-snb-file - ingestion time",
+            "value": 11990,
+            "unit": "ms",
+            "extra": "Triples: 4028513; Throughput: 335989 triples/s; Runs: [11750,11990,11982,12089,12089]"
+          },
+          {
+            "name": "ldbc-snb-file - memory after ingestion",
+            "value": 780,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 203 bytes; Runs: [789,780,778,781,771]; Heap used: [331,331,331,331,331]; External: [284,284,284,284,284]"
+          },
+          {
+            "name": "ldbc-snb-file - store size after ingestion",
+            "value": 573,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 149 bytes; Runs: [573,573,573,573,573]"
+          },
+          {
+            "name": "sparqloscope-file - ingestion time",
+            "value": 4858,
+            "unit": "ms",
+            "extra": "Triples: 1988323; Throughput: 409288 triples/s; Runs: [4858,4803,5195,4854,5010]"
+          },
+          {
+            "name": "sparqloscope-file - memory after ingestion",
+            "value": 464,
+            "unit": "MiB",
+            "extra": "Triples: 1988323; Per triple: 245 bytes; Runs: [472,464,463,463,473]; Heap used: [149,149,149,149,149]; External: [142,142,142,142,142]"
+          },
+          {
+            "name": "sparqloscope-file - store size after ingestion",
+            "value": 249,
+            "unit": "MiB",
+            "extra": "Triples: 1988323; Per triple: 131 bytes; Runs: [249,249,249,249,249]"
+          },
+          {
+            "name": "watdiv-file - ingestion time",
+            "value": 2059,
+            "unit": "ms",
+            "extra": "Triples: 1093014; Throughput: 530847 triples/s; Runs: [2060,2058,2007,2059,2063]"
+          },
+          {
+            "name": "watdiv-file - memory after ingestion",
+            "value": 272,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 261 bytes; Runs: [272,272,274,273,271]; Heap used: [54,54,60,54,54]; External: [88,88,88,88,88]"
+          },
+          {
+            "name": "watdiv-file - store size after ingestion",
+            "value": 100,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 96 bytes; Runs: [100,100,106,100,100]"
           }
         ]
       }
