@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798057879107,
+  "lastUpdate": 1798082266055,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -2501,6 +2501,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 193882.00000000003,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1e99bc0ddad023109970094034e1fc011a56c46a",
+          "message": "Count the cost of sub-queries in the optional bind join (#2164)\n\nThis adds the same `subQueryCost` option as we already have for inner multi-bind.",
+          "timestamp": "2026-12-24T03:59:00+01:00",
+          "tree_id": "5a3ac35ebb62a648620e776e746bda9e8b74676b",
+          "url": "https://github.com/comunica/comunica/commit/1e99bc0ddad023109970094034e1fc011a56c46a"
+        },
+        "date": 1798082264539,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 150.8,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 27238.333333333336,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 30.616000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 94.358,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 994.717,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 16843.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 321457,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 312130,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 12164,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 14489,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 12723,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 191590.66666666663,
             "unit": "ms"
           }
         ]
