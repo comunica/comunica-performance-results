@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798088448530,
+  "lastUpdate": 1798093363780,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1642,6 +1642,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2583,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4bab32ebb87d30281e26a80457ed34ffa182ca23",
+          "message": "Initialize aggregators once per query instead of once per group (#2162)\n\nEvery group mediated and compiled its own aggregators,\nwhich was expensive for queries with many groups.",
+          "timestamp": "2026-12-24T07:08:00+01:00",
+          "tree_id": "dfae800a225e0061560ca1db10de760e073870f8",
+          "url": "https://github.com/comunica/comunica/commit/4bab32ebb87d30281e26a80457ed34ffa182ca23"
+        },
+        "date": 1798093362399,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3854,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12166,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2577,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
