@@ -1,0 +1,1090 @@
+'use strict';
+(() => {
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const html = document.documentElement;
+  const ROOT = html.dataset.root ?? '..';
+  const MANIFEST_URL = html.dataset.manifest ?? 'manifest.json';
+  const ASSETS = html.dataset.assets ?? 'assets';
+  // Single-page mode navigates by #hash instead of by page, for hosts that serve one page.
+  const SPA = html.dataset.mode === 'spa';
+  const hashOf = path => `v-${path.replace(/[^A-Za-z0-9]+/g, '-')}`;
+  const homeUrl = SPA ? '#' : 'index.html';
+
+  const PROJECT_NAMES = {
+    'comunica': 'Comunica',
+    'comunica-feature-hdt': 'Comunica HDT',
+    'comunica-feature-link-traversal': 'Comunica Link Traversal',
+    'traqula': 'Traqula',
+  };
+  const KINDS = [
+    ['benchmarks-total', 'Total', 'Total execution time'],
+    ['benchmarks-detail', 'Per query', 'Execution time per query'],
+    ['benchmarks-ingestion', 'Ingestion', 'Ingestion'],
+    ['benchmarks-requests-total', 'HTTP requests', 'HTTP requests'],
+    ['benchmarks-requests-detail', 'HTTP requests per query', 'HTTP requests per query'],
+    ['bundle-sizes', 'Bundle sizes', 'Bundle sizes'],
+    ['benchmarks', 'Benchmarks', 'Benchmarks'],
+  ];
+  const KIND_SHORT = Object.fromEntries(KINDS.map(([k, s]) => [k, s]));
+  const KIND_TITLE = Object.fromEntries(KINDS.map(([k, , t]) => [k, t]));
+  const kindOrder = k => { const i = KINDS.findIndex(([x]) => x === k); return i < 0 ? 99 : i; };
+  const projectName = id => PROJECT_NAMES[id] ?? id;
+  const refLabel = ref => ref.replace(/^refs\/tags\//, '');
+
+  // ---------- DOM helpers
+
+  function h(tag, props = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat(Infinity)) {
+      if (kid == null || kid === false) continue;
+      n.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return n;
+  }
+
+  function s(tag, attrs = {}, parent) {
+    const n = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v);
+    if (parent) parent.append(n);
+    return n;
+  }
+
+  function stext(parent, x, y, text, attrs = {}) {
+    const t = s('text', { x, y, ...attrs }, parent);
+    t.textContent = text;
+    return t;
+  }
+
+  // ---------- Formatting
+
+  const nf = (v, d) => v.toLocaleString('en-US', { maximumFractionDigits: d });
+  function sig(v, n = 3) {
+    if (!Number.isFinite(v) || v === 0) return String(v);
+    const d = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(v))));
+    return nf(v, Math.min(d, 3));
+  }
+  function fmtMs(v) {
+    if (v < 1000) return `${sig(v)} ms`;
+    const sec = v / 1000;
+    return sec < 1000 ? `${sig(sec)} s` : `${sig(sec / 60)} min`;
+  }
+  function fmtBytes(v) {
+    if (v < 1024) return `${nf(v, 0)} B`;
+    return v < 1024 ** 2 ? `${sig(v / 1024)} KiB` : `${sig(v / 1024 ** 2)} MiB`;
+  }
+  const compact = v => v >= 1e6 ? `${sig(v / 1e6)}M` : v >= 1e4 ? `${sig(v / 1e3)}K` : nf(v, 2);
+  const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmtDateTime = ts => new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  function ago(ts) {
+    const days = (Date.now() - ts) / 864e5;
+    if (days < 1) return 'today';
+    if (days < 2) return 'yesterday';
+    if (days < 60) return `${Math.round(days)} days ago`;
+    if (days < 730) return `${Math.round(days / 30.4)} months ago`;
+    return `${Math.round(days / 365)} years ago`;
+  }
+
+  const UNITS = {
+    'ms': { fmt: fmtMs, better: 'faster', worse: 'slower', tol: 1.1, bins: [1.2, 1.5, 2], log: true },
+    'requests': { fmt: v => `${nf(v, 0)} requests`, axis: compact, better: 'fewer requests', worse: 'more requests', tol: 1.02, bins: [1.02, 1.1, 1.5] },
+    'bytes': { fmt: fmtBytes, better: 'smaller', worse: 'larger', tol: 1.005, bins: [1.005, 1.02, 1.1], tickUnit: v => (v >= 1024 ** 2 ? 1024 ** 2 : 1024) },
+    'MiB': { fmt: v => `${sig(v)} MiB`, better: 'smaller', worse: 'larger', tol: 1.05, bins: [1.05, 1.15, 1.5] },
+    'ratio to reference': { fmt: v => `${sig(v)}×`, better: 'faster', worse: 'slower', tol: 1.1, bins: [1.1, 1.25, 1.6], log: true },
+    'failed instantiations': { fmt: v => `${nf(v, 0)} failed`, better: 'fewer', worse: 'more', tol: 1, bins: [1, 1, 1], failures: true },
+  };
+  const unitOf = u => UNITS[u] ?? { fmt: v => `${sig(v)} ${u}`, better: 'lower', worse: 'higher', tol: 1.05, bins: [1.05, 1.25, 1.6] };
+
+  function ratioInfo(value, base, unit) {
+    const U = unitOf(unit);
+    if (!(value > 0) || !(base > 0)) return { cls: 'na', text: '–' };
+    const r = value / base;
+    const f = r >= 1 ? r : 1 / r;
+    if (f < U.tol) return { r, cls: 'eq', text: 'about equal' };
+    const num = f >= 10 ? nf(f, 0) : f >= 1.1 ? nf(f, 1) : nf(f, 2);
+    return { r, cls: r < 1 ? 'better' : 'worse', text: `${num}× ${r < 1 ? U.better : U.worse}` };
+  }
+
+  // Seven diverging classes: three per arm, plus "about equal", binned per unit to stay above measurement noise.
+  function changeClass(r, unit) {
+    if (!Number.isFinite(r) || r <= 0) return null;
+    const [b1, b2, b3] = unitOf(unit).bins;
+    const f = r >= 1 ? r : 1 / r;
+    if (f < Math.max(b1, 1.0001)) return 'c-eq';
+    const step = f < b2 ? 1 : f < b3 ? 2 : 3;
+    return `c-${r < 1 ? 'f' : 's'}${step}`;
+  }
+
+  function splitName(name) {
+    for (const sep of [' - ', ' > ']) {
+      const i = name.indexOf(sep);
+      if (i > 0) return { group: name.slice(0, i), short: name.slice(i + sep.length) };
+    }
+    return { group: '', short: name };
+  }
+
+  function prettyExtra(extra) {
+    if (!extra || extra === 'None') return [];
+    return extra.split(/;\s|\n/).map(part => {
+      const m = part.match(/^(.+?):\s*\[(.*)\]$/);
+      if (!m) return part.trim();
+      const vals = m[2].split(',').map(v => v.trim());
+      if (vals.every(v => v === 'false')) return null;
+      const uniq = [...new Set(vals)];
+      return `${m[1]}: ${uniq.length === 1 ? uniq[0] : vals.join(', ')}`;
+    }).filter(Boolean);
+  }
+  function resultCounts(extra) {
+    const m = extra && extra.match(/Results:\s*\[([^\]]*)\]/);
+    return m ? [...new Set(m[1].split(',').map(v => v.trim()))].join(',') : null;
+  }
+
+  // ---------- Stats
+
+  function median(arr) {
+    const v = arr.filter(Number.isFinite).sort((a, b) => a - b);
+    if (!v.length) return NaN;
+    const m = v.length >> 1;
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+  function centeredMedian(values, w) {
+    const half = w >> 1;
+    return values.map((_, i) => median(values.slice(Math.max(0, i - half), i + half + 1)));
+  }
+  function trailingBase(values, i, k) {
+    const prev = [];
+    for (let j = i - 1; j >= 0 && prev.length < k; j--) if (Number.isFinite(values[j])) prev.push(values[j]);
+    return prev.length >= Math.min(3, k) ? median(prev) : NaN;
+  }
+  const geomean = rs => Math.exp(rs.reduce((a, r) => a + Math.log(r), 0) / rs.length);
+
+  // ---------- Data
+
+  const cache = new Map();
+  function loadData(path) {
+    if (!cache.has(path)) {
+      cache.set(path, fetch(`${ROOT}/${path}/data.js`).then(res => {
+        if (!res.ok) throw new Error(`Could not load ${path}/data.js (${res.status})`);
+        return res.text();
+      }).then(text => JSON.parse(text.slice(text.indexOf('{')))));
+    }
+    return cache.get(path);
+  }
+
+  function extract(data) {
+    const [name, entries] = Object.entries(data.entries)[0];
+    const runs = entries.map((e, i) => ({ i, commit: e.commit, date: e.date, label: e.commit.id.slice(0, 7) }));
+    const benches = new Map();
+    entries.forEach((e, i) => {
+      for (const b of e.benches) {
+        let series = benches.get(b.name);
+        if (!series) {
+          benches.set(b.name, series = { name: b.name, unit: b.unit, ...splitName(b.name), values: new Array(entries.length).fill(NaN), extra: [], range: [] });
+        }
+        series.values[i] = typeof b.value === 'number' ? b.value : NaN;
+        if (b.extra) series.extra[i] = b.extra;
+        if (b.range) series.range[i] = b.range;
+      }
+    });
+    return { name, repoUrl: data.repoUrl, lastUpdate: data.lastUpdate, runs, benches: [...benches.values()], raw: data };
+  }
+
+  function sliceSeries(series, from) {
+    return {
+      ...series,
+      runs: series.runs.slice(from).map((r, i) => ({ ...r, i })),
+      benches: series.benches.map(b => ({ ...b, values: b.values.slice(from), extra: b.extra.slice(from), range: b.range.slice(from), before: b.values.slice(0, from) })),
+    };
+  }
+
+  function semverKey(ref) {
+    const m = refLabel(ref).match(/(\d+)\.(\d+)\.(\d+)/);
+    return m ? m.slice(1).map(Number) : [0, 0, 0];
+  }
+  const semverCmp = (a, b) => { const x = semverKey(a), y = semverKey(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+
+  function tagsOf(project, kind) {
+    return Object.values(project.refs).filter(r => r.type === 'tag' && r.kinds[kind]).map(r => r.ref).sort(semverCmp);
+  }
+
+  // ---------- Tooltip
+
+  const tooltip = h('div', { class: 'pf-tooltip', hidden: true, role: 'status' });
+  function showTooltip(content, clientX, clientY) {
+    if (!tooltip.isConnected) document.body.append(tooltip);
+    tooltip.replaceChildren(...content);
+    tooltip.hidden = false;
+    const { width, height } = tooltip.getBoundingClientRect();
+    let x = clientX + 14, y = clientY + 14;
+    if (x + width > window.innerWidth - 8) x = clientX - width - 14;
+    if (y + height > window.innerHeight - 8) y = Math.max(8, clientY - height - 14);
+    tooltip.style.left = `${Math.max(8, x)}px`;
+    tooltip.style.top = `${y}px`;
+  }
+  const hideTooltip = () => { tooltip.hidden = true; };
+
+  function runTooltip(run, lines) {
+    const c = run.commit;
+    const msg = (c.message || '').split('\n')[0];
+    return [
+      ...lines,
+      run.tag ? h('div', { class: 't-title', text: refLabel(run.tag) }) : null,
+      msg ? h('div', { class: 't-msg', text: msg.length > 90 ? `${msg.slice(0, 88)}…` : msg }) : null,
+      h('div', { class: 't-meta' }, h('code', { text: c.id.slice(0, 7) }), ` ${fmtDateTime(run.date)}${c.author?.username ? ` · @${c.author.username}` : ''}`),
+    ].filter(Boolean);
+  }
+
+  // ---------- Scales and ticks
+
+  function scaleLinear(d0, d1, r0, r1) {
+    const k = (r1 - r0) / ((d1 - d0) || 1);
+    const f = v => r0 + (v - d0) * k;
+    f.invert = p => d0 + (p - r0) / k;
+    return f;
+  }
+  function scaleLog(d0, d1, r0, r1) {
+    const l0 = Math.log10(d0), k = (r1 - r0) / ((Math.log10(d1) - l0) || 1);
+    return v => r0 + (Math.log10(v) - l0) * k;
+  }
+  function niceStep(span, count) {
+    const raw = span / count, mag = 10 ** Math.floor(Math.log10(raw)), e = raw / mag;
+    return (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1) * mag;
+  }
+  function yAxis(values, log, height, tickUnit) {
+    const v = values.filter(x => Number.isFinite(x) && (!log || x > 0));
+    if (!v.length) return null;
+    let lo = Math.min(...v), hi = Math.max(...v);
+    if (log) {
+      lo /= 1.15; hi *= 1.15;
+      if (hi / lo < 3) { const mid = Math.sqrt(lo * hi); lo = mid / 1.8; hi = mid * 1.8; }
+      const ticks = [];
+      for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) {
+        for (const m of [1, 2, 5]) { const t = m * 10 ** e; if (t >= lo && t <= hi) ticks.push(t); }
+      }
+      const decades = Math.log10(hi / lo);
+      let shown = decades > 2.5 ? ticks.filter(t => Math.abs(Math.log10(t) % 1) < 1e-9) : ticks;
+      if (shown.length < 3) {
+        const step = niceStep(hi - lo, 3);
+        shown = [];
+        for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) shown.push(Number(t.toPrecision(12)));
+      }
+      return { scale: scaleLog(lo, hi, height, 0), ticks: shown };
+    }
+    const pad = (hi - lo) * 0.12 || hi * 0.05 || 1;
+    lo = Math.max(lo >= 0 ? 0 : -Infinity, lo - pad); hi += pad;
+    const u = tickUnit ? tickUnit(hi) : 1;
+    const step = niceStep((hi - lo) / u, 4) * u;
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    const ticks = [];
+    for (let t = lo; t <= hi + step / 2; t += step) ticks.push(Number(t.toPrecision(12)));
+    return { scale: scaleLinear(lo, hi, height, 0), ticks };
+  }
+
+  // Month-boundary ticks over an index axis, thinned to keep labels apart.
+  function timeTicks(runs, x, minGap = 64) {
+    const marks = [];
+    let prev = null;
+    runs.forEach((run, i) => {
+      const d = new Date(run.date), key = d.getFullYear() * 12 + d.getMonth();
+      if (prev !== null && key !== prev) marks.push({ i, d, key });
+      prev = key;
+    });
+    for (const step of [1, 2, 3, 6, 12, 24]) {
+      const picked = marks.filter(m => m.key % step === 0);
+      const ok = picked.every((m, j) => j === 0 || x(m.i) - x(picked[j - 1].i) >= minGap);
+      if (ok) {
+        const ticks = picked.map(m => ({
+          i: m.i,
+          label: step >= 12 || m.d.getMonth() === 0 ? String(m.d.getFullYear()) : m.d.toLocaleDateString('en-GB', { month: 'short' }),
+        }));
+        const d0 = new Date(runs[0].date);
+        if (!ticks.length || x(ticks[0].i) - x(0) >= minGap * 1.2) {
+          ticks.unshift({ i: 0, label: d0.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }), start: true });
+        } else if (!/^\d{4}$/.test(ticks[0].label)) {
+          ticks[0].label += ` ${new Date(runs[ticks[0].i].date).getFullYear()}`;
+        }
+        return ticks;
+      }
+    }
+    return [];
+  }
+
+  function labelTicks(runs, x, minGap = 44) {
+    const out = [];
+    for (let i = runs.length - 1; i >= 0; i--) {
+      if (out.length && x(out[out.length - 1].i) - x(i) < minGap) continue;
+      out.push({ i, label: runs[i].tickLabel });
+    }
+    return out.reverse();
+  }
+
+  // ---------- Line chart: raw runs as faint dots, a rolling median as the line, releases as hairlines.
+
+  function lineChart(bench, runs, opts = {}) {
+    const U = unitOf(bench.unit);
+    const log = opts.log ?? !!U.log;
+    const height = opts.height ?? 180;
+    const wrap = h('div', { class: 'pf-chart', tabindex: 0, role: 'img', 'aria-label': `${bench.name} over ${runs.length} runs` });
+    const render = () => {
+      const width = wrap.clientWidth || 600;
+      const m = { top: opts.releases?.length ? 18 : 8, right: 10, bottom: 22, left: 56 };
+      const pw = width - m.left - m.right, ph = height - m.top - m.bottom;
+      const values = bench.values;
+      const trend = opts.trend === false ? null : centeredMedian(values, opts.window ?? 7);
+      const y = yAxis(values, log, ph, U.tickUnit);
+      wrap.replaceChildren();
+      if (!y) { wrap.append(h('p', { class: 'pf-muted', text: 'No values in this range.' })); return; }
+      const x = scaleLinear(0, Math.max(1, runs.length - 1), 0, pw);
+      const root = s('svg', { width, height, viewBox: `0 0 ${width} ${height}` }, wrap);
+      const g = s('g', { transform: `translate(${m.left},${m.top})` }, root);
+
+      for (const t of y.ticks) {
+        const ty = Math.round(y.scale(t)) + 0.5;
+        s('line', { class: 'pf-grid-line', x1: 0, x2: pw, y1: ty, y2: ty }, g);
+        stext(g, -8, ty + 4, (U.axis ?? U.fmt)(t), { class: 'pf-tick', 'text-anchor': 'end' });
+      }
+      s('line', { class: 'pf-axis-line', x1: 0, x2: pw, y1: ph + 0.5, y2: ph + 0.5 }, g);
+      const xt = opts.categorical ? labelTicks(runs, x) : timeTicks(runs, x);
+      for (const t of xt) stext(g, x(t.i), ph + 16, t.label, { class: 'pf-tick', 'text-anchor': t.start ? 'start' : 'middle' });
+
+      let lastLabelX = Infinity;
+      for (const rel of [...(opts.releases ?? [])].reverse()) {
+        const rx = Math.round(x(rel.i)) + 0.5;
+        s('line', { class: 'pf-release', x1: rx, x2: rx, y1: 0, y2: ph }, g);
+        if (lastLabelX - rx > 40) { stext(g, rx, -6, rel.label, { class: 'pf-release-label', 'text-anchor': 'middle' }); lastLabelX = rx; }
+      }
+
+      const r = runs.length > 150 ? 1.75 : runs.length > 60 ? 2.25 : 3;
+      values.forEach((v, i) => {
+        if (Number.isFinite(v) && (!log || v > 0)) s('circle', { class: 'pf-raw', cx: x(i), cy: y.scale(v), r }, g);
+      });
+      if (trend) {
+        let d = '';
+        trend.forEach((v, i) => { if (Number.isFinite(v) && (!log || v > 0)) d += `${d ? 'L' : 'M'}${x(i).toFixed(1)},${y.scale(v).toFixed(1)}`; });
+        s('path', { class: 'pf-trend', d }, g);
+      }
+
+      const cross = s('line', { class: 'pf-cross', y1: 0, y2: ph, visibility: 'hidden' }, g);
+      const focus = s('circle', { class: 'pf-focus', r: 4.5, visibility: 'hidden' }, g);
+      const hit = s('rect', { class: 'pf-hit', x: -4, y: -m.top, width: pw + 8, height: ph + m.top }, g);
+      let active = -1;
+      const setActive = (i, cx, cy) => {
+        active = i;
+        const v = values[i];
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        if (Number.isFinite(v) && (!log || v > 0)) {
+          focus.setAttribute('cx', x(i)); focus.setAttribute('cy', y.scale(v)); focus.setAttribute('visibility', 'visible');
+        } else focus.setAttribute('visibility', 'hidden');
+        const lines = [
+          h('div', { class: 't-value', text: Number.isFinite(v) ? U.fmt(v) : 'No value (failed)' }),
+          trend && Number.isFinite(trend[i]) ? h('div', { class: 't-row' }, h('span', { class: 't-key', style: 'background:var(--mark)' }), `Rolling median ${U.fmt(trend[i])}`) : null,
+          bench.range[i] ? h('div', { class: 't-meta', text: `Range ${bench.range[i]}` }) : null,
+          ...prettyExtra(bench.extra[i]).slice(0, 4).map(t => h('div', { class: 't-meta', text: t })),
+        ].filter(Boolean);
+        const box = wrap.getBoundingClientRect();
+        showTooltip(runTooltip(runs[i], lines), cx ?? box.left + m.left + x(i), cy ?? box.top + m.top + ph / 2);
+      };
+      const clear = () => { active = -1; cross.setAttribute('visibility', 'hidden'); focus.setAttribute('visibility', 'hidden'); hideTooltip(); };
+      hit.addEventListener('pointermove', ev => {
+        const box = root.getBoundingClientRect();
+        const i = Math.max(0, Math.min(runs.length - 1, Math.round(x.invert(ev.clientX - box.left - m.left))));
+        setActive(i, ev.clientX, ev.clientY);
+      });
+      hit.addEventListener('pointerleave', clear);
+      hit.addEventListener('click', () => { if (active >= 0) openLink(runs[active].commit.url); });
+      wrap.onkeydown = ev => {
+        if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          setActive(Math.max(0, Math.min(runs.length - 1, (active < 0 ? runs.length : active) + (ev.key === 'ArrowLeft' ? -1 : 1))));
+        } else if (ev.key === 'Enter' && active >= 0) openLink(runs[active].commit.url);
+      };
+      wrap.onblur = clear;
+    };
+    requestAnimationFrame(render);
+    new ResizeObserver(() => render()).observe(wrap);
+    return wrap;
+  }
+
+  function sparkline(values, width = 180, height = 36) {
+    const root = s('svg', { width: '100%', height, viewBox: `0 0 ${width} ${height}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    const trend = centeredMedian(values, 5).map((v, i) => [i, v]).filter(([, v]) => Number.isFinite(v));
+    if (trend.length < 2) return root;
+    const vs = trend.map(([, v]) => v);
+    const lo = Math.min(...vs), hi = Math.max(...vs);
+    const x = scaleLinear(0, values.length - 1, 2, width - 4), y = scaleLinear(lo, hi === lo ? lo + 1 : hi, height - 4, 4);
+    s('path', { class: 'pf-spark', 'vector-effect': 'non-scaling-stroke', d: trend.map(([i, v], j) => `${j ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('') }, root);
+    const [li, lv] = trend[trend.length - 1];
+    s('circle', { class: 'pf-spark-end', cx: x(li), cy: y(lv), r: 3.5 }, root);
+    return root;
+  }
+
+  // ---------- Heatmap: one row per benchmark, one column per run, colored by change.
+
+  function heatmap(rows, runs, opts = {}) {
+    const wrap = h('div', { class: 'pf-chart' });
+    const rowH = 18;
+    const render = () => {
+      const width = wrap.clientWidth || 900;
+      const m = { top: opts.releases?.length ? 44 : 20, right: 150, bottom: 6, left: opts.labelWidth ?? 120 };
+      const pw = width - m.left - m.right;
+      const height = m.top + rows.length * rowH + m.bottom;
+      const cw = pw / runs.length;
+      const gap = cw >= 5 ? 1 : 0;
+      wrap.replaceChildren();
+      const root = s('svg', { width, height, viewBox: `0 0 ${width} ${height}` }, wrap);
+      const g = s('g', { transform: `translate(${m.left},${m.top})` }, root);
+      const x = i => i * cw;
+
+      const ticks = opts.categorical ? labelTicks(runs, i => x(i) + cw / 2, 44) : timeTicks(runs, x, 56);
+      for (const t of ticks) stext(g, x(t.i) + (opts.categorical ? cw / 2 : 0), -6, t.label, { class: 'pf-tick', 'text-anchor': opts.categorical ? 'middle' : 'start' });
+      let lastLabelX = Infinity;
+      for (const rel of [...(opts.releases ?? [])].reverse()) {
+        const rx = Math.round(x(rel.i)) + 0.5;
+        // Labels sit above the month row; the line skips it so month text stays readable
+        s('line', { class: 'pf-release', x1: rx, x2: rx, y1: -28, y2: -20 }, g);
+        s('line', { class: 'pf-release', x1: rx, x2: rx, y1: -2, y2: rows.length * rowH }, g);
+        if (lastLabelX - rx > 40) { stext(g, rx, -31, rel.label, { class: 'pf-release-label', 'text-anchor': 'middle' }); lastLabelX = rx; }
+      }
+
+      rows.forEach((row, ri) => {
+        const ry = ri * rowH;
+        const rg = s('g', { class: `pf-row${opts.active === row.name ? ' active' : ''}` }, g);
+        s('rect', { class: 'pf-row-bg', x: -m.left, y: ry, width: width, height: rowH }, rg);
+        s('rect', { class: 'pf-lane', x: 0, y: ry + 1, width: pw, height: rowH - 2 }, rg);
+        const label = stext(rg, -8, ry + rowH / 2 + 4, row.label, { class: 'pf-label', 'text-anchor': 'end' });
+        const maxChars = Math.floor((m.left - 14) / 6.6);
+        if (row.label.length > maxChars) { label.textContent = `${row.label.slice(0, maxChars - 1)}…`; s('title', {}, label).textContent = row.label; }
+        row.cells.forEach((cell, ci) => {
+          if (!cell.cls) return;
+          s('rect', { class: cell.cls, x: x(ci) + gap / 2, y: ry + 1, width: Math.max(cw - gap, 0.6), height: rowH - 2, rx: cw > 6 ? 1.5 : 0 }, rg);
+        });
+        const last = row.latest;
+        stext(rg, pw + 10, ry + rowH / 2 + 4, last.text, { class: `pf-label${last.cls ? ` pf-ratio-${last.cls}` : ''}` });
+        rg.addEventListener('click', () => opts.onRow?.(row));
+      });
+
+      const hl = s('rect', { class: 'pf-col-hl', visibility: 'hidden', rx: 2 }, g);
+      const hit = s('rect', { class: 'pf-hit', x: 0, y: 0, width: pw, height: rows.length * rowH }, g);
+      hit.addEventListener('pointermove', ev => {
+        const box = root.getBoundingClientRect();
+        const ci = Math.max(0, Math.min(runs.length - 1, Math.floor((ev.clientX - box.left - m.left) / cw)));
+        const ri = Math.max(0, Math.min(rows.length - 1, Math.floor((ev.clientY - box.top - m.top) / rowH)));
+        const row = rows[ri], cell = row.cells[ci];
+        hl.setAttribute('x', x(ci)); hl.setAttribute('y', ri * rowH + 0.5);
+        hl.setAttribute('width', Math.max(cw, 2)); hl.setAttribute('height', rowH - 1);
+        hl.setAttribute('visibility', 'visible');
+        showTooltip(runTooltip(runs[ci], [
+          h('div', { class: 't-title', text: row.name }),
+          h('div', { class: 't-value', text: cell.valueText }),
+          cell.changeText ? h('div', { class: 't-row' }, h('span', { class: `pf-delta-${cell.changeCls}`, text: cell.changeText }), h('span', { class: 'pf-muted', text: ` ${opts.baseLabel}` })) : null,
+          ...cell.extra.slice(0, 3).map(t => h('div', { class: 't-meta', text: t })),
+        ].filter(Boolean)), ev.clientX, ev.clientY);
+      });
+      hit.addEventListener('pointerleave', () => { hl.setAttribute('visibility', 'hidden'); hideTooltip(); });
+      hit.addEventListener('click', ev => {
+        const box = root.getBoundingClientRect();
+        const ri = Math.max(0, Math.min(rows.length - 1, Math.floor((ev.clientY - box.top - m.top) / rowH)));
+        opts.onRow?.(rows[ri]);
+      });
+    };
+    requestAnimationFrame(render);
+    new ResizeObserver(() => render()).observe(wrap);
+    return wrap;
+  }
+
+  function heatmapRows(benches, runs, colorBy, k) {
+    return benches.map(b => {
+      const U = unitOf(b.unit);
+      const all = [...(b.before ?? []), ...b.values];
+      const offset = (b.before ?? []).length;
+      const startBase = median(b.values.slice(0, 5));
+      const cells = b.values.map((v, i) => {
+        const extra = prettyExtra(b.extra[i]);
+        if (U.failures) {
+          return { cls: v > 0 ? 'c-fail' : Number.isFinite(v) ? 'c-eq' : null, valueText: Number.isFinite(v) ? U.fmt(v) : 'No value', extra };
+        }
+        if (!Number.isFinite(v)) return { cls: 'c-fail', valueText: 'No value (failed)', extra };
+        const base = colorBy === 'start' ? startBase : trailingBase(all, offset + i, k);
+        // Over several runs, a change must persist in 2 of 3 runs to color a cell, so single noisy runs stay gray.
+        const level = colorBy === 'start' || k === 1 ? v : median(all.slice(offset + i, offset + i + 3));
+        const info = ratioInfo(v, base, b.unit);
+        return { cls: changeClass(level / base, b.unit) ?? 'c-eq', valueText: U.fmt(v), changeText: info.text, changeCls: info.cls, extra };
+      });
+      const lastIdx = b.values.length - 1;
+      const latestV = b.values[lastIdx];
+      let latest = { text: Number.isFinite(latestV) ? U.fmt(latestV) : '–', cls: '' };
+      if (U.failures) latest = { text: Number.isFinite(latestV) ? U.fmt(latestV) : '–', cls: latestV > 0 ? 'worse' : '' };
+      return { name: b.name, label: b.short || b.name, bench: b, cells, latest };
+    });
+  }
+
+  // ---------- Dot plot comparing a run against a baseline, as on comunica.dev/performance
+
+  function dotPlot(rows, unit, opts = {}) {
+    const U = unitOf(unit);
+    const wrap = h('div', { class: 'pf-chart' });
+    const rowH = 26;
+    const render = () => {
+      const width = wrap.clientWidth || 800;
+      const m = { top: 22, right: 150, bottom: 6, left: opts.labelWidth ?? 170 };
+      const pw = width - m.left - m.right;
+      const height = m.top + rows.length * rowH + m.bottom;
+      const vals = rows.flatMap(r => [r.value, r.base?.min, r.base?.max]).filter(v => Number.isFinite(v) && v > 0);
+      wrap.replaceChildren();
+      if (!vals.length) return;
+      const y = yAxis(vals, true, pw);
+      const x = v => pw - y.scale(v);
+      const ok = v => Number.isFinite(v) && v > 0;
+      const root = s('svg', { width, height, viewBox: `0 0 ${width} ${height}` }, wrap);
+      const g = s('g', { transform: `translate(${m.left},${m.top})` }, root);
+      for (const t of y.ticks) {
+        const tx = Math.round(x(t)) + 0.5;
+        s('line', { class: 'pf-grid-line', x1: tx, x2: tx, y1: -4, y2: rows.length * rowH }, g);
+        stext(g, tx, -8, (U.axis ?? U.fmt)(t), { class: 'pf-tick', 'text-anchor': 'middle' });
+      }
+      rows.forEach((row, ri) => {
+        const cy = ri * rowH + rowH / 2;
+        const rg = s('g', { class: 'pf-row', tabindex: 0 }, g);
+        s('rect', { class: 'pf-row-bg', x: -m.left, y: ri * rowH, width, height: rowH }, rg);
+        const label = stext(rg, -10, cy + 4, row.label, { class: 'pf-label', 'text-anchor': 'end' });
+        const maxChars = opts.maxChars ?? 24;
+        if (row.label.length > maxChars) { label.textContent = `${row.label.slice(0, maxChars - 1)}…`; s('title', {}, label).textContent = row.label; }
+        const b = row.base;
+        if (b && ok(b.median) && ok(row.value)) s('line', { class: 'pf-link', x1: x(b.median), x2: x(row.value), y1: cy, y2: cy }, rg);
+        if (b && b.n > 1 && ok(b.min) && b.max > b.min) s('line', { class: 'pf-whisker', x1: x(b.min), x2: x(b.max), y1: cy, y2: cy }, rg);
+        if (b && ok(b.median)) s('circle', { class: 'pf-dot-base', cx: x(b.median), cy, r: 5 }, rg);
+        if (ok(row.value)) {
+          s('circle', { class: row.resultsDiffer ? 'pf-dot-hollow' : 'pf-dot-head', cx: x(row.value), cy, r: 5.5 }, rg);
+        } else {
+          const cx = pw - 8;
+          s('path', { class: 'pf-x', d: `M${cx - 4},${cy - 4}L${cx + 4},${cy + 4}M${cx - 4},${cy + 4}L${cx + 4},${cy - 4}` }, rg);
+        }
+        const info = row.info;
+        stext(rg, pw + 12, cy + 4, info.text, { class: `pf-label pf-ratio-${info.cls}` });
+        const show = ev => {
+          const box = rg.getBoundingClientRect();
+          showTooltip([
+            h('div', { class: 't-title', text: row.name }),
+            h('div', { class: 't-row' }, h('span', { class: 't-key', style: 'background:var(--mark)' }), h('strong', { text: Number.isFinite(row.value) ? U.fmt(row.value) : 'failed' }), ` ${opts.headLabel}`),
+            b ? h('div', { class: 't-row' }, h('span', { class: 't-key', style: 'background:var(--base)' }), h('strong', { text: Number.isFinite(b.median) ? U.fmt(b.median) : '–' }), ` ${opts.baseLabel}${b.n > 1 ? ` (${U.fmt(b.min)} – ${U.fmt(b.max)})` : ''}`) : null,
+            h('div', { class: `pf-delta-${info.cls}`, text: info.text }),
+            row.resultsDiffer ? h('div', { class: 't-meta', text: `Different result count: ${row.resultsDiffer}` }) : null,
+          ].filter(Boolean), ev.clientX ?? box.left + m.left + pw / 2, ev.clientY ?? box.top);
+        };
+        rg.addEventListener('pointermove', show);
+        rg.addEventListener('focus', show);
+        rg.addEventListener('pointerleave', hideTooltip);
+        rg.addEventListener('blur', hideTooltip);
+      });
+    };
+    requestAnimationFrame(render);
+    new ResizeObserver(() => render()).observe(wrap);
+    return wrap;
+  }
+
+  // ---------- Shared page pieces
+
+  function seg(label, options, value, onChange) {
+    return h('div', { class: 'pf-control' },
+      h('span', { class: 'pf-control-label', text: label }),
+      h('div', { class: 'pf-seg', role: 'group', 'aria-label': label },
+        options.map(([v, text, disabled]) => h('button', {
+          type: 'button', 'aria-pressed': String(v === value), disabled: !!disabled, text,
+          onclick: () => v !== value && onChange(v),
+        }))));
+  }
+
+  function tableToggle(buildTable, label = 'Show the values as a table') {
+    const box = h('div', {});
+    let open = false;
+    const btn = h('button', { class: 'pf-toggle', type: 'button', text: label, onclick: () => {
+      open = !open;
+      btn.textContent = open ? 'Hide the table' : label;
+      box.replaceChildren(...(open ? [h('div', { class: 'pf-table-wrap' }, buildTable())] : []));
+    } });
+    return h('div', {}, btn, box);
+  }
+
+  function legend(items) {
+    return h('div', { class: 'pf-legend' }, items);
+  }
+  const diverging = (unit, extraLabel) => {
+    const U = unitOf(unit);
+    const top = nf(U.bins[2], 3), eq = nf(U.bins[0], 3);
+    return legend([
+      h('span', { class: 'item' }, `≥${top}× ${U.better}`, h('span', { class: 'pf-scale' },
+        ['f3', 'f2', 'f1', 'eq', 's1', 's2', 's3'].map(c => h('span', { style: `background:var(--${c === 'eq' ? 'neutral' : (c[0] === 'f' ? 'faster-' : 'slower-') + c[1]})` }))), `≥${top}× ${U.worse}`),
+      h('span', { class: 'item pf-muted', text: `gray: within ${eq}×` }),
+      h('span', { class: 'item pf-muted', text: extraLabel }),
+      h('span', { class: 'item' }, h('span', { class: 'sw', style: 'background:var(--fail)' }), 'Failed'),
+    ]);
+  };
+
+  function navBar(manifest, currentProject) {
+    return h('nav', { class: 'pf-nav' },
+      h('a', { class: 'pf-brand', href: homeUrl }, h('img', { src: `${ASSETS}/logo-white.svg`, alt: 'Comunica' }), h('span', { text: 'Performance' })),
+      h('ul', {}, manifest.projects.map(p => h('li', {}, h('a', {
+        href: viewUrl(p.refs[p.mainRef].kinds[p.summaryKind].path), class: p.id === currentProject ? 'active' : null, text: projectName(p.id),
+      }))), h('li', {}, h('a', { href: 'https://comunica.dev/performance/', text: 'comunica.dev' }))));
+  }
+
+  function viewUrl(path, params = {}) {
+    if (SPA) return `#${hashOf(path)}`;
+    const q = new URLSearchParams({ path, ...params });
+    return `view.html?${q}`;
+  }
+
+  function openLink(url) {
+    if (!url) return;
+    const a = h('a', { href: url, target: '_blank', rel: 'noopener' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
+  function footer(extra) {
+    return h('footer', { class: 'pf-footer' }, extra,
+      h('span', {}, 'Recorded by ', h('a', { href: 'https://github.com/benchmark-action/github-action-benchmark', text: 'github-action-benchmark' })),
+      h('span', {}, 'Prototype view, data unchanged'));
+  }
+
+  // ---------- Landing page
+
+  let manifestPromise;
+  const loadManifest = () => (manifestPromise ??= fetch(MANIFEST_URL).then(res => res.json()));
+  function setNav(nav) {
+    document.querySelector('.pf-nav')?.remove();
+    document.body.prepend(nav);
+  }
+
+  async function renderLanding() {
+    const manifest = await loadManifest();
+    setNav(navBar(manifest, null));
+    const main = document.getElementById('main');
+    main.replaceChildren(
+      h('h1', { class: 'pf-title', text: 'Performance results' }),
+      h('p', { class: 'pf-lead', text: 'Continuous performance measurements of the Comunica projects. Every push to a main branch, feature branch and release tag runs the benchmarks below, so the effect of each change stays visible.' }),
+    );
+    for (const p of manifest.projects) main.append(projectSection(p));
+    main.append(footer());
+  }
+
+  function projectSection(p) {
+    const mainRef = p.refs[p.mainRef];
+    const sum = p.summary;
+    const dates = sum.dates;
+    const lastDate = dates[dates.length - 1];
+    const backIdx = Math.max(0, dates.findIndex(d => d >= lastDate - 90 * 864e5));
+    const tile = (label, values, unit, href) => {
+      const U = unitOf(unit);
+      const now = median(values.slice(-5)), then = median(values.slice(backIdx, backIdx + 5));
+      const info = ratioInfo(now, then, unit);
+      const firstIdx = values.findIndex(Number.isFinite);
+      const delta = Number.isFinite(then)
+        ? [h('span', { class: `pf-delta-${info.cls}`, text: info.text }), h('span', { class: 'pf-muted', text: ' vs. 90 days ago' })]
+        : [h('span', { class: 'pf-muted', text: `Added ${ago(dates[firstIdx])}` })];
+      return h('a', { class: 'pf-tile', href },
+        h('span', { class: 'pf-tile-label', title: label, text: label }),
+        h('span', { class: 'pf-tile-value', text: Number.isFinite(now) ? U.fmt(now) : '–' }),
+        h('span', { class: 'pf-tile-delta' }, delta),
+        sparkline(values));
+    };
+    const summaryPath = mainRef.kinds[p.summaryKind].path;
+    let tiles;
+    if (sum.benches.length > 16 && sum.benches.every(b => b.unit === 'ratio to reference')) {
+      const agg = dates.map((_, i) => {
+        const rs = sum.benches.map(b => b.values[i]).filter(v => v > 0);
+        return rs.length ? geomean(rs) : NaN;
+      });
+      tiles = [tile(`Geometric mean of ${sum.benches.length} benchmarks`, agg, sum.benches[0].unit, viewUrl(summaryPath))];
+    } else {
+      tiles = sum.benches.filter(b => b.values.slice(-10).some(v => v != null)).map(b => tile(b.name, b.values.map(v => v ?? NaN), b.unit, viewUrl(summaryPath, { focus: b.name })));
+    }
+    const branches = Object.values(p.refs).filter(r => r.type === 'branch')
+      .map(r => ({ r, last: Math.max(...Object.values(r.kinds).map(k => k.last)) }))
+      .sort((a, b) => b.last - a.last).slice(0, 6);
+    const tags = tagsOf(p, p.summaryKind).reverse().slice(0, 8);
+    const kindLinks = Object.keys(mainRef.kinds).sort((a, b) => kindOrder(a) - kindOrder(b));
+    return h('section', { class: 'pf-project' },
+      h('div', { class: 'pf-project-head' },
+        h('h2', {}, h('a', { href: viewUrl(summaryPath), text: projectName(p.id) })),
+        h('span', { class: 'pf-muted' }, `${mainRef.ref} · ${mainRef.kinds[p.summaryKind].runs} runs · last ${ago(lastDate)} · `, h('a', { href: p.repoUrl, text: p.repoUrl.replace('https://github.com/', '') }))),
+      h('div', { class: 'pf-tiles' }, tiles),
+      h('div', { class: 'pf-linkrow' }, h('span', { class: 'label', text: 'Results' }), kindLinks.map(k => h('a', { href: viewUrl(mainRef.kinds[k].path), text: KIND_SHORT[k] ?? k }))),
+      branches.length ? h('div', { class: 'pf-linkrow' }, h('span', { class: 'label', text: 'Branches' }),
+        branches.map(({ r, last }) => h('a', { href: viewUrl((r.kinds[p.summaryKind] ?? Object.values(r.kinds)[0]).path), title: `Last run ${fmtDate(last)}` }, r.ref, h('span', { class: 'pf-muted', text: ` ${ago(last)}` })))) : null,
+      tags.length ? h('div', { class: 'pf-linkrow' }, h('span', { class: 'label', text: 'Releases' }),
+        tags.map(t => h('a', { href: viewUrl(p.refs[t].kinds[p.summaryKind].path), text: refLabel(t) }))) : null,
+    );
+  }
+
+  // ---------- Results page
+
+  async function renderView(spaPath) {
+    const params = new URLSearchParams(SPA ? '' : location.search);
+    const manifest = await loadManifest();
+    const path = spaPath || params.get('path') || derivePath();
+    const parts = path.split('/');
+    const project = manifest.projects.find(p => p.id === parts[0]);
+    const kind = parts[parts.length - 1];
+    const ref = parts.slice(1, -1).join('/');
+    const refInfo = project?.refs[ref];
+    setNav(navBar(manifest, project?.id));
+    const main = document.getElementById('main');
+    if (!refInfo?.kinds[kind]) { main.replaceChildren(h('p', { text: `No results at ${path}.` })); return; }
+
+    const series = extract(await loadData(path));
+    const mainRef = project.refs[project.mainRef];
+    const tags = tagsOf(project, kind);
+    const isMain = refInfo.type === 'main';
+    const canCompare = refInfo.type === 'tag' ? tags.indexOf(ref) > 0 || !!mainRef?.kinds[kind] : !isMain && !!mainRef?.kinds[kind];
+    const canReleases = isMain && tags.length >= 2;
+    const state = {
+      view: params.get('view') || (isMain || series.runs.length >= 8 ? 'history' : canCompare ? 'compare' : 'history'),
+      range: params.get('range') || (series.runs.length > 120 ? '1y' : 'all'),
+      scale: params.get('scale') || 'auto',
+      group: params.get('group'),
+      colorBy: params.get('color') || 'trailing',
+      base: params.get('base') || (refInfo.type === 'tag' && tags.indexOf(ref) > 0 ? 'release' : 'main'),
+      sort: params.get('sort') || 'change',
+      focus: params.get('focus'),
+    };
+    if (state.view === 'compare' && !canCompare) state.view = 'history';
+    if (series.runs.length < 2 && state.view === 'history' && canCompare) state.view = 'compare';
+
+    const update = patch => {
+      Object.assign(state, patch);
+      const q = new URLSearchParams({ path });
+      for (const [k, v] of Object.entries({ view: state.view, range: state.range, scale: state.scale, group: state.group, color: state.colorBy, base: state.base, sort: state.sort })) if (v) q.set(k, v);
+      if (!SPA) history.replaceState(null, '', `?${q}`);
+      draw();
+    };
+
+    const refs = Object.values(project.refs).filter(r => r.kinds[kind]).sort((a, b) => {
+      const t = { main: 0, branch: 1, tag: 2 };
+      return t[a.type] - t[b.type] || (a.type === 'tag' ? semverCmp(b.ref, a.ref) : a.ref.localeCompare(b.ref));
+    });
+    const header = [
+      h('div', { class: 'pf-crumbs' },
+        h('a', { href: homeUrl, text: 'Performance' }), h('span', { class: 'sep' }),
+        h('a', { href: viewUrl(mainRef.kinds[project.summaryKind].path), text: projectName(project.id) }), h('span', { class: 'sep' }),
+        h('select', { 'aria-label': 'Branch or release', onchange: ev => { location.assign(viewUrl(project.refs[ev.target.value].kinds[kind].path)); } },
+          refs.map(r => h('option', { value: r.ref, selected: r.ref === ref, text: `${refLabel(r.ref)}${r.type === 'tag' ? ' (release)' : ''}` })))),
+      h('h1', { class: 'pf-title', text: KIND_TITLE[kind] ?? series.name }),
+      h('p', { class: 'pf-meta' },
+        `${series.runs.length} run${series.runs.length === 1 ? '' : 's'} of `, h('a', { href: series.repoUrl, text: series.repoUrl.replace('https://github.com/', '') }),
+        ` on ${refLabel(ref)}`, series.runs.length > 1 ? `, from ${fmtDate(series.runs[0].date)} to ${fmtDate(series.runs[series.runs.length - 1].date)}` : `, measured ${fmtDateTime(series.runs[0].date)}`,
+        `. ${series.benches.length} benchmarks.`),
+      h('div', { class: 'pf-controls' },
+        h('div', { class: 'pf-control' }, h('span', { class: 'pf-control-label', text: 'Results' }),
+          h('div', { class: 'pf-seg' }, Object.keys(refInfo.kinds).sort((a, b) => kindOrder(a) - kindOrder(b)).map(k => h('a', {
+            href: viewUrl(refInfo.kinds[k].path), 'aria-current': k === kind ? 'page' : null, text: KIND_SHORT[k] ?? k,
+          }))))),
+    ];
+    const controls = h('div', { class: 'pf-controls' });
+    const content = h('div', {});
+    main.replaceChildren(...header, controls, content, footer(h('a', { href: `${ROOT}/${path}/data.js`, text: 'Raw data.js' })));
+
+    const releaseMarks = await releaseMarkers(project, kind, isMain, series);
+
+    async function draw() {
+      const multi = series.benches.filter(b => !unitOf(b.unit).failures).length > 24;
+      const views = [['history', 'History', series.runs.length < 2], ['compare', 'Compare', !canCompare]];
+      if (canReleases) views.push(['releases', 'Releases']);
+      const groups = [...new Set(series.benches.map(b => b.group))];
+      const ctl = [seg('View', views, state.view, v => update({ view: v }))];
+      if (state.view === 'history' && series.runs.length > 30) {
+        ctl.push(seg('Range', [['50', 'Last 50 runs'], ['6m', '6 months'], ['1y', '1 year'], ['all', 'All']], state.range, v => update({ range: v })));
+      }
+      if (state.view !== 'compare' && !multi) ctl.push(seg('Scale', [['auto', 'Auto'], ['log', 'Log'], ['linear', 'Linear']], state.scale, v => update({ scale: v })));
+      if (state.view === 'history' && multi) ctl.push(seg('Color by', [['trailing', 'Change vs. previous 10 runs'], ['start', 'Change since start of range']], state.colorBy, v => update({ colorBy: v })));
+      if (state.view === 'compare') {
+        const opts = [];
+        if (refInfo.type === 'tag' && tags.indexOf(ref) > 0) opts.push(['release', `Previous release (${refLabel(tags[tags.indexOf(ref) - 1])})`]);
+        if (mainRef.kinds[kind]) opts.push(['main', mainRef.ref]);
+        ctl.push(seg('Baseline', opts, state.base, v => update({ base: v })));
+        if (series.benches.length > 12) ctl.push(seg('Order', [['change', 'Largest change first'], ['name', 'Benchmark order']], state.sort, v => update({ sort: v })));
+      }
+      controls.replaceChildren(...ctl);
+      content.style.opacity = '.5';
+      try {
+        let nodes;
+        if (state.view === 'compare') nodes = await compareView(groups);
+        else if (state.view === 'releases') nodes = await releasesView(groups, multi);
+        else nodes = historyView(groups, multi);
+        content.replaceChildren(...nodes.flat().filter(Boolean));
+      } catch (e) {
+        content.replaceChildren(h('p', { class: 'pf-note', text: String(e.message || e) }));
+      }
+      content.style.opacity = '';
+    }
+
+    function scaleFor(unit) {
+      return state.scale === 'auto' ? !!unitOf(unit).log : state.scale === 'log';
+    }
+
+    function rangeStart() {
+      const runs = series.runs;
+      if (state.range === '50') return Math.max(0, runs.length - 50);
+      if (state.range === 'all') return 0;
+      const days = state.range === '6m' ? 182 : 365;
+      const from = runs[runs.length - 1].date - days * 864e5;
+      const i = runs.findIndex(r => r.date >= from);
+      return i < 0 ? 0 : i;
+    }
+
+    function groupChips(groups, counts) {
+      if (groups.length < 2) return null;
+      if (!state.group || !groups.includes(state.group)) state.group = groups[0];
+      return h('div', { class: 'pf-chips', role: 'group', 'aria-label': 'Benchmark' },
+        groups.map(gname => h('button', { type: 'button', class: 'pf-chip', 'aria-pressed': String(gname === state.group), onclick: () => update({ group: gname }) },
+          gname || 'Other', h('span', { class: 'n', text: counts[gname] }))));
+    }
+
+    function historyView(groups, multi) {
+      const from = rangeStart();
+      const view = from ? sliceSeries(series, from) : series;
+      const marks = releaseMarks.filter(r => r.i >= from).map(r => ({ ...r, i: r.i - from }));
+      if (!multi) return cardsView(view, marks);
+      const counts = Object.fromEntries(groups.map(gname => [gname, series.benches.filter(b => b.group === gname).length]));
+      const chips = groupChips(groups, counts);
+      const benches = view.benches.filter(b => groups.length < 2 || b.group === state.group);
+      const timeUnit = benches.find(b => !unitOf(b.unit).failures)?.unit ?? 'ms';
+      const rows = heatmapRows(benches, view.runs, state.colorBy, 10);
+      const focusName = rows.some(r => r.name === state.focus) ? state.focus : rows.find(r => !unitOf(r.bench.unit).failures)?.name;
+      const focusBox = h('div', {});
+      const showFocus = row => {
+        state.focus = row.name;
+        const b = row.bench;
+        focusBox.replaceChildren(h('div', { class: 'pf-card' },
+          cardHead(b, view.runs),
+          lineChart(b, view.runs, { log: scaleFor(b.unit), releases: marks, height: 220 })));
+        hm.querySelectorAll('.pf-row').forEach((el, i) => el.classList.toggle('active', rows[i]?.name === row.name));
+      };
+      const hm = heatmap(rows, view.runs, {
+        releases: marks,
+        labelWidth: Math.min(280, 24 + 6.6 * Math.max(...rows.map(r => r.label.length))),
+        baseLabel: state.colorBy === 'start' ? 'vs. start of range' : 'vs. previous 10 runs',
+        onRow: showFocus,
+        active: focusName,
+      });
+      const focusRow = rows.find(r => r.name === focusName);
+      if (focusRow) requestAnimationFrame(() => showFocus(focusRow));
+      return [
+        chips,
+        diverging(timeUnit, state.colorBy === 'start' ? 'Each cell compared to the median of the first 5 runs in range' : 'Each cell: median of the run and the 2 after it, compared to the median of the 10 runs before it'),
+        hm,
+        h('p', { class: 'pf-caption', text: 'Hover a cell for its run, click a row to plot its history. The right column shows the latest value.' }),
+        focusBox,
+        tableToggle(() => valuesTable(benches, view.runs.slice(-20))),
+      ];
+    }
+
+    function cardHead(b, runs) {
+      const U = unitOf(b.unit);
+      const last = b.values.length - 1;
+      const v = b.values[last];
+      const base = trailingBase([...(b.before ?? []), ...b.values], (b.before ?? []).length + last, 10);
+      const info = ratioInfo(v, base, b.unit);
+      return h('div', { class: 'pf-card-head' },
+        h('h3', { class: 'pf-card-title', text: b.short || b.name }),
+        b.group ? h('span', { class: 'pf-card-sub', text: b.group }) : null,
+        h('span', { class: 'pf-card-value', text: Number.isFinite(v) ? U.fmt(v) : 'failed' }),
+        h('span', { class: 'pf-card-delta' }, h('span', { class: `pf-delta-${info.cls}`, text: info.text }), h('span', { class: 'pf-muted', text: ' latest run vs. the 10 before it' })));
+    }
+
+    function cardsView(view, marks) {
+      const benches = view.benches.filter(b => b.values.some(Number.isFinite));
+      const cards = benches.map(b => {
+        const card = h('div', { class: 'pf-card', id: `b-${encodeURIComponent(b.name)}` },
+          cardHead(b, view.runs),
+          lineChart(b, view.runs, { log: scaleFor(b.unit), releases: marks }));
+        return card;
+      });
+      if (state.focus) requestAnimationFrame(() => document.getElementById(`b-${encodeURIComponent(state.focus)}`)?.scrollIntoView({ block: 'center' }));
+      return [
+        legend([
+          h('span', { class: 'item' }, h('span', { class: 'dt', style: 'background:var(--mark-soft)' }), 'Single run'),
+          h('span', { class: 'item' }, h('span', { class: 'ln' }), 'Rolling median of 7 runs'),
+          marks.length ? h('span', { class: 'item' }, h('span', { class: 'sw', style: 'width:1px;height:14px;background:var(--axis);border-radius:0' }), 'Release') : null,
+          h('span', { class: 'item pf-muted', text: 'Click a point to open its commit' }),
+        ]),
+        h('div', { class: 'pf-grid' }, cards),
+        tableToggle(() => valuesTable(benches, view.runs.slice(-20))),
+      ];
+    }
+
+    async function compareView(groups) {
+      const head = series;
+      const hi = head.runs.length - 1;
+      let baseSeries, baseIdx, baseLabel;
+      if (state.base === 'release' && refInfo.type === 'tag' && tags.indexOf(ref) > 0) {
+        const prev = tags[tags.indexOf(ref) - 1];
+        baseSeries = extract(await loadData(project.refs[prev].kinds[kind].path));
+        baseIdx = [baseSeries.runs.length - 1];
+        baseLabel = refLabel(prev);
+      } else {
+        baseSeries = extract(await loadData(mainRef.kinds[kind].path));
+        const until = head.runs[hi].date;
+        let end = baseSeries.runs.findIndex(r => r.date > until);
+        if (end < 0) end = baseSeries.runs.length;
+        if (end === 0) end = Math.min(5, baseSeries.runs.length);
+        baseIdx = [];
+        for (let i = end - 1; i >= 0 && baseIdx.length < 5; i--) baseIdx.push(i);
+        baseLabel = `${mainRef.ref}`;
+      }
+      const baseRuns = baseIdx.map(i => baseSeries.runs[i]);
+      const baseMap = new Map(baseSeries.benches.map(b => [b.name, b]));
+      const rows = head.benches.map(b => {
+        const bb = baseMap.get(b.name);
+        const bvals = bb ? baseIdx.map(i => bb.values[i]).filter(Number.isFinite) : [];
+        const base = bvals.length ? { median: median(bvals), min: Math.min(...bvals), max: Math.max(...bvals), n: bvals.length } : null;
+        const value = b.values[hi];
+        const hr = resultCounts(b.extra[hi]), br = bb ? resultCounts(bb.extra[baseIdx[0]]) : null;
+        return {
+          name: b.name, label: groups.length > 1 && state.group === '*' ? b.name : (b.short || b.name), group: b.group, unit: b.unit,
+          value, base, info: base ? ratioInfo(value, base.median, b.unit) : { cls: 'na', text: 'new' },
+          resultsDiffer: hr && br && hr !== br ? `${hr} here, ${br} on ${baseLabel}` : null,
+        };
+      });
+      const scored = rows.filter(r => !unitOf(r.unit).failures && r.info.r);
+      const count = cls => scored.filter(r => r.info.cls === cls).length;
+      const gm = scored.length ? geomean(scored.map(r => r.info.r)) : NaN;
+      const gmInfo = ratioInfo(gm, 1, scored[0]?.unit ?? 'ms');
+      const failedHere = rows.filter(r => !unitOf(r.unit).failures && !Number.isFinite(r.value) && r.base).length;
+      const differ = rows.filter(r => r.resultsDiffer).length;
+      const baseDesc = baseRuns.length > 1
+        ? `the median of ${baseRuns.length} runs on ${baseLabel} up to ${fmtDate(baseRuns[0].date)} (${baseRuns.map(r => r.label).reverse().join(', ')}); whiskers show their range`
+        : `${baseLabel} (${baseRuns[0].label}, ${fmtDate(baseRuns[0].date)})`;
+      const unitWord = unitOf(scored[0]?.unit ?? 'ms');
+      const summary = h('div', { class: 'pf-summary' },
+        h('div', { class: 'pf-stat' }, h('strong', { text: gmInfo.text }), h('span', { text: `overall (geometric mean of ${scored.length})` })),
+        h('div', { class: 'pf-stat' }, h('strong', {}, h('span', { class: 'key', style: 'background:var(--faster-3)' }), String(count('better'))), h('span', { text: unitWord.better })),
+        h('div', { class: 'pf-stat' }, h('strong', {}, h('span', { class: 'key', style: 'background:var(--neutral)' }), String(count('eq'))), h('span', { text: `about equal (within ${nf(unitWord.tol, 3)}×)` })),
+        h('div', { class: 'pf-stat' }, h('strong', {}, h('span', { class: 'key', style: 'background:var(--slower-2)' }), String(count('worse'))), h('span', { text: unitWord.worse })),
+        failedHere || differ ? h('div', { class: 'pf-stat' }, h('strong', { text: String(failedHere + differ) }), h('span', { text: `${failedHere} failed, ${differ} with a different result count` })) : null,
+      );
+
+      let shown = rows.filter(r => !unitOf(r.unit).failures);
+      let chips = null;
+      if (groups.length > 1) {
+        const counts = Object.fromEntries(groups.map(gname => [gname, shown.filter(r => r.group === gname).length]));
+        chips = groupChips(['*', ...groups], { '*': shown.length, ...counts });
+        chips.querySelector('button').firstChild.textContent = 'All';
+        if (state.group !== '*') shown = shown.filter(r => r.group === state.group);
+        else shown.forEach(r => { r.label = r.name; });
+      }
+      if (state.sort === 'change' && shown.length > 12) shown = [...shown].sort((a, b) => Math.abs(Math.log(b.info.r || 1)) - Math.abs(Math.log(a.info.r || 1)));
+      const units = [...new Set(shown.map(r => r.unit))];
+      const headLabel = `${refLabel(ref)} (${head.runs[hi].label})`;
+      const legendNode = legend([
+        h('span', { class: 'item' }, h('span', { class: 'dt', style: 'background:var(--mark);width:10px;height:10px' }), headLabel),
+        h('span', { class: 'item' }, h('span', { class: 'dt', style: 'background:var(--base);width:10px;height:10px' }), baseLabel),
+        h('span', { class: 'item' }, h('span', { class: 'dt', style: 'border:1.75px solid var(--mark);width:10px;height:10px' }), 'Different result count'),
+        h('span', { class: 'item' }, '✕ Failed'),
+      ]);
+      const plots = units.map(u => [
+        units.length > 1 ? h('h3', { class: 'pf-h3', text: u }) : null,
+        dotPlot(shown.filter(r => r.unit === u), u, {
+          baseLabel, headLabel, maxChars: 44,
+          labelWidth: Math.min(320, 30 + 6.6 * Math.max(...shown.map(r => Math.min(r.label.length, 44)))),
+        }),
+      ]);
+      return [
+        h('p', { class: 'pf-caption', text: `Comparing ${headLabel}, measured ${fmtDateTime(head.runs[hi].date)}, against ${baseDesc}.` }),
+        summary, chips, legendNode, ...plots.flat(),
+        tableToggle(() => h('table', { class: 'pf-table' },
+          h('thead', {}, h('tr', {}, ['Benchmark', headLabel, baseLabel, 'Change'].map(t => h('th', { text: t })))),
+          h('tbody', {}, shown.map(r => h('tr', {},
+            h('td', { text: r.name }),
+            h('td', { class: 'num', text: Number.isFinite(r.value) ? unitOf(r.unit).fmt(r.value) : 'failed' }),
+            h('td', { class: 'num', text: r.base ? unitOf(r.unit).fmt(r.base.median) : '–' }),
+            h('td', { text: r.info.text })))))),
+      ];
+    }
+
+    async function releasesView(groups, multi) {
+      const loaded = await Promise.all(tags.map(async t => ({ t, s: extract(await loadData(project.refs[t].kinds[kind].path)) })));
+      const runs = loaded.map(({ t, s }) => ({ ...s.runs[s.runs.length - 1], tag: t, tickLabel: refLabel(t).replace(/^v/, '') }));
+      runs.forEach((r, i) => { r.i = i; });
+      const names = [...new Set(loaded.flatMap(({ s }) => s.benches.map(b => b.name)))];
+      const benches = names.map(name => {
+        const first = loaded.map(({ s }) => s.benches.find(b => b.name === name)).find(Boolean);
+        return {
+          name, unit: first.unit, ...splitName(name),
+          values: loaded.map(({ s }) => { const b = s.benches.find(x => x.name === name); return b ? b.values[b.values.length - 1] : NaN; }),
+          extra: loaded.map(({ s }) => { const b = s.benches.find(x => x.name === name); return b ? b.extra[b.extra.length - 1] : undefined; }),
+          range: [],
+        };
+      });
+      const caption = h('p', { class: 'pf-caption', text: `One run per release tag, ${refLabel(tags[0])} to ${refLabel(tags[tags.length - 1])}. Benchmarks added later start at the release that introduced them.` });
+      if (!multi) {
+        return [caption, legend([
+          h('span', { class: 'item' }, h('span', { class: 'dt', style: 'background:var(--mark-soft)' }), 'Release run'),
+          h('span', { class: 'item' }, h('span', { class: 'ln' }), 'Rolling median of 3 releases'),
+        ]), h('div', { class: 'pf-grid' }, benches.filter(b => b.values.some(Number.isFinite)).map(b => h('div', { class: 'pf-card' },
+          h('div', { class: 'pf-card-head' }, h('h3', { class: 'pf-card-title', text: b.short || b.name }), b.group ? h('span', { class: 'pf-card-sub', text: b.group }) : null),
+          lineChart(b, runs, { log: scaleFor(b.unit), categorical: true, window: 3 }))))];
+      }
+      const counts = Object.fromEntries(groups.map(gname => [gname, benches.filter(b => b.group === gname).length]));
+      const chips = groupChips(groups, counts);
+      const shown = benches.filter(b => groups.length < 2 || b.group === state.group);
+      const rows = heatmapRows(shown, runs, 'trailing', 1);
+      return [caption, chips, diverging(shown[0]?.unit ?? 'ms', 'Each cell compared to the previous release'),
+        heatmap(rows, runs, { categorical: true, baseLabel: 'vs. previous release', labelWidth: Math.min(280, 24 + 6.6 * Math.max(...rows.map(r => r.label.length))) })];
+    }
+
+    draw();
+  }
+
+  async function releaseMarkers(project, kind, isMain, series) {
+    if (!isMain) return [];
+    const byCommit = new Map(series.runs.map(r => [r.commit.id, r.i]));
+    const out = [];
+    for (const t of tagsOf(project, kind)) {
+      const info = project.refs[t].kinds[kind];
+      let i = byCommit.get(info.commit);
+      if (i === undefined) { i = series.runs.findIndex(r => r.date >= info.first); if (i < 0) continue; }
+      out.push({ i, label: refLabel(t) });
+    }
+    // Keep only the last patch of each minor version, so labels stay readable.
+    const seen = new Set();
+    return out.reverse().filter(r => { const k = r.label.replace(/\.\d+$/, ''); if (seen.has(k)) return false; seen.add(k); return true; }).reverse();
+  }
+
+  function valuesTable(benches, runs) {
+    const off = benches[0] ? benches[0].values.length - runs.length : 0;
+    return h('table', { class: 'pf-table' },
+      h('thead', {}, h('tr', {}, h('th', { text: 'Run' }), h('th', { text: 'Date' }), benches.map(b => h('th', { text: b.short || b.name })))),
+      h('tbody', {}, runs.map((r, j) => h('tr', {},
+        h('td', {}, h('a', { href: r.commit.url, text: r.label })),
+        h('td', { text: fmtDate(r.date) }),
+        benches.map(b => { const v = b.values[off + j]; return h('td', { class: 'num', text: Number.isFinite(v) ? unitOf(b.unit).fmt(v) : '–' }); })))));
+  }
+
+  function derivePath() {
+    const here = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+    return here.split('/').slice(-(ROOT.split('/').length + 1)).join('/');
+  }
+
+  async function renderApp() {
+    const manifest = await loadManifest();
+    const paths = new Map(manifest.projects.flatMap(p => Object.values(p.refs).flatMap(r => Object.values(r.kinds).map(k => [hashOf(k.path), k.path]))));
+    const route = () => {
+      hideTooltip();
+      const path = paths.get(location.hash.slice(1));
+      window.scrollTo(0, 0);
+      return path ? renderView(path) : renderLanding();
+    };
+    window.addEventListener('hashchange', route);
+    return route();
+  }
+
+  window.PerfDashboard = { renderLanding, renderView, renderApp };
+})();
