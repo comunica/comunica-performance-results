@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798093363780,
+  "lastUpdate": 1798096872332,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1690,6 +1690,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2577,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3a409a0b9c802eeb618f788496a1e356a55ce83b",
+          "message": "Fix the WHERE clause not being executed before DELETE/INSERT (#2046)",
+          "timestamp": "2026-12-24T08:06:22+01:00",
+          "tree_id": "2c8c396f656fa4dc86e9de247cd64607be130c30",
+          "url": "https://github.com/comunica/comunica/commit/3a409a0b9c802eeb618f788496a1e356a55ce83b"
+        },
+        "date": 1798096871004,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3843,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12223,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2566,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           }
