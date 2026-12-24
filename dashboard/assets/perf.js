@@ -2,13 +2,13 @@
 (() => {
   const SVGNS = 'http://www.w3.org/2000/svg';
   const html = document.documentElement;
-  const ROOT = html.dataset.root ?? '..';
-  const MANIFEST_URL = html.dataset.manifest ?? 'manifest.json';
-  const ASSETS = html.dataset.assets ?? 'assets';
-  // Single-page mode navigates by #hash instead of by page, for hosts that serve one page.
-  const SPA = html.dataset.mode === 'spa';
-  const hashOf = path => `v-${path.replace(/[^A-Za-z0-9]+/g, '-')}`;
-  const homeUrl = SPA ? '#' : 'index.html';
+  // Set by tools/build-site.js: the relative site root, and on result pages the results path
+  const ROOT = html.dataset.root ?? '.';
+  const PATH = html.dataset.path;
+  const MANIFEST_URL = `${ROOT}/dashboard/manifest.json`;
+  const ASSETS = `${ROOT}/dashboard/assets`;
+  const encodePath = p => p.split('/').map(encodeURIComponent).join('/');
+  const homeUrl = `${ROOT}/index.html`;
 
   const PROJECT_NAMES = {
     'comunica': 'Comunica',
@@ -179,7 +179,7 @@
   const cache = new Map();
   function loadData(path) {
     if (!cache.has(path)) {
-      cache.set(path, fetch(`${ROOT}/${path}/data.js`).then(res => {
+      cache.set(path, fetch(`${ROOT}/${encodePath(path)}/data.js`).then(res => {
         if (!res.ok) throw new Error(`Could not load ${path}/data.js (${res.status})`);
         return res.text();
       }).then(text => JSON.parse(text.slice(text.indexOf('{')))));
@@ -651,10 +651,10 @@
       }))), h('li', {}, h('a', { href: 'https://comunica.dev/performance/', text: 'comunica.dev' }))));
   }
 
+  // Links name index.html explicitly, which works on GitHub Pages and on hosts without directory indexes
   function viewUrl(path, params = {}) {
-    if (SPA) return `#${hashOf(path)}`;
-    const q = new URLSearchParams({ path, ...params });
-    return `view.html?${q}`;
+    const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null)).toString();
+    return `${ROOT}/${encodePath(path)}/index.html${q ? `?${q}` : ''}`;
   }
 
   function openLink(url) {
@@ -665,10 +665,10 @@
     a.remove();
   }
 
-  function footer(extra) {
+  function footer(...extra) {
     return h('footer', { class: 'pf-footer' }, extra,
       h('span', {}, 'Recorded by ', h('a', { href: 'https://github.com/benchmark-action/github-action-benchmark', text: 'github-action-benchmark' })),
-      h('span', {}, 'Prototype view, data unchanged'));
+      h('a', { href: 'https://github.com/comunica/comunica-performance-results', text: 'Source on GitHub' }));
   }
 
   // ---------- Landing page
@@ -746,10 +746,9 @@
 
   // ---------- Results page
 
-  async function renderView(spaPath) {
-    const params = new URLSearchParams(SPA ? '' : location.search);
+  async function renderView(path) {
+    const params = new URLSearchParams(location.search);
     const manifest = await loadManifest();
-    const path = spaPath || params.get('path') || derivePath();
     const parts = path.split('/');
     const project = manifest.projects.find(p => p.id === parts[0]);
     const kind = parts[parts.length - 1];
@@ -760,6 +759,7 @@
     if (!refInfo?.kinds[kind]) { main.replaceChildren(h('p', { text: `No results at ${path}.` })); return; }
 
     const series = extract(await loadData(path));
+    document.title = `${KIND_TITLE[kind] ?? series.name} · ${projectName(project.id)} ${refLabel(ref)} · Comunica performance`;
     const mainRef = project.refs[project.mainRef];
     const tags = tagsOf(project, kind);
     const isMain = refInfo.type === 'main';
@@ -778,11 +778,15 @@
     if (state.view === 'compare' && !canCompare) state.view = 'history';
     if (series.runs.length < 2 && state.view === 'history' && canCompare) state.view = 'compare';
 
+    // The address only carries settings someone chose, so shared links stay short
+    const PARAMS = { view: 'view', range: 'range', scale: 'scale', group: 'group', colorBy: 'color', base: 'base', sort: 'sort' };
+    const chosen = new Set(Object.keys(PARAMS).filter(k => params.has(PARAMS[k])));
     const update = patch => {
       Object.assign(state, patch);
-      const q = new URLSearchParams({ path });
-      for (const [k, v] of Object.entries({ view: state.view, range: state.range, scale: state.scale, group: state.group, color: state.colorBy, base: state.base, sort: state.sort })) if (v) q.set(k, v);
-      if (!SPA) history.replaceState(null, '', `?${q}`);
+      Object.keys(patch).forEach(k => chosen.add(k));
+      const q = new URLSearchParams();
+      for (const [k, name] of Object.entries(PARAMS)) if (chosen.has(k) && state[k]) q.set(name, state[k]);
+      try { history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}`); } catch { /* Some sandboxed viewers refuse URL changes */ }
       draw();
     };
 
@@ -809,7 +813,7 @@
     ];
     const controls = h('div', { class: 'pf-controls' });
     const content = h('div', {});
-    main.replaceChildren(...header, controls, content, footer(h('a', { href: `${ROOT}/${path}/data.js`, text: 'Raw data.js' })));
+    main.replaceChildren(...header, controls, content, footer(h('a', { href: `${ROOT}/${encodePath(path)}/data.js`, text: 'Raw data.js' }), h('a', { href: `${ROOT}/${encodePath(path)}/classic.html`, text: 'Classic charts' })));
 
     const releaseMarks = await releaseMarkers(project, kind, isMain, series);
 
@@ -1090,23 +1094,7 @@
         benches.map(b => { const v = b.values[off + j]; return h('td', { class: 'num', text: Number.isFinite(v) ? unitOf(b.unit).fmt(v) : '–' }); })))));
   }
 
-  function derivePath() {
-    const here = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
-    return here.split('/').slice(-(ROOT.split('/').length + 1)).join('/');
-  }
-
-  async function renderApp() {
-    const manifest = await loadManifest();
-    const paths = new Map(manifest.projects.flatMap(p => Object.values(p.refs).flatMap(r => Object.values(r.kinds).map(k => [hashOf(k.path), k.path]))));
-    const route = () => {
-      hideTooltip();
-      const path = paths.get(location.hash.slice(1));
-      window.scrollTo(0, 0);
-      return path ? renderView(path) : renderLanding();
-    };
-    window.addEventListener('hashchange', route);
-    return route();
-  }
-
-  window.PerfDashboard = { renderLanding, renderView, renderApp };
+  (PATH ? renderView(PATH) : renderLanding()).catch(err => {
+    document.getElementById('main').replaceChildren(h('p', { class: 'pf-note', text: `Could not load the results: ${err.message}` }));
+  });
 })();
