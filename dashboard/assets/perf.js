@@ -25,7 +25,9 @@
     ['bundle-sizes', 'Bundle sizes', 'Bundle sizes'],
     ['benchmarks', 'Benchmarks', 'Benchmarks'],
   ];
-  const KIND_SHORT = Object.fromEntries(KINDS.map(([k, s]) => [k, s]));
+  // Kinds not listed above get a label from their directory name, e.g. benchmarks-memory -> Memory
+  const prettyKind = k => { const t = k.replace(/^benchmarks-/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const KIND_SHORT = new Proxy(Object.fromEntries(KINDS.map(([k, s]) => [k, s])), { get: (o, k) => o[k] ?? prettyKind(String(k)) });
   const KIND_TITLE = Object.fromEntries(KINDS.map(([k, , t]) => [k, t]));
   const kindOrder = k => { const i = KINDS.findIndex(([x]) => x === k); return i < 0 ? 99 : i; };
   const projectName = id => PROJECT_NAMES[id] ?? id;
@@ -101,15 +103,23 @@
   };
   const unitOf = u => UNITS[u] ?? { fmt: v => `${sig(v)} ${u}`, better: 'lower', worse: 'higher', tol: 1.05, bins: [1.05, 1.25, 1.6] };
 
-  function ratioInfo(value, base, unit) {
-    const U = unitOf(unit);
+  // r < 1 always means better: value/base, or base/value when higher is better
+  const relRatio = (value, base, higher) => (higher ? base / value : value / base);
+  function ratioInfo(value, base, unit, higher) {
     if (!(value > 0) || !(base > 0)) return { cls: 'na', text: '–' };
-    const r = value / base;
+    return relInfo(relRatio(value, base, higher), unit, higher);
+  }
+  function relInfo(r, unit, higher) {
+    const U = unitOf(unit);
+    if (!(r > 0)) return { cls: 'na', text: '–' };
+    const [better, worse] = higher && !UNITS[unit] ? ['higher', 'lower'] : [U.better, U.worse];
     const f = r >= 1 ? r : 1 / r;
     if (f < U.tol) return { r, cls: 'eq', text: 'about equal' };
     const num = f >= 10 ? nf(f, 0) : f >= 1.1 ? nf(f, 1) : nf(f, 2);
-    return { r, cls: r < 1 ? 'better' : 'worse', text: `${num}× ${r < 1 ? U.better : U.worse}` };
+    return { r, cls: r < 1 ? 'better' : 'worse', up: !!higher, text: `${num}× ${r < 1 ? better : worse}` };
   }
+  // The arrow follows the value: down for a lower value, which is better unless higher is better
+  const deltaClass = info => `pf-delta-${info.cls}${info.up ? ' pf-up' : ''}`;
 
   // Seven diverging classes: three per arm, plus "about equal", binned per unit to stay above measurement noise.
   function changeClass(r, unit) {
@@ -177,6 +187,9 @@
     return cache.get(path);
   }
 
+  // Tools for which github-action-benchmark treats a higher value as better
+  const BIGGER_IS_BETTER = new Set(['customBiggerIsBetter', 'benchmarkjs', 'pytest']);
+
   function extract(data) {
     const [name, entries] = Object.entries(data.entries)[0];
     const runs = entries.map((e, i) => ({ i, commit: e.commit, date: e.date, label: e.commit.id.slice(0, 7) }));
@@ -185,9 +198,11 @@
       for (const b of e.benches) {
         let series = benches.get(b.name);
         if (!series) {
-          benches.set(b.name, series = { name: b.name, unit: b.unit, ...splitName(b.name), values: new Array(entries.length).fill(NaN), extra: [], range: [] });
+          benches.set(b.name, series = { name: b.name, unit: b.unit, ...splitName(b.name), values: new Array(entries.length).fill(NaN), ran: new Array(entries.length).fill(false), extra: [], range: [] });
         }
         series.values[i] = typeof b.value === 'number' ? b.value : NaN;
+        series.ran[i] = true;
+        if (BIGGER_IS_BETTER.has(e.tool)) series.higher = true;
         if (b.extra) series.extra[i] = b.extra;
         if (b.range) series.range[i] = b.range;
       }
@@ -199,7 +214,7 @@
     return {
       ...series,
       runs: series.runs.slice(from).map((r, i) => ({ ...r, i })),
-      benches: series.benches.map(b => ({ ...b, values: b.values.slice(from), extra: b.extra.slice(from), range: b.range.slice(from), before: b.values.slice(0, from) })),
+      benches: series.benches.map(b => ({ ...b, values: b.values.slice(from), ran: b.ran.slice(from), extra: b.extra.slice(from), range: b.range.slice(from), before: b.values.slice(0, from) })),
     };
   }
 
@@ -427,6 +442,7 @@
   // ---------- Heatmap: one row per benchmark, one column per run, colored by change.
 
   function heatmap(rows, runs, opts = {}) {
+    if (!rows.length) return h('p', { class: 'pf-note', text: opts.emptyText ?? 'Nothing to show for this selection.' });
     const wrap = h('div', { class: 'pf-chart' });
     const rowH = 18;
     const render = () => {
@@ -482,7 +498,7 @@
         showTooltip(runTooltip(runs[ci], [
           h('div', { class: 't-title', text: row.name }),
           h('div', { class: 't-value', text: cell.valueText }),
-          cell.changeText ? h('div', { class: 't-row' }, h('span', { class: `pf-delta-${cell.changeCls}`, text: cell.changeText }), h('span', { class: 'pf-muted', text: ` ${opts.baseLabel}` })) : null,
+          cell.changeText ? h('div', { class: 't-row' }, h('span', { class: cell.changeCls, text: cell.changeText }), h('span', { class: 'pf-muted', text: ` ${opts.baseLabel}` })) : null,
           ...cell.extra.slice(0, 3).map(t => h('div', { class: 't-meta', text: t })),
         ].filter(Boolean)), ev.clientX, ev.clientY);
       });
@@ -505,6 +521,7 @@
       const offset = (b.before ?? []).length;
       const startBase = median(b.values.slice(0, 5));
       const cells = b.values.map((v, i) => {
+        if (b.ran && !b.ran[i]) return { cls: null, valueText: 'Not measured in this run', extra: [] };
         const extra = prettyExtra(b.extra[i]);
         if (U.failures) {
           return { cls: v > 0 ? 'c-fail' : Number.isFinite(v) ? 'c-eq' : null, valueText: Number.isFinite(v) ? U.fmt(v) : 'No value', extra };
@@ -513,8 +530,8 @@
         const base = colorBy === 'start' ? startBase : trailingBase(all, offset + i, k);
         // Over several runs, a change must persist in 2 of 3 runs to color a cell, so single noisy runs stay gray.
         const level = colorBy === 'start' || k === 1 ? v : median(all.slice(offset + i, offset + i + 3));
-        const info = ratioInfo(v, base, b.unit);
-        return { cls: changeClass(level / base, b.unit) ?? 'c-eq', valueText: U.fmt(v), changeText: info.text, changeCls: info.cls, extra };
+        const info = ratioInfo(v, base, b.unit, b.higher);
+        return { cls: changeClass(relRatio(level, base, b.higher), b.unit) ?? 'c-eq', valueText: U.fmt(v), changeText: info.text, changeCls: deltaClass(info), extra };
       });
       const lastIdx = b.values.length - 1;
       const latestV = b.values[lastIdx];
@@ -573,7 +590,7 @@
             h('div', { class: 't-title', text: row.name }),
             h('div', { class: 't-row' }, h('span', { class: 't-key', style: 'background:var(--mark)' }), h('strong', { text: Number.isFinite(row.value) ? U.fmt(row.value) : 'failed' }), ` ${opts.headLabel}`),
             b ? h('div', { class: 't-row' }, h('span', { class: 't-key', style: 'background:var(--base)' }), h('strong', { text: Number.isFinite(b.median) ? U.fmt(b.median) : '–' }), ` ${opts.baseLabel}${b.n > 1 ? ` (${U.fmt(b.min)} – ${U.fmt(b.max)})` : ''}`) : null,
-            h('div', { class: `pf-delta-${info.cls}`, text: info.text }),
+            h('div', { class: deltaClass(info), text: info.text }),
             row.resultsDiffer ? h('div', { class: 't-meta', text: `Different result count: ${row.resultsDiffer}` }) : null,
           ].filter(Boolean), ev.clientX ?? box.left + m.left + pw / 2, ev.clientY ?? box.top);
         };
@@ -630,7 +647,7 @@
     return h('nav', { class: 'pf-nav' },
       h('a', { class: 'pf-brand', href: homeUrl }, h('img', { src: `${ASSETS}/logo-white.svg`, alt: 'Comunica' }), h('span', { text: 'Performance' })),
       h('ul', {}, manifest.projects.map(p => h('li', {}, h('a', {
-        href: viewUrl(p.refs[p.mainRef].kinds[p.summaryKind].path), class: p.id === currentProject ? 'active' : null, text: projectName(p.id),
+        href: viewUrl(p.refs[p.homeRef].kinds[p.summaryKind].path), class: p.id === currentProject ? 'active' : null, text: projectName(p.id),
       }))), h('li', {}, h('a', { href: 'https://comunica.dev/performance/', text: 'comunica.dev' }))));
   }
 
@@ -676,18 +693,19 @@
   }
 
   function projectSection(p) {
-    const mainRef = p.refs[p.mainRef];
+    const mainRef = p.refs[p.homeRef];
     const sum = p.summary;
     const dates = sum.dates;
     const lastDate = dates[dates.length - 1];
-    const backIdx = Math.max(0, dates.findIndex(d => d >= lastDate - 90 * 864e5));
-    const tile = (label, values, unit, href) => {
+    // -1 when the history does not reach back 90 days, so tiles say when a benchmark was added instead
+    const backIdx = dates[0] <= lastDate - 90 * 864e5 ? dates.findIndex(d => d >= lastDate - 90 * 864e5) : -1;
+    const tile = (label, values, unit, href, higher) => {
       const U = unitOf(unit);
-      const now = median(values.slice(-5)), then = median(values.slice(backIdx, backIdx + 5));
-      const info = ratioInfo(now, then, unit);
+      const now = median(values.slice(-5)), then = backIdx < 0 ? NaN : median(values.slice(backIdx, backIdx + 5));
+      const info = ratioInfo(now, then, unit, higher);
       const firstIdx = values.findIndex(Number.isFinite);
       const delta = Number.isFinite(then)
-        ? [h('span', { class: `pf-delta-${info.cls}`, text: info.text }), h('span', { class: 'pf-muted', text: ' vs. 90 days ago' })]
+        ? [h('span', { class: deltaClass(info), text: info.text }), h('span', { class: 'pf-muted', text: ' vs. 90 days ago' })]
         : [h('span', { class: 'pf-muted', text: `Added ${ago(dates[firstIdx])}` })];
       return h('a', { class: 'pf-tile', href },
         h('span', { class: 'pf-tile-label', title: label, text: label }),
@@ -696,15 +714,17 @@
         sparkline(values));
     };
     const summaryPath = mainRef.kinds[p.summaryKind].path;
-    let tiles;
-    if (sum.benches.length > 16 && sum.benches.every(b => b.unit === 'ratio to reference')) {
+    // Many benchmarks reported as ratios fold into one geometric-mean tile; the rest get a tile each
+    const recent = sum.benches.filter(b => b.values.slice(-10).some(v => v != null));
+    const ratios = recent.filter(b => b.unit === 'ratio to reference');
+    const folded = ratios.length > 16 ? ratios : [];
+    const tiles = recent.filter(b => !folded.includes(b)).map(b => tile(b.name, b.values.map(v => v ?? NaN), b.unit, viewUrl(summaryPath, { focus: b.name }), b.higher));
+    if (folded.length) {
       const agg = dates.map((_, i) => {
-        const rs = sum.benches.map(b => b.values[i]).filter(v => v > 0);
+        const rs = folded.map(b => b.values[i]).filter(v => v > 0);
         return rs.length ? geomean(rs) : NaN;
       });
-      tiles = [tile(`Geometric mean of ${sum.benches.length} benchmarks`, agg, sum.benches[0].unit, viewUrl(summaryPath))];
-    } else {
-      tiles = sum.benches.filter(b => b.values.slice(-10).some(v => v != null)).map(b => tile(b.name, b.values.map(v => v ?? NaN), b.unit, viewUrl(summaryPath, { focus: b.name })));
+      tiles.unshift(tile(`Geometric mean of ${folded.length} benchmarks`, agg, 'ratio to reference', viewUrl(summaryPath)));
     }
     const branches = Object.values(p.refs).filter(r => r.type === 'branch')
       .map(r => ({ r, last: Math.max(...Object.values(r.kinds).map(k => k.last)) }))
@@ -714,9 +734,9 @@
     return h('section', { class: 'pf-project' },
       h('div', { class: 'pf-project-head' },
         h('h2', {}, h('a', { href: viewUrl(summaryPath), text: projectName(p.id) })),
-        h('span', { class: 'pf-muted' }, `${mainRef.ref} · ${mainRef.kinds[p.summaryKind].runs} runs · last ${ago(lastDate)} · `, h('a', { href: p.repoUrl, text: p.repoUrl.replace('https://github.com/', '') }))),
+        h('span', { class: 'pf-muted' }, `${mainRef.ref} · ${mainRef.kinds[p.summaryKind].runs} runs · last ${ago(lastDate)} · `, p.repoUrl ? h('a', { href: p.repoUrl, text: p.repoUrl.replace('https://github.com/', '') }) : null)),
       h('div', { class: 'pf-tiles' }, tiles),
-      h('div', { class: 'pf-linkrow' }, h('span', { class: 'label', text: 'Results' }), kindLinks.map(k => h('a', { href: viewUrl(mainRef.kinds[k].path), text: KIND_SHORT[k] ?? k }))),
+      h('div', { class: 'pf-linkrow' }, h('span', { class: 'label', text: 'Results' }), kindLinks.map(k => h('a', { href: viewUrl(mainRef.kinds[k].path), text: KIND_SHORT[k] }))),
       branches.length ? h('div', { class: 'pf-linkrow' }, h('span', { class: 'label', text: 'Branches' }),
         branches.map(({ r, last }) => h('a', { href: viewUrl((r.kinds[p.summaryKind] ?? Object.values(r.kinds)[0]).path), title: `Last run ${fmtDate(last)}` }, r.ref, h('span', { class: 'pf-muted', text: ` ${ago(last)}` })))) : null,
       tags.length ? h('div', { class: 'pf-linkrow' }, h('span', { class: 'label', text: 'Releases' }),
@@ -773,7 +793,7 @@
     const header = [
       h('div', { class: 'pf-crumbs' },
         h('a', { href: homeUrl, text: 'Performance' }), h('span', { class: 'sep' }),
-        h('a', { href: viewUrl(mainRef.kinds[project.summaryKind].path), text: projectName(project.id) }), h('span', { class: 'sep' }),
+        h('a', { href: viewUrl(project.refs[project.homeRef].kinds[project.summaryKind].path), text: projectName(project.id) }), h('span', { class: 'sep' }),
         h('select', { 'aria-label': 'Branch or release', onchange: ev => { location.assign(viewUrl(project.refs[ev.target.value].kinds[kind].path)); } },
           refs.map(r => h('option', { value: r.ref, selected: r.ref === ref, text: `${refLabel(r.ref)}${r.type === 'tag' ? ' (release)' : ''}` })))),
       h('h1', { class: 'pf-title', text: KIND_TITLE[kind] ?? series.name }),
@@ -784,7 +804,7 @@
       h('div', { class: 'pf-controls' },
         h('div', { class: 'pf-control' }, h('span', { class: 'pf-control-label', text: 'Results' }),
           h('div', { class: 'pf-seg' }, Object.keys(refInfo.kinds).sort((a, b) => kindOrder(a) - kindOrder(b)).map(k => h('a', {
-            href: viewUrl(refInfo.kinds[k].path), 'aria-current': k === kind ? 'page' : null, text: KIND_SHORT[k] ?? k,
+            href: viewUrl(refInfo.kinds[k].path), 'aria-current': k === kind ? 'page' : null, text: KIND_SHORT[k],
           }))))),
     ];
     const controls = h('div', { class: 'pf-controls' });
@@ -807,7 +827,7 @@
       if (state.view === 'compare') {
         const opts = [];
         if (refInfo.type === 'tag' && tags.indexOf(ref) > 0) opts.push(['release', `Previous release (${refLabel(tags[tags.indexOf(ref) - 1])})`]);
-        if (mainRef.kinds[kind]) opts.push(['main', mainRef.ref]);
+        if (mainRef?.kinds[kind]) opts.push(['main', mainRef.ref]);
         ctl.push(seg('Baseline', opts, state.base, v => update({ base: v })));
         if (series.benches.length > 12) ctl.push(seg('Order', [['change', 'Largest change first'], ['name', 'Benchmark order']], state.sort, v => update({ sort: v })));
       }
@@ -891,12 +911,12 @@
       const last = b.values.length - 1;
       const v = b.values[last];
       const base = trailingBase([...(b.before ?? []), ...b.values], (b.before ?? []).length + last, 10);
-      const info = ratioInfo(v, base, b.unit);
+      const info = ratioInfo(v, base, b.unit, b.higher);
       return h('div', { class: 'pf-card-head' },
         h('h3', { class: 'pf-card-title', text: b.short || b.name }),
         b.group ? h('span', { class: 'pf-card-sub', text: b.group }) : null,
         h('span', { class: 'pf-card-value', text: Number.isFinite(v) ? U.fmt(v) : 'failed' }),
-        h('span', { class: 'pf-card-delta' }, h('span', { class: `pf-delta-${info.cls}`, text: info.text }), h('span', { class: 'pf-muted', text: ' latest run vs. the 10 before it' })));
+        h('span', { class: 'pf-card-delta' }, h('span', { class: deltaClass(info), text: info.text }), h('span', { class: 'pf-muted', text: ' latest run vs. the 10 before it' })));
     }
 
     function cardsView(view, marks) {
@@ -948,15 +968,15 @@
         const value = b.values[hi];
         const hr = resultCounts(b.extra[hi]), br = bb ? resultCounts(bb.extra[baseIdx[0]]) : null;
         return {
-          name: b.name, label: groups.length > 1 && state.group === '*' ? b.name : (b.short || b.name), group: b.group, unit: b.unit,
-          value, base, info: base ? ratioInfo(value, base.median, b.unit) : { cls: 'na', text: 'new' },
+          name: b.name, label: groups.length > 1 && state.group === '*' ? b.name : (b.short || b.name), group: b.group, unit: b.unit, higher: b.higher,
+          value, base, info: base ? ratioInfo(value, base.median, b.unit, b.higher) : { cls: 'na', text: 'new' },
           resultsDiffer: hr && br && hr !== br ? `${hr} here, ${br} on ${baseLabel}` : null,
         };
       });
       const scored = rows.filter(r => !unitOf(r.unit).failures && r.info.r);
       const count = cls => scored.filter(r => r.info.cls === cls).length;
       const gm = scored.length ? geomean(scored.map(r => r.info.r)) : NaN;
-      const gmInfo = ratioInfo(gm, 1, scored[0]?.unit ?? 'ms');
+      const gmInfo = relInfo(gm, scored[0]?.unit ?? 'ms', scored[0]?.higher);
       const failedHere = rows.filter(r => !unitOf(r.unit).failures && !Number.isFinite(r.value) && r.base).length;
       const differ = rows.filter(r => r.resultsDiffer).length;
       const baseDesc = baseRuns.length > 1
@@ -1017,8 +1037,9 @@
       const benches = names.map(name => {
         const first = loaded.map(({ s }) => s.benches.find(b => b.name === name)).find(Boolean);
         return {
-          name, unit: first.unit, ...splitName(name),
+          name, unit: first.unit, higher: first.higher, ...splitName(name),
           values: loaded.map(({ s }) => { const b = s.benches.find(x => x.name === name); return b ? b.values[b.values.length - 1] : NaN; }),
+          ran: loaded.map(({ s }) => { const b = s.benches.find(x => x.name === name); return b ? b.ran[b.ran.length - 1] : false; }),
           extra: loaded.map(({ s }) => { const b = s.benches.find(x => x.name === name); return b ? b.extra[b.extra.length - 1] : undefined; }),
           range: [],
         };
@@ -1036,8 +1057,9 @@
       const chips = groupChips(groups, counts);
       const shown = benches.filter(b => groups.length < 2 || b.group === state.group);
       const rows = heatmapRows(shown, runs, 'trailing', 1);
-      return [caption, chips, diverging(shown[0]?.unit ?? 'ms', 'Each cell compared to the previous release'),
-        heatmap(rows, runs, { categorical: true, baseLabel: 'vs. previous release', labelWidth: Math.min(280, 24 + 6.6 * Math.max(...rows.map(r => r.label.length))) })];
+      return [caption, chips, rows.length ? diverging(shown[0].unit, 'Each cell compared to the previous release') : null,
+        heatmap(rows, runs, { categorical: true, baseLabel: 'vs. previous release', labelWidth: Math.min(280, 24 + 6.6 * Math.max(...rows.map(r => r.label.length))),
+          emptyText: `No release includes ${state.group || 'these benchmarks'} yet. It appears here from the first release that runs it.` })].filter(Boolean);
     }
 
     draw();

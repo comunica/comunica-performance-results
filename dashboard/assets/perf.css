@@ -220,6 +220,8 @@ h3.pf-h3 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
 .pf-delta-eq { color: var(--ink-2); }
 .pf-delta-better::before { content: "▼ "; font-size: .75em; }
 .pf-delta-worse::before { content: "▲ "; font-size: .75em; }
+.pf-delta-better.pf-up::before { content: "▲ "; }
+.pf-delta-worse.pf-up::before { content: "▼ "; }
 
 .pf-project { margin: 2.5rem 0 0; }
 .pf-project-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: .75rem; }
