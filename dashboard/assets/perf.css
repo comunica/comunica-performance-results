@@ -137,6 +137,7 @@ a:hover, a:focus-visible { text-decoration: underline; }
   border: 1px solid var(--axis);
   border-radius: 5px;
   padding: .1rem .3rem;
+  max-width: 100%;
 }
 h1.pf-title { margin: .75rem 0 .25rem; font-size: 2.25rem; line-height: 1.15; }
 .pf-lead { margin: 0 0 1rem; color: var(--ink-2); max-width: 52rem; }
@@ -150,10 +151,13 @@ h3.pf-h3 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
 .pf-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1.25rem; margin: 0 0 1rem; }
 .pf-control { display: flex; flex-direction: column; gap: .25rem; }
 .pf-control-label { color: var(--ink-2); font-size: .8rem; }
-.pf-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--axis); border-radius: 5px; overflow: hidden; }
+/* Dividers are 1px gaps showing the background; buttons grow so wrapped rows fill the width */
+.pf-seg { display: inline-flex; flex-wrap: wrap; gap: 1px; background: var(--axis); border: 1px solid var(--axis); border-radius: 5px; overflow: hidden; }
 .pf-seg > * {
+  flex: 1 1 auto;
   font: inherit;
   font-size: .9rem;
+  text-align: center;
   padding: .35rem .75rem;
   border: 0;
   background: var(--surface);
@@ -161,7 +165,6 @@ h3.pf-h3 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
   cursor: pointer;
   white-space: nowrap;
 }
-.pf-seg > * + * { border-left: 1px solid var(--axis); }
 .pf-seg > *:hover { background: var(--lane); text-decoration: none; }
 .pf-seg > [aria-pressed="true"], .pf-seg > [aria-current="page"] { background: var(--brand); color: #fff; }
 .pf-seg > [disabled] { color: var(--ink-3); cursor: default; background: var(--surface); }
@@ -323,4 +326,7 @@ table.pf-table thead th { background: var(--lane); font-weight: 600; }
   .pf-nav ul { display: none; }
   h1.pf-title { font-size: 1.75rem; }
   .pf-main { padding: 1rem; }
+  /* The branch picker gets its own line, so long names are not cut off */
+  .pf-crumbs .sep:last-of-type { display: none; }
+  .pf-crumbs select { flex-basis: 100%; }
 }

@@ -444,11 +444,15 @@
   function heatmap(rows, runs, opts = {}) {
     if (!rows.length) return h('p', { class: 'pf-note', text: opts.emptyText ?? 'Nothing to show for this selection.' });
     const wrap = h('div', { class: 'pf-chart' });
-    const rowH = 18;
     const render = () => {
       const width = wrap.clientWidth || 900;
-      const m = { top: opts.releases?.length ? 44 : 20, right: 150, bottom: 6, left: opts.labelWidth ?? 120 };
+      // Too narrow for a label column: each row puts its label above the cells instead
+      const stacked = width - (opts.labelWidth ?? 120) - 150 < 260;
+      const labelH = stacked ? 16 : 0, cellH = 18, rowH = labelH + cellH;
+      const top = opts.releases?.length ? 44 : 20;
+      const m = stacked ? { top, right: 0, bottom: 6, left: 0 } : { top, right: 150, bottom: 6, left: opts.labelWidth ?? 120 };
       const pw = width - m.left - m.right;
+      const fitX = (v, anchor) => !stacked ? v : anchor === 'middle' ? Math.min(pw - 18, Math.max(18, v)) : Math.min(v, pw - 30);
       const height = m.top + rows.length * rowH + m.bottom;
       const cw = pw / runs.length;
       const gap = cw >= 5 ? 1 : 0;
@@ -458,30 +462,37 @@
       const x = i => i * cw;
 
       const ticks = opts.categorical ? labelTicks(runs, i => x(i) + cw / 2, 44) : timeTicks(runs, x, 56);
-      for (const t of ticks) stext(g, x(t.i) + (opts.categorical ? cw / 2 : 0), -6, t.label, { class: 'pf-tick', 'text-anchor': opts.categorical ? 'middle' : 'start' });
+      const tickAnchor = opts.categorical ? 'middle' : 'start';
+      for (const t of ticks) stext(g, fitX(x(t.i) + (opts.categorical ? cw / 2 : 0), tickAnchor), -6, t.label, { class: 'pf-tick', 'text-anchor': tickAnchor });
       let lastLabelX = Infinity;
       for (const rel of [...(opts.releases ?? [])].reverse()) {
         const rx = Math.round(x(rel.i)) + 0.5;
         // Labels sit above the month row; the line skips it so month text stays readable
         s('line', { class: 'pf-release', x1: rx, x2: rx, y1: -28, y2: -20 }, g);
-        s('line', { class: 'pf-release', x1: rx, x2: rx, y1: -2, y2: rows.length * rowH }, g);
-        if (lastLabelX - rx > 40) { stext(g, rx, -31, rel.label, { class: 'pf-release-label', 'text-anchor': 'middle' }); lastLabelX = rx; }
+        if (stacked) s('path', { class: 'pf-release', d: rows.map((_, ri) => `M${rx},${ri * rowH + labelH - 1}v${cellH + 1}`).join('') }, g);
+        else s('line', { class: 'pf-release', x1: rx, x2: rx, y1: -2, y2: rows.length * rowH }, g);
+        if (lastLabelX - rx > 40) { stext(g, fitX(rx, 'middle'), -31, rel.label, { class: 'pf-release-label', 'text-anchor': 'middle' }); lastLabelX = rx; }
       }
 
       rows.forEach((row, ri) => {
         const ry = ri * rowH;
         const rg = s('g', { class: `pf-row${opts.active === row.name ? ' active' : ''}` }, g);
         s('rect', { class: 'pf-row-bg', x: -m.left, y: ry, width: width, height: rowH }, rg);
-        s('rect', { class: 'pf-lane', x: 0, y: ry + 1, width: pw, height: rowH - 2 }, rg);
-        const label = stext(rg, -8, ry + rowH / 2 + 4, row.label, { class: 'pf-label', 'text-anchor': 'end' });
-        const maxChars = Math.floor((m.left - 14) / 6.6);
+        const cy = ry + labelH;
+        s('rect', { class: 'pf-lane', x: 0, y: cy + 1, width: pw, height: cellH - 2 }, rg);
+        const label = stacked
+          ? stext(rg, 0, ry + 12, row.label, { class: 'pf-label' })
+          : stext(rg, -8, ry + rowH / 2 + 4, row.label, { class: 'pf-label', 'text-anchor': 'end' });
+        const maxChars = Math.floor((stacked ? pw - 84 : m.left - 14) / 6.6);
         if (row.label.length > maxChars) { label.textContent = `${row.label.slice(0, maxChars - 1)}…`; s('title', {}, label).textContent = row.label; }
         row.cells.forEach((cell, ci) => {
           if (!cell.cls) return;
-          s('rect', { class: cell.cls, x: x(ci) + gap / 2, y: ry + 1, width: Math.max(cw - gap, 0.6), height: rowH - 2, rx: cw > 6 ? 1.5 : 0 }, rg);
+          s('rect', { class: cell.cls, x: x(ci) + gap / 2, y: cy + 1, width: Math.max(cw - gap, 0.6), height: cellH - 2, rx: cw > 6 ? 1.5 : 0 }, rg);
         });
         const last = row.latest;
-        stext(rg, pw + 10, ry + rowH / 2 + 4, last.text, { class: `pf-label${last.cls ? ` pf-ratio-${last.cls}` : ''}` });
+        const lastCls = { class: `pf-label${last.cls ? ` pf-ratio-${last.cls}` : ''}` };
+        if (stacked) stext(rg, pw, ry + 12, last.text, { ...lastCls, 'text-anchor': 'end' });
+        else stext(rg, pw + 10, ry + rowH / 2 + 4, last.text, lastCls);
         rg.addEventListener('click', () => opts.onRow?.(row));
       });
 
@@ -492,8 +503,8 @@
         const ci = Math.max(0, Math.min(runs.length - 1, Math.floor((ev.clientX - box.left - m.left) / cw)));
         const ri = Math.max(0, Math.min(rows.length - 1, Math.floor((ev.clientY - box.top - m.top) / rowH)));
         const row = rows[ri], cell = row.cells[ci];
-        hl.setAttribute('x', x(ci)); hl.setAttribute('y', ri * rowH + 0.5);
-        hl.setAttribute('width', Math.max(cw, 2)); hl.setAttribute('height', rowH - 1);
+        hl.setAttribute('x', x(ci)); hl.setAttribute('y', ri * rowH + labelH + 0.5);
+        hl.setAttribute('width', Math.max(cw, 2)); hl.setAttribute('height', cellH - 1);
         hl.setAttribute('visibility', 'visible');
         showTooltip(runTooltip(runs[ci], [
           h('div', { class: 't-title', text: row.name }),
@@ -546,10 +557,12 @@
   function dotPlot(rows, unit, opts = {}) {
     const U = unitOf(unit);
     const wrap = h('div', { class: 'pf-chart' });
-    const rowH = 26;
     const render = () => {
       const width = wrap.clientWidth || 800;
-      const m = { top: 22, right: 150, bottom: 6, left: opts.labelWidth ?? 170 };
+      // Too narrow for a label column: each row puts its label and ratio above the dots instead
+      const stacked = width - (opts.labelWidth ?? 170) - 150 < 260;
+      const rowH = stacked ? 42 : 26;
+      const m = stacked ? { top: 22, right: 8, bottom: 6, left: 8 } : { top: 22, right: 150, bottom: 6, left: opts.labelWidth ?? 170 };
       const pw = width - m.left - m.right;
       const height = m.top + rows.length * rowH + m.bottom;
       const vals = rows.flatMap(r => [r.value, r.base?.min, r.base?.max]).filter(v => Number.isFinite(v) && v > 0);
@@ -563,14 +576,16 @@
       for (const t of y.ticks) {
         const tx = Math.round(x(t)) + 0.5;
         s('line', { class: 'pf-grid-line', x1: tx, x2: tx, y1: -4, y2: rows.length * rowH }, g);
-        stext(g, tx, -8, (U.axis ?? U.fmt)(t), { class: 'pf-tick', 'text-anchor': 'middle' });
+        stext(g, stacked ? Math.min(pw - 14, Math.max(14, tx)) : tx, -8, (U.axis ?? U.fmt)(t), { class: 'pf-tick', 'text-anchor': 'middle' });
       }
       rows.forEach((row, ri) => {
-        const cy = ri * rowH + rowH / 2;
+        const cy = stacked ? ri * rowH + 29 : ri * rowH + rowH / 2;
         const rg = s('g', { class: 'pf-row', tabindex: 0 }, g);
         s('rect', { class: 'pf-row-bg', x: -m.left, y: ri * rowH, width, height: rowH }, rg);
-        const label = stext(rg, -10, cy + 4, row.label, { class: 'pf-label', 'text-anchor': 'end' });
-        const maxChars = opts.maxChars ?? 24;
+        const label = stacked
+          ? stext(rg, 0, ri * rowH + 14, row.label, { class: 'pf-label' })
+          : stext(rg, -10, cy + 4, row.label, { class: 'pf-label', 'text-anchor': 'end' });
+        const maxChars = stacked ? Math.floor((pw - 96) / 6.6) : opts.maxChars ?? 24;
         if (row.label.length > maxChars) { label.textContent = `${row.label.slice(0, maxChars - 1)}…`; s('title', {}, label).textContent = row.label; }
         const b = row.base;
         if (b && ok(b.median) && ok(row.value)) s('line', { class: 'pf-link', x1: x(b.median), x2: x(row.value), y1: cy, y2: cy }, rg);
@@ -583,7 +598,8 @@
           s('path', { class: 'pf-x', d: `M${cx - 4},${cy - 4}L${cx + 4},${cy + 4}M${cx - 4},${cy + 4}L${cx + 4},${cy - 4}` }, rg);
         }
         const info = row.info;
-        stext(rg, pw + 12, cy + 4, info.text, { class: `pf-label pf-ratio-${info.cls}` });
+        if (stacked) stext(rg, pw, ri * rowH + 14, info.text, { class: `pf-label pf-ratio-${info.cls}`, 'text-anchor': 'end' });
+        else stext(rg, pw + 12, cy + 4, info.text, { class: `pf-label pf-ratio-${info.cls}` });
         const show = ev => {
           const box = rg.getBoundingClientRect();
           showTooltip([
