@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798092523665,
+  "lastUpdate": 1798108923232,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -21250,6 +21250,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 153746.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "adcca8cb4f574416df3525b407fe18d8efad085d",
+          "message": "Fix filter pushdown creating cartesian products in joins (#2173)",
+          "timestamp": "2026-12-24T11:23:17+01:00",
+          "tree_id": "cbd5b4d9f10237729ae1b89b818542c497de98cb",
+          "url": "https://github.com/comunica/comunica/commit/adcca8cb4f574416df3525b407fe18d8efad085d"
+        },
+        "date": 1798108921424,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 250.39999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17298.666666666664,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 39.622,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 95.11199999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1548.534,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 16739.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 206079,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 287728,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 8259,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 13557,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 7475,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 215660.66666666666,
             "unit": "ms"
           }
         ]
