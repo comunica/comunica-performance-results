@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798096864314,
+  "lastUpdate": 1798098232746,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3005,6 +3005,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 153303.66666666663,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f759cb6c85204de533d09892568de775f249b871",
+          "message": "Decorrelate EXISTS filters into semi-joins and anti-joins (#2159)\n\nWhen the EXISTS pattern is simple enough and the estimate says it is cheaper,\nwe evaluate it once and join it with the filtered bindings (an inner join for EXISTS,\na MINUS for NOT EXISTS) instead of evaluating it again for every binding.",
+          "timestamp": "2026-12-24T08:27:27+01:00",
+          "tree_id": "029bcf948f95aae388ec1bc12b6a10d11f76a49c",
+          "url": "https://github.com/comunica/comunica/commit/f759cb6c85204de533d09892568de775f249b871"
+        },
+        "date": 1798098231241,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 150.2,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 26021.66666666667,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 42.93599999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 88.079,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1461.7549999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 10594.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 220982,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 38104,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 10477,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 19418,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 8347,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 198153.33333333334,
             "unit": "ms"
           }
         ]
