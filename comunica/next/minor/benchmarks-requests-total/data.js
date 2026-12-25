@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798130814938,
+  "lastUpdate": 1798215038008,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1840,6 +1840,60 @@ window.BENCHMARK_DATA = {
           {
             "name": "FedShop-File",
             "value": 46295,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "688dfbece0bd17b2da206c8d8d1c0c0c27a30fc6",
+          "message": "Allow RDF/JS sources to indicate whether their counts are exact (#2136)\n\nSources can now implement countQuadsCardinality,\nwhich allows them to flag their cardinality as exact or estimate.\nThe countQuads method is assumed to always be exact.",
+          "timestamp": "2026-12-25T16:51:45+01:00",
+          "tree_id": "50b2d45e08d184f3d83aa5b12a1a29ea1def591f",
+          "url": "https://github.com/comunica/comunica/commit/688dfbece0bd17b2da206c8d8d1c0c0c27a30fc6"
+        },
+        "date": 1798215036475,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3876,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12181,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2572,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 46235,
             "unit": "requests",
             "extra": "Queries: 12; Excluded: []"
           }
