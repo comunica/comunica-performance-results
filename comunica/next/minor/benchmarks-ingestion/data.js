@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798130811145,
+  "lastUpdate": 1798215033672,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks ingestion results": [
@@ -4092,6 +4092,120 @@ window.BENCHMARK_DATA = {
             "value": 272,
             "unit": "MiB",
             "extra": "Triples: 1093014; Per triple: 261 bytes; Runs: [271,273,272,269,272]; Heap used: [54,54,54,54,54]; External: [88,88,88,88,88]"
+          },
+          {
+            "name": "watdiv-file - store size after ingestion",
+            "value": 100,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 96 bytes; Runs: [100,100,100,100,100]"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "688dfbece0bd17b2da206c8d8d1c0c0c27a30fc6",
+          "message": "Allow RDF/JS sources to indicate whether their counts are exact (#2136)\n\nSources can now implement countQuadsCardinality,\nwhich allows them to flag their cardinality as exact or estimate.\nThe countQuads method is assumed to always be exact.",
+          "timestamp": "2026-12-25T16:51:45+01:00",
+          "tree_id": "50b2d45e08d184f3d83aa5b12a1a29ea1def591f",
+          "url": "https://github.com/comunica/comunica/commit/688dfbece0bd17b2da206c8d8d1c0c0c27a30fc6"
+        },
+        "date": 1798215032158,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "bsbm-file-10k - ingestion time",
+            "value": 9646,
+            "unit": "ms",
+            "extra": "Triples: 3564773; Throughput: 369560 triples/s; Runs: [9638,9629,9646,9860,9691]"
+          },
+          {
+            "name": "bsbm-file-10k - memory after ingestion",
+            "value": 790,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 232 bytes; Runs: [790,782,790,791,787]; Heap used: [352,352,352,352,352]; External: [248,248,248,248,248]"
+          },
+          {
+            "name": "bsbm-file-10k - store size after ingestion",
+            "value": 557,
+            "unit": "MiB",
+            "extra": "Triples: 3564773; Per triple: 164 bytes; Runs: [557,557,557,557,557]"
+          },
+          {
+            "name": "bsbm-file - ingestion time",
+            "value": 1426,
+            "unit": "ms",
+            "extra": "Triples: 374911; Throughput: 262911 triples/s; Runs: [1402,1376,1432,1426,1447]"
+          },
+          {
+            "name": "bsbm-file - memory after ingestion",
+            "value": 248,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 694 bytes; Runs: [243,248,250,247,251]; Heap used: [74,74,72,74,74]; External: [32,32,32,32,32]"
+          },
+          {
+            "name": "bsbm-file - store size after ingestion",
+            "value": 64,
+            "unit": "MiB",
+            "extra": "Triples: 374911; Per triple: 179 bytes; Runs: [64,64,62,64,64]"
+          },
+          {
+            "name": "ldbc-snb-file - ingestion time",
+            "value": 15431,
+            "unit": "ms",
+            "extra": "Triples: 4028513; Throughput: 261066 triples/s; Runs: [15279,15468,15075,15449,15431]"
+          },
+          {
+            "name": "ldbc-snb-file - memory after ingestion",
+            "value": 839,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 218 bytes; Runs: [840,839,811,843,798]; Heap used: [331,331,331,331,331]; External: [284,284,284,284,284]"
+          },
+          {
+            "name": "ldbc-snb-file - store size after ingestion",
+            "value": 573,
+            "unit": "MiB",
+            "extra": "Triples: 4028513; Per triple: 149 bytes; Runs: [573,573,573,573,573]"
+          },
+          {
+            "name": "sparqloscope-file - ingestion time",
+            "value": 4809,
+            "unit": "ms",
+            "extra": "Triples: 1988323; Throughput: 413459 triples/s; Runs: [4731,4769,4809,5151,4851]"
+          },
+          {
+            "name": "sparqloscope-file - memory after ingestion",
+            "value": 470,
+            "unit": "MiB",
+            "extra": "Triples: 1988323; Per triple: 248 bytes; Runs: [471,463,470,466,470]; Heap used: [149,149,149,149,149]; External: [142,142,142,142,142]"
+          },
+          {
+            "name": "sparqloscope-file - store size after ingestion",
+            "value": 249,
+            "unit": "MiB",
+            "extra": "Triples: 1988323; Per triple: 131 bytes; Runs: [249,249,249,249,249]"
+          },
+          {
+            "name": "watdiv-file - ingestion time",
+            "value": 2104,
+            "unit": "ms",
+            "extra": "Triples: 1093014; Throughput: 519493 triples/s; Runs: [2128,2123,2077,2104,2084]"
+          },
+          {
+            "name": "watdiv-file - memory after ingestion",
+            "value": 272,
+            "unit": "MiB",
+            "extra": "Triples: 1093014; Per triple: 261 bytes; Runs: [272,266,273,271,273]; Heap used: [54,54,54,54,54]; External: [88,88,88,88,88]"
           },
           {
             "name": "watdiv-file - store size after ingestion",
