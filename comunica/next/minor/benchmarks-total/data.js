@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798293931417,
+  "lastUpdate": 1798295101021,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3445,6 +3445,95 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 148945,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8c5dd0f2cbec799bca0a62d586370a36874b0cb1",
+          "message": "Ignore failing SPARQL endpoints in lenient mode (#2178)",
+          "timestamp": "2026-12-26T15:11:04+01:00",
+          "tree_id": "db4e21c728b0a3cafd7383ce03f4584e3915ab29",
+          "url": "https://github.com/comunica/comunica/commit/8c5dd0f2cbec799bca0a62d586370a36874b0cb1"
+        },
+        "date": 1798295099299,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 151,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17062.666666666668,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 25.139999999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 53.4,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1682.9170000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 12124,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 194302,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 43180,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 7823,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 15075,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 11073,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 6769,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 160265.99999999994,
             "unit": "ms"
           }
         ]
