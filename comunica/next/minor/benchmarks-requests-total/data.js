@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798295108669,
+  "lastUpdate": 1798315479991,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -2056,6 +2056,60 @@ window.BENCHMARK_DATA = {
           {
             "name": "FedShop-File",
             "value": 44055,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "65f9771cc38d21df31842c5512414559a6a95c5c",
+          "message": "Fix max-len lint error in KeyedChunkedIterator (#2180)",
+          "timestamp": "2026-12-26T20:48:38+01:00",
+          "tree_id": "a61138aefcf973917e7a8b9decd568459de95c4c",
+          "url": "https://github.com/comunica/comunica/commit/65f9771cc38d21df31842c5512414559a6a95c5c"
+        },
+        "date": 1798315478199,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 2262,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 2164,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 1017,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 40635,
             "unit": "requests",
             "extra": "Queries: 12; Excluded: []"
           }
