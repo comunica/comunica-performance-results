@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798295101021,
+  "lastUpdate": 1798315472308,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3534,6 +3534,95 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 160265.99999999994,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "65f9771cc38d21df31842c5512414559a6a95c5c",
+          "message": "Fix max-len lint error in KeyedChunkedIterator (#2180)",
+          "timestamp": "2026-12-26T20:48:38+01:00",
+          "tree_id": "a61138aefcf973917e7a8b9decd568459de95c4c",
+          "url": "https://github.com/comunica/comunica/commit/65f9771cc38d21df31842c5512414559a6a95c5c"
+        },
+        "date": 1798315469980,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 178.20000000000005,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 25032.999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 31.771000000000004,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 58.467000000000006,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1065.904,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 11997.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 167994,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 48704,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 5862,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 8237,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 8579,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 8083,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 165085.3333333333,
             "unit": "ms"
           }
         ]
