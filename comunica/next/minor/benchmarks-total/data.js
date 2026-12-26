@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798283479830,
+  "lastUpdate": 1798293931417,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3356,6 +3356,95 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 203203.6666666667,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2389693dc543802919bf54601468a383ab55975f",
+          "message": "Bind across sources only if the bound operation has many more results (#2171)",
+          "timestamp": "2026-12-26T14:50:48+01:00",
+          "tree_id": "04f8a692b04e4711d60e02b0f70eb10745d0dae3",
+          "url": "https://github.com/comunica/comunica/commit/2389693dc543802919bf54601468a383ab55975f"
+        },
+        "date": 1798293929547,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 180.39999999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 23556.666666666664,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 33.641999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 57.995999999999995,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1373.5890000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 13345.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 247112,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 33298,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 7524,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 16570,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 11631,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 5354,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 148945,
             "unit": "ms"
           }
         ]
