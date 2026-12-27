@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798315472308,
+  "lastUpdate": 1798358294919,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3623,6 +3623,95 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 165085.3333333333,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d627c34d1d710b2b9f17e6ebf0dffcd094e6d7a0",
+          "message": "Support batched bindings lookups in index nested-loop joins (#2181)\n\nThis is mainly useful for remote sources that support index NLJs,\nsuch as HDT documents over range requests.",
+          "timestamp": "2026-12-27T08:43:03+01:00",
+          "tree_id": "9c5665f3b7dae4b9efae953f4f588df1838300af",
+          "url": "https://github.com/comunica/comunica/commit/d627c34d1d710b2b9f17e6ebf0dffcd094e6d7a0"
+        },
+        "date": 1798358293509,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 140.4,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 25009.666666666664,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 46.982,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 55.415000000000006,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 920.902,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 10184.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 322780,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 50223,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 6016,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 5918,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 6299,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 8267,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 145503,
             "unit": "ms"
           }
         ]
