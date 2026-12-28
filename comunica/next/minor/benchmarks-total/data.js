@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798466092368,
+  "lastUpdate": 1798484992074,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3890,6 +3890,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 193767.3333333333,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "04b601dffd5f0925a4c841cea46d60a72a81fb20",
+          "message": "Add HDT query engine for querying remote and local HDT files (#2190)\n\nThis moves the HDT actor and engine from comunica-feature-hdt into this\nrepository, and replaces the native hdt package with hdt-js, which is\nsignificantly faster than hdt-node, and works across operating systems,\nand also in browser environments.",
+          "timestamp": "2026-12-28T19:48:57+01:00",
+          "tree_id": "91dfed68a602ef4b0ad6cf8414d7b9a9f11d8348",
+          "url": "https://github.com/comunica/comunica/commit/04b601dffd5f0925a4c841cea46d60a72a81fb20"
+        },
+        "date": 1798484990788,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 187.00000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17666.33333333334,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 27.875,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 59.217999999999996,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1432.1889999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 8611,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 316793,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 35096,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 6054,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 6447,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 8644,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 5608,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 1328.6666666666667,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 5123.333333333334,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 61.522,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 197455.33333333326,
             "unit": "ms"
           }
         ]
