@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798188714601,
+  "lastUpdate": 1798461009568,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks detailed results": [
@@ -277384,6 +277384,2094 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web - other/rubens-articles",
             "value": 7347.333333333333,
+            "unit": "ms",
+            "extra": "Results: [111]; Error: [false]; HTTP Requests: [58]"
+          },
+          {
+            "name": "Web - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "e6b71019bfca6b5e90139826f579c56e6e4adbd5",
+          "message": "Update dependency webpack-cli to v8",
+          "timestamp": "2026-12-28T05:57:50Z",
+          "tree_id": "129cb688df381acd98591911fe23b6dad748cc2d",
+          "url": "https://github.com/comunica/comunica/commit/e6b71019bfca6b5e90139826f579c56e6e4adbd5"
+        },
+        "date": 1798461006946,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File - C1",
+            "value": 4,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - C2",
+            "value": 16,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - C3",
+            "value": 152.4,
+            "unit": "ms",
+            "extra": "Results: [48802,48802,48802,48802,48802]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - F1",
+            "value": 3.8,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - F2",
+            "value": 3.8,
+            "unit": "ms",
+            "extra": "Results: [0,0,1,1,1]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - F3",
+            "value": 3.8,
+            "unit": "ms",
+            "extra": "Results: [2,2,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - F4",
+            "value": 4.4,
+            "unit": "ms",
+            "extra": "Results: [0,0,12,12,12]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - F5",
+            "value": 5,
+            "unit": "ms",
+            "extra": "Results: [32,32,40,56,22]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - L1",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [1,5,5,1,5]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - L2",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [3,3,3,40,3]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - L3",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [69,33,12,12,69]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - L4",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [6,7,6,6,6]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - L5",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [1,4,4,22,1]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - S1",
+            "value": 4,
+            "unit": "ms",
+            "extra": "Results: [4,0,7,4,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - S2",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [2,1,1,2,1]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - S3",
+            "value": 3.4,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - S4",
+            "value": 4.2,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - S5",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - S6",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [1,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - S7",
+            "value": 2.6,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [0,0,0,0,0]"
+          },
+          {
+            "name": "WatDiv-File - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "WatDiv-TPF - C1",
+            "value": 914.6666666666666,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [940,940,940,940,940]"
+          },
+          {
+            "name": "WatDiv-TPF - C2",
+            "value": 2657.3333333333335,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [2191,2191,2191,2191,2191]"
+          },
+          {
+            "name": "WatDiv-TPF - C3",
+            "value": 15217,
+            "unit": "ms",
+            "extra": "Results: [48802,48802,48802,48802,48802]; Error: [false,false,false,false,false]; HTTP Requests: [20454,20454,20454,20454,20454]"
+          },
+          {
+            "name": "WatDiv-TPF - F1",
+            "value": 42.333333333333336,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [43,43,43,43,43]"
+          },
+          {
+            "name": "WatDiv-TPF - F2",
+            "value": 271.6666666666667,
+            "unit": "ms",
+            "extra": "Results: [0,0,1,1,1]; Error: [false,false,false,false,false]; HTTP Requests: [444,84,381,381,381]"
+          },
+          {
+            "name": "WatDiv-TPF - F3",
+            "value": 180.33333333333334,
+            "unit": "ms",
+            "extra": "Results: [2,2,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [274,274,19,229,190]"
+          },
+          {
+            "name": "WatDiv-TPF - F4",
+            "value": 222.33333333333334,
+            "unit": "ms",
+            "extra": "Results: [0,0,12,12,12]; Error: [false,false,false,false,false]; HTTP Requests: [305,305,296,296,296]"
+          },
+          {
+            "name": "WatDiv-TPF - F5",
+            "value": 326.3333333333333,
+            "unit": "ms",
+            "extra": "Results: [32,32,40,56,22]; Error: [false,false,false,false,false]; HTTP Requests: [338,338,400,594,189]"
+          },
+          {
+            "name": "WatDiv-TPF - L1",
+            "value": 52.666666666666664,
+            "unit": "ms",
+            "extra": "Results: [1,5,5,1,5]; Error: [false,false,false,false,false]; HTTP Requests: [42,44,56,40,56]"
+          },
+          {
+            "name": "WatDiv-TPF - L2",
+            "value": 25.666666666666668,
+            "unit": "ms",
+            "extra": "Results: [3,3,3,40,3]; Error: [false,false,false,false,false]; HTTP Requests: [10,10,10,15,10]"
+          },
+          {
+            "name": "WatDiv-TPF - L3",
+            "value": 39.333333333333336,
+            "unit": "ms",
+            "extra": "Results: [69,33,12,12,69]; Error: [false,false,false,false,false]; HTTP Requests: [35,34,48,48,35]"
+          },
+          {
+            "name": "WatDiv-TPF - L4",
+            "value": 14,
+            "unit": "ms",
+            "extra": "Results: [6,7,6,6,6]; Error: [false,false,false,false,false]; HTTP Requests: [5,5,5,5,5]"
+          },
+          {
+            "name": "WatDiv-TPF - L5",
+            "value": 27.666666666666668,
+            "unit": "ms",
+            "extra": "Results: [1,4,4,22,1]; Error: [false,false,false,false,false]; HTTP Requests: [10,10,10,15,10]"
+          },
+          {
+            "name": "WatDiv-TPF - S1",
+            "value": 270,
+            "unit": "ms",
+            "extra": "Results: [4,0,7,4,0]; Error: [false,false,false,false,false]; HTTP Requests: [410,346,1003,410,794]"
+          },
+          {
+            "name": "WatDiv-TPF - S2",
+            "value": 62.666666666666664,
+            "unit": "ms",
+            "extra": "Results: [2,1,1,2,1]; Error: [false,false,false,false,false]; HTTP Requests: [155,80,80,155,80]"
+          },
+          {
+            "name": "WatDiv-TPF - S3",
+            "value": 19,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [7,7,7,7,7]"
+          },
+          {
+            "name": "WatDiv-TPF - S4",
+            "value": 221.66666666666666,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [90,90,9,90,90]"
+          },
+          {
+            "name": "WatDiv-TPF - S5",
+            "value": 15.666666666666666,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [7,7,7,7,7]"
+          },
+          {
+            "name": "WatDiv-TPF - S6",
+            "value": 15.666666666666666,
+            "unit": "ms",
+            "extra": "Results: [1,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [96,4,18,14,6]"
+          },
+          {
+            "name": "WatDiv-TPF - S7",
+            "value": 8.666666666666666,
+            "unit": "ms",
+            "extra": "Results: [0,0,0,0,0]; Error: [false,false,false,false,false]; HTTP Requests: [4,4,4,4,10]"
+          },
+          {
+            "name": "WatDiv-TPF - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "BSBM-File - 1",
+            "value": 2.9,
+            "unit": "ms",
+            "extra": "Results: [0.4]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 2",
+            "value": 4.464,
+            "unit": "ms",
+            "extra": "Results: [19.93]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 3",
+            "value": 4.3340000000000005,
+            "unit": "ms",
+            "extra": "Results: [0.2]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 4",
+            "value": 3.9830000000000005,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 5",
+            "value": 9.362,
+            "unit": "ms",
+            "extra": "Results: [2.97]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 6",
+            "value": 0,
+            "unit": "ms",
+            "extra": "Results: [undefined]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 7",
+            "value": 4.475,
+            "unit": "ms",
+            "extra": "Results: [9.2]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 8",
+            "value": 4.266,
+            "unit": "ms",
+            "extra": "Results: [4.67]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 9",
+            "value": 1.556,
+            "unit": "ms",
+            "extra": "Results: [629.72]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 10",
+            "value": 3.246,
+            "unit": "ms",
+            "extra": "Results: [2.43]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 11",
+            "value": 1.6800000000000002,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - 12",
+            "value": 1.9989999999999999,
+            "unit": "ms",
+            "extra": "Results: [1123.93]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "BSBM-File-10k - 1",
+            "value": 2.311,
+            "unit": "ms",
+            "extra": "Results: [1.3]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 2",
+            "value": 3.985,
+            "unit": "ms",
+            "extra": "Results: [21]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 3",
+            "value": 4.396,
+            "unit": "ms",
+            "extra": "Results: [0.8]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 4",
+            "value": 3.382,
+            "unit": "ms",
+            "extra": "Results: [0.9]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 5",
+            "value": 41.509,
+            "unit": "ms",
+            "extra": "Results: [4.85]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 6",
+            "value": 0,
+            "unit": "ms",
+            "extra": "Results: [undefined]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 7",
+            "value": 4.144,
+            "unit": "ms",
+            "extra": "Results: [15.28]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 8",
+            "value": 3.48,
+            "unit": "ms",
+            "extra": "Results: [3.95]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 9",
+            "value": 1.299,
+            "unit": "ms",
+            "extra": "Results: [630.2]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 10",
+            "value": 3.098,
+            "unit": "ms",
+            "extra": "Results: [2.05]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 11",
+            "value": 1.313,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - 12",
+            "value": 1.678,
+            "unit": "ms",
+            "extra": "Results: [1142]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-File-10k - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "BSBM-TPF - 1",
+            "value": 28.339,
+            "unit": "ms",
+            "extra": "Results: [0.4]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 2",
+            "value": 79.998,
+            "unit": "ms",
+            "extra": "Results: [19.93]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 3",
+            "value": 42.016999999999996,
+            "unit": "ms",
+            "extra": "Results: [0.2]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 4",
+            "value": 53.885000000000005,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 5",
+            "value": 678.225,
+            "unit": "ms",
+            "extra": "Results: [2.97]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 6",
+            "value": 0,
+            "unit": "ms",
+            "extra": "Results: [undefined]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 7",
+            "value": 208.464,
+            "unit": "ms",
+            "extra": "Results: [9.2]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 8",
+            "value": 178.21300000000002,
+            "unit": "ms",
+            "extra": "Results: [4.67]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 9",
+            "value": 14.002,
+            "unit": "ms",
+            "extra": "Results: [629.72]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 10",
+            "value": 174.429,
+            "unit": "ms",
+            "extra": "Results: [2.43]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 11",
+            "value": 10.353,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - 12",
+            "value": 25.593999999999998,
+            "unit": "ms",
+            "extra": "Results: [1123.93]; Error: []; HTTP Requests: []"
+          },
+          {
+            "name": "BSBM-TPF - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-1",
+            "value": 1224.5,
+            "unit": "ms",
+            "extra": "Results: [0,4]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-10",
+            "value": 4672.5,
+            "unit": "ms",
+            "extra": "Results: [10,10]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-11",
+            "value": 49.5,
+            "unit": "ms",
+            "extra": "Results: [0,0]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-12",
+            "value": 73,
+            "unit": "ms",
+            "extra": "Results: [1,1]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-13",
+            "value": 291.5,
+            "unit": "ms",
+            "extra": "Results: [1,1]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-2",
+            "value": 310.5,
+            "unit": "ms",
+            "extra": "Results: [20,20]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-4",
+            "value": 220.5,
+            "unit": "ms",
+            "extra": "Results: [3,3]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-5",
+            "value": 2820,
+            "unit": "ms",
+            "extra": "Results: [0,20]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-6",
+            "value": 53.5,
+            "unit": "ms",
+            "extra": "Results: [10,10]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-7",
+            "value": 1656.5,
+            "unit": "ms",
+            "extra": "Results: [20,20]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-complex-8",
+            "value": 768,
+            "unit": "ms",
+            "extra": "Results: [20,20]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-short-1",
+            "value": 5,
+            "unit": "ms",
+            "extra": "Results: [1,1]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-short-2",
+            "value": 114,
+            "unit": "ms",
+            "extra": "Results: [6,10]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-short-3",
+            "value": 5.5,
+            "unit": "ms",
+            "extra": "Results: [10,10]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-short-4",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [1,1]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-short-5",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [1,1]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-short-6",
+            "value": 4.5,
+            "unit": "ms",
+            "extra": "Results: [1,1]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - interactive-short-7",
+            "value": 4.5,
+            "unit": "ms",
+            "extra": "Results: [0,0]; Error: [false,false]; HTTP Requests: [0,0]"
+          },
+          {
+            "name": "LDBC-SNB-File - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-1",
+            "value": 6154,
+            "unit": "ms",
+            "extra": "Results: [18]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-10",
+            "value": 36,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-11",
+            "value": 1849,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-12",
+            "value": 61843,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-13",
+            "value": 1403,
+            "unit": "ms",
+            "extra": "Results: [29]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-15",
+            "value": 36,
+            "unit": "ms",
+            "extra": "Results: [4]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-17",
+            "value": 1282,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-18",
+            "value": 59735,
+            "unit": "ms",
+            "extra": "Results: [60]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-2",
+            "value": 12092,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-20",
+            "value": 24370,
+            "unit": "ms",
+            "extra": "Results: [6]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-21",
+            "value": 119,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-23",
+            "value": 3828,
+            "unit": "ms",
+            "extra": "Results: [31]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-24",
+            "value": 6731,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-3",
+            "value": 11527,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-4",
+            "value": 187,
+            "unit": "ms",
+            "extra": "Results: [8]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-6",
+            "value": 2075,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-7",
+            "value": 3453,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - bi-8",
+            "value": 491,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "LDBC-SNB-BI-File - failed queries",
+            "value": 2,
+            "unit": "failed instantiations",
+            "extra": "bi-14: 1/1 failed; bi-22: 1/1 failed"
+          },
+          {
+            "name": "Sparqloscope-File - date-day",
+            "value": 93,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - date-month",
+            "value": 93,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - date-year",
+            "value": 95,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - distinct-count-object-high-multiplicity",
+            "value": 4701,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - distinct-count-object-low-multiplicity",
+            "value": 1619,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - distinct-count-object-wrong-sort-order",
+            "value": 3236,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-2-large-large-with-large-result",
+            "value": 3451,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-2-large-large-with-small-join-result-1",
+            "value": 298,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-2-large-large-with-small-join-result-2",
+            "value": 341,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-3-chain-1",
+            "value": 4923,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-3-chain-2",
+            "value": 14718,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-3-star-1",
+            "value": 6514,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-3-star-2",
+            "value": 16084,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-large-large",
+            "value": 9542,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-large-small",
+            "value": 8897,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - exists-join-small-large",
+            "value": 19,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - filter-few-results",
+            "value": 1064,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - filter-language-en",
+            "value": 488,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - filter-many-results",
+            "value": 2421,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-complex-aggregate",
+            "value": 5086,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-count-object-high-multiplicity",
+            "value": 5827,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-count-object-low-multiplicity",
+            "value": 9602,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-count-object-wrong-sort-order",
+            "value": 3380,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-numeric-avg",
+            "value": 162,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-numeric-baseline",
+            "value": 128,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-numeric-max",
+            "value": 169,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-numeric-min",
+            "value": 160,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-numeric-sum",
+            "value": 165,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-string-baseline",
+            "value": 1478,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-string-max",
+            "value": 1632,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-implicit-string-min",
+            "value": 1873,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - group-by-string-groupconcat",
+            "value": 7917,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-2-large-large-with-large-result",
+            "value": 2452,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-2-large-large-with-small-result",
+            "value": 16,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-2-large-large",
+            "value": 3034,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-2-large-small",
+            "value": 14,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-2-largest-result",
+            "value": 2390,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-2-small-large",
+            "value": 14,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-3-chain-largest-sum-of-join-sizes",
+            "value": 1678,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-3-star-largest-sum-of-join-sizes",
+            "value": 2575,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-xlarge-chain-on-small-predicates",
+            "value": 46,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - join-xlarge-star-on-small-predicates",
+            "value": 11,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-2-large-large-with-large-result",
+            "value": 924,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-2-large-large-with-small-join-result-1",
+            "value": 128,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-2-large-large-with-small-join-result-2",
+            "value": 126,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-3-chain-1",
+            "value": 2684,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-3-chain-2",
+            "value": 2350,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-3-star-1",
+            "value": 551,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-3-star-2",
+            "value": 523,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-large-large",
+            "value": 3025,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-large-small",
+            "value": 4239,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - minus-join-small-large",
+            "value": 732,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - multicolumn-join-large",
+            "value": 368,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - multicolumn-join-small",
+            "value": 9,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - number-of-blank-nodes",
+            "value": 6107,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - number-of-literals",
+            "value": 5785,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - number-of-objects",
+            "value": 30676,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - number-of-predicates",
+            "value": 28866,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - number-of-subjects",
+            "value": 30337,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - number-of-triples",
+            "value": 28031,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-abs",
+            "value": 278,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-add",
+            "value": 264,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-baseline",
+            "value": 212,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-ceil",
+            "value": 182,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-filter-bin-search-fifty-fifty",
+            "value": 100,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-filter-bin-search-ninetyfive-five",
+            "value": 57,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-filter-bin-search-seventy-thirty",
+            "value": 70,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-floor",
+            "value": 190,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-greater",
+            "value": 93,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - numeric-round",
+            "value": 173,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-2-large-large-with-large-result",
+            "value": 2768,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-2-large-large-with-small-join-result-1",
+            "value": 109,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-2-large-large-with-small-join-result-2",
+            "value": 114,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-3-chain-1",
+            "value": 3234,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-3-chain-2",
+            "value": 3604,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-3-star-1",
+            "value": 2901,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-3-star-2",
+            "value": 10330,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-large-large",
+            "value": 5959,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-large-small",
+            "value": 5335,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - optional-join-small-large",
+            "value": 10,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - regex-3-contains",
+            "value": 216,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - regex-3-fixed",
+            "value": 223,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - regex-3",
+            "value": 218,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - regex-prefix-1",
+            "value": 217,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - regex-prefix-2",
+            "value": 221,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - regex-prefix-3",
+            "value": 211,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - result-size-large",
+            "value": 2032,
+            "unit": "ms",
+            "extra": "Results: [514098]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - result-size-medium",
+            "value": 385,
+            "unit": "ms",
+            "extra": "Results: [100000]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - result-size-small",
+            "value": 13,
+            "unit": "ms",
+            "extra": "Results: [1000]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - result-size-tiny",
+            "value": 3,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - result-size-xlarge",
+            "value": 2002,
+            "unit": "ms",
+            "extra": "Results: [514098]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - strafter",
+            "value": 1159,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - strbefore",
+            "value": 1174,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - strends",
+            "value": 1113,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - strlen",
+            "value": 892,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - strstarts",
+            "value": 1193,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - transitive-path-large-join-and-plus",
+            "value": 2456,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - transitive-path-plus-fixed-subject",
+            "value": 21,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - transitive-path-plus",
+            "value": 2207,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - transitive-path-small-join-and-plus",
+            "value": 2442,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - union-constraint-filter-restrictive",
+            "value": 1784,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - union-constraint-from-star",
+            "value": 2903,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - union-constraint-large-join",
+            "value": 3278,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - union-constraint-small-join",
+            "value": 106,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - union-no-constraint",
+            "value": 4,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [0]"
+          },
+          {
+            "name": "Sparqloscope-File - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "LargeRDFBench-File - C1",
+            "value": 923,
+            "unit": "ms",
+            "extra": "Results: [1000]; Error: [false]; HTTP Requests: [409]"
+          },
+          {
+            "name": "LargeRDFBench-File - C2",
+            "value": 894,
+            "unit": "ms",
+            "extra": "Results: [4]; Error: [false]; HTTP Requests: [407]"
+          },
+          {
+            "name": "LargeRDFBench-File - C3",
+            "value": 3034,
+            "unit": "ms",
+            "extra": "Results: [9]; Error: [false]; HTTP Requests: [109]"
+          },
+          {
+            "name": "LargeRDFBench-File - C4",
+            "value": 1328,
+            "unit": "ms",
+            "extra": "Results: [50]; Error: [false]; HTTP Requests: [140]"
+          },
+          {
+            "name": "LargeRDFBench-File - C5",
+            "value": 991,
+            "unit": "ms",
+            "extra": "Results: [500]; Error: [false]; HTTP Requests: [190]"
+          },
+          {
+            "name": "LargeRDFBench-File - C6",
+            "value": 2190,
+            "unit": "ms",
+            "extra": "Results: [148]; Error: [false]; HTTP Requests: [318]"
+          },
+          {
+            "name": "LargeRDFBench-File - C7",
+            "value": 238,
+            "unit": "ms",
+            "extra": "Results: [134]; Error: [false]; HTTP Requests: [124]"
+          },
+          {
+            "name": "LargeRDFBench-File - C8",
+            "value": 638,
+            "unit": "ms",
+            "extra": "Results: [3073]; Error: [false]; HTTP Requests: [244]"
+          },
+          {
+            "name": "LargeRDFBench-File - C9",
+            "value": 813,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [306]"
+          },
+          {
+            "name": "LargeRDFBench-File - S1",
+            "value": 71,
+            "unit": "ms",
+            "extra": "Results: [90]; Error: [false]; HTTP Requests: [47]"
+          },
+          {
+            "name": "LargeRDFBench-File - S10",
+            "value": 627,
+            "unit": "ms",
+            "extra": "Results: [9054]; Error: [false]; HTTP Requests: [233]"
+          },
+          {
+            "name": "LargeRDFBench-File - S11",
+            "value": 101,
+            "unit": "ms",
+            "extra": "Results: [3]; Error: [false]; HTTP Requests: [74]"
+          },
+          {
+            "name": "LargeRDFBench-File - S12",
+            "value": 966,
+            "unit": "ms",
+            "extra": "Results: [393]; Error: [false]; HTTP Requests: [436]"
+          },
+          {
+            "name": "LargeRDFBench-File - S13",
+            "value": 139,
+            "unit": "ms",
+            "extra": "Results: [28]; Error: [false]; HTTP Requests: [74]"
+          },
+          {
+            "name": "LargeRDFBench-File - S14",
+            "value": 709,
+            "unit": "ms",
+            "extra": "Results: [1620]; Error: [false]; HTTP Requests: [314]"
+          },
+          {
+            "name": "LargeRDFBench-File - S2",
+            "value": 61,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [38]"
+          },
+          {
+            "name": "LargeRDFBench-File - S3",
+            "value": 109,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [64]"
+          },
+          {
+            "name": "LargeRDFBench-File - S4",
+            "value": 129,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [63]"
+          },
+          {
+            "name": "LargeRDFBench-File - S5",
+            "value": 93,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [55]"
+          },
+          {
+            "name": "LargeRDFBench-File - S6",
+            "value": 123,
+            "unit": "ms",
+            "extra": "Results: [11]; Error: [false]; HTTP Requests: [54]"
+          },
+          {
+            "name": "LargeRDFBench-File - S7",
+            "value": 107,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [58]"
+          },
+          {
+            "name": "LargeRDFBench-File - S8",
+            "value": 57,
+            "unit": "ms",
+            "extra": "Results: [1159]; Error: [false]; HTTP Requests: [28]"
+          },
+          {
+            "name": "LargeRDFBench-File - S9",
+            "value": 82,
+            "unit": "ms",
+            "extra": "Results: [333]; Error: [false]; HTTP Requests: [47]"
+          },
+          {
+            "name": "LargeRDFBench-File - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C1",
+            "value": 514,
+            "unit": "ms",
+            "extra": "Results: [1000]; Error: [false]; HTTP Requests: [375]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C2",
+            "value": 366,
+            "unit": "ms",
+            "extra": "Results: [4]; Error: [false]; HTTP Requests: [336]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C3",
+            "value": 1166,
+            "unit": "ms",
+            "extra": "Results: [9]; Error: [false]; HTTP Requests: [1194]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C4",
+            "value": 394,
+            "unit": "ms",
+            "extra": "Results: [50]; Error: [false]; HTTP Requests: [332]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C5",
+            "value": 1276,
+            "unit": "ms",
+            "extra": "Results: [500]; Error: [false]; HTTP Requests: [1031]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C6",
+            "value": 6717,
+            "unit": "ms",
+            "extra": "Results: [148]; Error: [false]; HTTP Requests: [7384]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C7",
+            "value": 79,
+            "unit": "ms",
+            "extra": "Results: [134]; Error: [false]; HTTP Requests: [52]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C8",
+            "value": 255,
+            "unit": "ms",
+            "extra": "Results: [3073]; Error: [false]; HTTP Requests: [154]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - C9",
+            "value": 472,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [237]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S1",
+            "value": 37,
+            "unit": "ms",
+            "extra": "Results: [90]; Error: [false]; HTTP Requests: [29]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S10",
+            "value": 371,
+            "unit": "ms",
+            "extra": "Results: [9054]; Error: [false]; HTTP Requests: [197]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S11",
+            "value": 37,
+            "unit": "ms",
+            "extra": "Results: [3]; Error: [false]; HTTP Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S12",
+            "value": 387,
+            "unit": "ms",
+            "extra": "Results: [393]; Error: [false]; HTTP Requests: [391]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S13",
+            "value": 50,
+            "unit": "ms",
+            "extra": "Results: [28]; Error: [false]; HTTP Requests: [38]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S14",
+            "value": 406,
+            "unit": "ms",
+            "extra": "Results: [1620]; Error: [false]; HTTP Requests: [278]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S2",
+            "value": 29,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S3",
+            "value": 37,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [28]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S4",
+            "value": 43,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [36]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S5",
+            "value": 33,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [28]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S6",
+            "value": 35,
+            "unit": "ms",
+            "extra": "Results: [11]; Error: [false]; HTTP Requests: [27]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S7",
+            "value": 39,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [31]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S8",
+            "value": 27,
+            "unit": "ms",
+            "extra": "Results: [1159]; Error: [false]; HTTP Requests: [19]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - S9",
+            "value": 34,
+            "unit": "ms",
+            "extra": "Results: [333]; Error: [false]; HTTP Requests: [29]"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C1",
+            "value": 576,
+            "unit": "ms",
+            "extra": "Results: [1000]; Error: [false]; HTTP Requests: [332]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C2",
+            "value": 647,
+            "unit": "ms",
+            "extra": "Results: [4]; Error: [false]; HTTP Requests: [327]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C3",
+            "value": 2222,
+            "unit": "ms",
+            "extra": "Results: [9]; Error: [false]; HTTP Requests: [39]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C4",
+            "value": 778,
+            "unit": "ms",
+            "extra": "Results: [50]; Error: [false]; HTTP Requests: [32]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C5",
+            "value": 629,
+            "unit": "ms",
+            "extra": "Results: [500]; Error: [false]; HTTP Requests: [127]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C6",
+            "value": 1604,
+            "unit": "ms",
+            "extra": "Results: [148]; Error: [false]; HTTP Requests: [246]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C7",
+            "value": 115,
+            "unit": "ms",
+            "extra": "Results: [134]; Error: [false]; HTTP Requests: [44]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C8",
+            "value": 493,
+            "unit": "ms",
+            "extra": "Results: [3073]; Error: [false]; HTTP Requests: [146]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - C9",
+            "value": 602,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [190]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S1",
+            "value": 73,
+            "unit": "ms",
+            "extra": "Results: [90]; Error: [false]; HTTP Requests: [29]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S10",
+            "value": 534,
+            "unit": "ms",
+            "extra": "Results: [9054]; Error: [false]; HTTP Requests: [188]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S11",
+            "value": 53,
+            "unit": "ms",
+            "extra": "Results: [3]; Error: [false]; HTTP Requests: [12]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S12",
+            "value": 593,
+            "unit": "ms",
+            "extra": "Results: [393]; Error: [false]; HTTP Requests: [382]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S13",
+            "value": 85,
+            "unit": "ms",
+            "extra": "Results: [28]; Error: [false]; HTTP Requests: [30]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S14",
+            "value": 528,
+            "unit": "ms",
+            "extra": "Results: [1620]; Error: [false]; HTTP Requests: [270]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S2",
+            "value": 53,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [19]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S3",
+            "value": 63,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S4",
+            "value": 74,
+            "unit": "ms",
+            "extra": "Results: [1]; Error: [false]; HTTP Requests: [29]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S5",
+            "value": 60,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S6",
+            "value": 61,
+            "unit": "ms",
+            "extra": "Results: [11]; Error: [false]; HTTP Requests: [20]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S7",
+            "value": 68,
+            "unit": "ms",
+            "extra": "Results: [2]; Error: [false]; HTTP Requests: [24]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S8",
+            "value": 50,
+            "unit": "ms",
+            "extra": "Results: [1159]; Error: [false]; HTTP Requests: [10]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - S9",
+            "value": 92,
+            "unit": "ms",
+            "extra": "Results: [333]; Error: [false]; HTTP Requests: [29]"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "FedShop-File - q01",
+            "value": 348,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,2,1,1,2,1,1,1]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [321,322,363,322,339,326,325,362,392,334]"
+          },
+          {
+            "name": "FedShop-File - q02",
+            "value": 623,
+            "unit": "ms",
+            "extra": "Results: [9,18,9,9,9,9,9,9,9,9]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [601,602,601,601,601,601,601,601,601,601]"
+          },
+          {
+            "name": "FedShop-File - q03",
+            "value": 415,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,2,1,1,1,1,1,4]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [445,396,416,427,402,397,400,499,425,403]"
+          },
+          {
+            "name": "FedShop-File - q04",
+            "value": 666,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,1,1,3,2,1,3,1]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [767,584,531,615,694,678,575,611,581,665]"
+          },
+          {
+            "name": "FedShop-File - q05",
+            "value": 1066,
+            "unit": "ms",
+            "extra": "Results: [2,2,1,1,1,1,2,1,1,2]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [1041,961,981,961,881,621,1061,781,981,1061]"
+          },
+          {
+            "name": "FedShop-File - q06",
+            "value": 721,
+            "unit": "ms",
+            "extra": "Results: [4,1,1,4,2,1,2,1,1,1]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [100,100,100,100,100,100,100,100,100,100]"
+          },
+          {
+            "name": "FedShop-File - q07",
+            "value": 401,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,3,1,1,4,4,2,2]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [413,413,413,469,413,413,416,416,466,466]"
+          },
+          {
+            "name": "FedShop-File - q08",
+            "value": 308,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,1,1,2,1,1,1,1]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [341,341,342,341,341,343,341,341,342,341]"
+          },
+          {
+            "name": "FedShop-File - q09",
+            "value": 41,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,1,1,1,1,1,1,1]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [41,41,41,41,41,41,41,41,41,41]"
+          },
+          {
+            "name": "FedShop-File - q10",
+            "value": 221,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,1,1,1,1,1,1,1]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [232,232,231,232,232,231,231,232,231,231]"
+          },
+          {
+            "name": "FedShop-File - q11",
+            "value": 63,
+            "unit": "ms",
+            "extra": "Results: [9,9,9,9,9,9,9,9,9,9]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [81,81,81,81,81,81,81,81,81,81]"
+          },
+          {
+            "name": "FedShop-File - q12",
+            "value": 240,
+            "unit": "ms",
+            "extra": "Results: [1,1,1,1,1,1,1,1,1,1]; Error: [false,false,false,false,false,false,false,false,false,false]; HTTP Requests: [273,273,273,273,273,273,273,273,273,273]"
+          },
+          {
+            "name": "FedShop-File - failed queries",
+            "value": 0,
+            "unit": "failed instantiations",
+            "extra": "None"
+          },
+          {
+            "name": "Web - dbpedia/airports-italy",
+            "value": 1213.6666666666667,
+            "unit": "ms",
+            "extra": "Results: [19]; Error: [false]; HTTP Requests: [22]"
+          },
+          {
+            "name": "Web - dbpedia/artists-york-filter",
+            "value": 10485,
+            "unit": "ms",
+            "extra": "Results: [32]; Error: [false]; HTTP Requests: [516]"
+          },
+          {
+            "name": "Web - dbpedia/artists-york",
+            "value": 11062.666666666666,
+            "unit": "ms",
+            "extra": "Results: [32]; Error: [false]; HTTP Requests: [516]"
+          },
+          {
+            "name": "Web - dbpedia/authors-books",
+            "value": 638,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [7.666666666666667]"
+          },
+          {
+            "name": "Web - dbpedia/bands-queen",
+            "value": 798,
+            "unit": "ms",
+            "extra": "Results: [9]; Error: [false]; HTTP Requests: [17]"
+          },
+          {
+            "name": "Web - dbpedia/belgian-software",
+            "value": 5960.666666666667,
+            "unit": "ms",
+            "extra": "Results: [13]; Error: [false]; HTTP Requests: [142]"
+          },
+          {
+            "name": "Web - dbpedia/brad-pitt-inlaws-pp",
+            "value": 788,
+            "unit": "ms",
+            "extra": "Results: [8]; Error: [false]; HTTP Requests: [9]"
+          },
+          {
+            "name": "Web - dbpedia/brad-pitt-pp",
+            "value": 3644.3333333333335,
+            "unit": "ms",
+            "extra": "Results: [633]; Error: [false]; HTTP Requests: [81]"
+          },
+          {
+            "name": "Web - dbpedia/brad-pitt-service",
+            "value": 3959.6666666666665,
+            "unit": "ms",
+            "extra": "Results: [43]; Error: [false]; HTTP Requests: [123]"
+          },
+          {
+            "name": "Web - dbpedia/brad-pitt",
+            "value": 3645.6666666666665,
+            "unit": "ms",
+            "extra": "Results: [43]; Error: [false]; HTTP Requests: [122]"
+          },
+          {
+            "name": "Web - dbpedia/bruce-willis-pp",
+            "value": 632.6666666666666,
+            "unit": "ms",
+            "extra": "Results: [3]; Error: [false]; HTTP Requests: [8]"
+          },
+          {
+            "name": "Web - dbpedia/carpenters-crucifixion",
+            "value": 316,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [3]"
+          },
+          {
+            "name": "Web - dbpedia/common-jesus",
+            "value": 44364.333333333336,
+            "unit": "ms",
+            "extra": "Results: [1000]; Error: [false]; HTTP Requests: [1850.6666666666667]"
+          },
+          {
+            "name": "Web - dbpedia/desserts-plants",
+            "value": 29826.333333333332,
+            "unit": "ms",
+            "extra": "Results: [168]; Error: [false]; HTTP Requests: [732]"
+          },
+          {
+            "name": "Web - dbpedia/events-trentino",
+            "value": 48109.666666666664,
+            "unit": "ms",
+            "extra": "Results: [29]; Error: [false]; HTTP Requests: [1839]"
+          },
+          {
+            "name": "Web - dbpedia/indian-dishes",
+            "value": 4573.666666666667,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [201]"
+          },
+          {
+            "name": "Web - dbpedia/michael-jackson",
+            "value": 4012,
+            "unit": "ms",
+            "extra": "Results: [26]; Error: [false]; HTTP Requests: [118]"
+          },
+          {
+            "name": "Web - dbpedia/natalie-portman",
+            "value": 1653,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [34]"
+          },
+          {
+            "name": "Web - dbpedia/os-raspberrypi",
+            "value": 655.3333333333334,
+            "unit": "ms",
+            "extra": "Results: [0]; Error: [false]; HTTP Requests: [8]"
+          },
+          {
+            "name": "Web - dbpedia/people-cambridge-pairs-orderby-nolimit",
+            "value": 1577.6666666666667,
+            "unit": "ms",
+            "extra": "Results: [86142]; Error: [false]; HTTP Requests: [4]"
+          },
+          {
+            "name": "Web - dbpedia/people-cambridge-pairs-orderby",
+            "value": 1189.6666666666667,
+            "unit": "ms",
+            "extra": "Results: [10]; Error: [false]; HTTP Requests: [4]"
+          },
+          {
+            "name": "Web - dbpedia/women-mythology",
+            "value": 11202.666666666666,
+            "unit": "ms",
+            "extra": "Results: [102]; Error: [false]; HTTP Requests: [712]"
+          },
+          {
+            "name": "Web - heterogeneous/harvard-san-francisco-limit-filter",
+            "value": 9901,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [349.3333333333333]"
+          },
+          {
+            "name": "Web - heterogeneous/harvard-san-francisco-limit-service",
+            "value": 9585.666666666666,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [238.66666666666666]"
+          },
+          {
+            "name": "Web - heterogeneous/harvard-san-francisco-limit",
+            "value": 9432.333333333334,
+            "unit": "ms",
+            "extra": "Results: [100]; Error: [false]; HTTP Requests: [348]"
+          },
+          {
+            "name": "Web - heterogeneous/lindas-rhea-identifiers",
+            "value": 4621.333333333333,
+            "unit": "ms",
+            "extra": "Results: [11]; Error: [false]; HTTP Requests: [10.666666666666666]"
+          },
+          {
+            "name": "Web - heterogeneous/ruben-dbpedia-interests",
+            "value": 718.3333333333334,
+            "unit": "ms",
+            "extra": "Results: [4]; Error: [false]; HTTP Requests: [10]"
+          },
+          {
+            "name": "Web - heterogeneous/wikidata-dbpedia-cats",
+            "value": 3418,
+            "unit": "ms",
+            "extra": "Results: [21]; Error: [false]; HTTP Requests: [13]"
+          },
+          {
+            "name": "Web - other/bruce-willis-pp-cartesian",
+            "value": 1091,
+            "unit": "ms",
+            "extra": "Results: [57]; Error: [false]; HTTP Requests: [13]"
+          },
+          {
+            "name": "Web - other/ruben-knows-zero-or-more",
+            "value": 524,
+            "unit": "ms",
+            "extra": "Results: [434]; Error: [false]; HTTP Requests: [3]"
+          },
+          {
+            "name": "Web - other/ruben-knows-zero-or-one",
+            "value": 300.3333333333333,
+            "unit": "ms",
+            "extra": "Results: [434]; Error: [false]; HTTP Requests: [3]"
+          },
+          {
+            "name": "Web - other/ruben-predicates",
+            "value": 303.3333333333333,
+            "unit": "ms",
+            "extra": "Results: [44]; Error: [false]; HTTP Requests: [3]"
+          },
+          {
+            "name": "Web - other/rubens-articles",
+            "value": 11122.666666666666,
             "unit": "ms",
             "extra": "Results: [111]; Error: [false]; HTTP Requests: [58]"
           },
