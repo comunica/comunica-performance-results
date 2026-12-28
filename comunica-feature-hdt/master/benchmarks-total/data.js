@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797706481090,
+  "lastUpdate": 1798462527104,
   "repoUrl": "https://github.com/comunica/comunica-feature-hdt",
   "entries": {
     "Benchmarks total results": [
@@ -3183,6 +3183,50 @@ window.BENCHMARK_DATA = {
           {
             "name": "BSBM-HDT-10k",
             "value": 850.4219999999999,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "3fe65154c81d3e0014338f1b0e1ad1e5a84e8ee1",
+          "message": "Update dependency webpack-cli to v8",
+          "timestamp": "2026-12-28T04:50:30Z",
+          "tree_id": "9dddc0c29d42cf64cb265ca2a686983500067099",
+          "url": "https://github.com/comunica/comunica-feature-hdt/commit/3fe65154c81d3e0014338f1b0e1ad1e5a84e8ee1"
+        },
+        "date": 1798462525672,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-HDT",
+            "value": 884.6666666666667,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 11092,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT",
+            "value": 134.57600000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 851.0069999999998,
             "unit": "ms"
           }
         ]
