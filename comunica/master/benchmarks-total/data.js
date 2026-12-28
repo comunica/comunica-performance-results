@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798188719185,
+  "lastUpdate": 1798461014207,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -21601,6 +21601,95 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 150384.66666666672,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "e6b71019bfca6b5e90139826f579c56e6e4adbd5",
+          "message": "Update dependency webpack-cli to v8",
+          "timestamp": "2026-12-28T05:57:50Z",
+          "tree_id": "129cb688df381acd98591911fe23b6dad748cc2d",
+          "url": "https://github.com/comunica/comunica/commit/e6b71019bfca6b5e90139826f579c56e6e4adbd5"
+        },
+        "date": 1798461012137,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 231.40000000000003,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 20604.66666666667,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 42.265,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 70.595,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1493.519,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 12279.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 197211,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 336323,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 14423,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12804,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 10053,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 5113,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 241326.66666666666,
             "unit": "ms"
           }
         ]
