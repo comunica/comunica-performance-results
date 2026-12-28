@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798370183086,
+  "lastUpdate": 1798466092368,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3801,6 +3801,95 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 241592.3333333333,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "99c58f6ffe2c9a07fc8f0db7ee1cf1682a0fa575",
+          "message": "Enable joins over dictionary-encoded terms (#2182)\n\nFor sources such as HDT in which dictionary requires disk access,\nit is often cheaper to work with dict-encoded terms.\nIn many cases (such as joins), operations are possible without decoding\nthese terms.\nThis is especially beneficial for remote HDT files, where dictionary\naccess requires HTTP requests.",
+          "timestamp": "2026-12-28T14:38:22+01:00",
+          "tree_id": "26cde531d204cbe70e46e6fb9281280926df58c8",
+          "url": "https://github.com/comunica/comunica/commit/99c58f6ffe2c9a07fc8f0db7ee1cf1682a0fa575"
+        },
+        "date": 1798466079126,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 190.4,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 24952.999999999993,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 40.783,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 71.84799999999998,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1614.4279999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 14473.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 296511,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 43753,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 8703,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 7126,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 7892,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 8029,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 193767.3333333333,
             "unit": "ms"
           }
         ]
