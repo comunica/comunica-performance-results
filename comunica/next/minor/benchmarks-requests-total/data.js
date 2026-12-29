@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798484999154,
+  "lastUpdate": 1798545616943,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -2332,6 +2332,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "WatDiv-HDT-100-HTTP",
             "value": 14360,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0da8a1ba91cd9fab5603f4cb5e8169ee9be5e151",
+          "message": "Merge pull request #2192 from comunica/claude/merge-master-v5.6.2-17985415024108\n\nMerge master (v5.6.2) into next/minor",
+          "timestamp": "2026-12-29T12:38:09+01:00",
+          "tree_id": "cbdb9aca0c2d7853b42626a577eba0a5ff8108b0",
+          "url": "https://github.com/comunica/comunica/commit/0da8a1ba91cd9fab5603f4cb5e8169ee9be5e151"
+        },
+        "date": 1798545615153,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 2261,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 2159,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 1008,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 40535,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 14366,
             "unit": "requests",
             "extra": "Queries: 20; Excluded: []"
           }
