@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798484992074,
+  "lastUpdate": 1798545607579,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -3994,6 +3994,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 197455.33333333326,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0da8a1ba91cd9fab5603f4cb5e8169ee9be5e151",
+          "message": "Merge pull request #2192 from comunica/claude/merge-master-v5.6.2-17985415024108\n\nMerge master (v5.6.2) into next/minor",
+          "timestamp": "2026-12-29T12:38:09+01:00",
+          "tree_id": "cbdb9aca0c2d7853b42626a577eba0a5ff8108b0",
+          "url": "https://github.com/comunica/comunica/commit/0da8a1ba91cd9fab5603f4cb5e8169ee9be5e151"
+        },
+        "date": 1798545605907,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 243.4,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 24540.333333333332,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 44.248,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 75.24700000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 944.161,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 9204.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 321199,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 31596,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 6028,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 6957,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 9405,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 5540,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 870.6666666666669,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 7021.666666666666,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 74.67599999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 247371.66666666666,
             "unit": "ms"
           }
         ]
