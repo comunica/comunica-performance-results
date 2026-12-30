@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798637417804,
+  "lastUpdate": 1798639532516,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -2512,6 +2512,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "WatDiv-HDT-100-HTTP",
             "value": 14368,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c38f82fb09d9350e005968891b20aef867961fce",
+          "message": "Fix bindings not being materialized in FILTERs over variables and functions (#2200)",
+          "timestamp": "2026-12-30T14:43:48+01:00",
+          "tree_id": "7d2c04a882316d8d1fbf5b4ffbbe2ea49eac6089",
+          "url": "https://github.com/comunica/comunica/commit/c38f82fb09d9350e005968891b20aef867961fce"
+        },
+        "date": 1798639531012,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 2249,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 2156,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 1014,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 40535,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 14363,
             "unit": "requests",
             "extra": "Queries: 20; Excluded: []"
           }
