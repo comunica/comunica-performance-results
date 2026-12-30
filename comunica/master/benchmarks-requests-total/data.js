@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798525282022,
+  "lastUpdate": 1798636615472,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1798,6 +1798,60 @@ window.BENCHMARK_DATA = {
           {
             "name": "LargeRDFBench-File-VoID",
             "value": 2598,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 44295,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "876562a11cd4a7082dded617bc41f60a33d52cc5",
+          "message": "Fix REDUCED and distinct aggregates confusing different terms (#2205)",
+          "timestamp": "2026-12-30T13:52:52+01:00",
+          "tree_id": "06ce20be587daf801a50af8111112037ea879d02",
+          "url": "https://github.com/comunica/comunica/commit/876562a11cd4a7082dded617bc41f60a33d52cc5"
+        },
+        "date": 1798636613709,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3822,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12194,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2555,
             "unit": "requests",
             "extra": "Queries: 23; Excluded: []"
           },
