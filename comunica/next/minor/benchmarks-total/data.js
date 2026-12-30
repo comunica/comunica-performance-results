@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798548228373,
+  "lastUpdate": 1798637408639,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -4202,6 +4202,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 248588.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f458bc87597f7fff5bd506edcac5ed916c217047",
+          "message": "Update rdf-stores to count distinct objects in file sources again (#2204)",
+          "timestamp": "2026-12-30T14:08:00+01:00",
+          "tree_id": "0ddde5a5b754d61782fd3331694afd6d16ad437b",
+          "url": "https://github.com/comunica/comunica/commit/f458bc87597f7fff5bd506edcac5ed916c217047"
+        },
+        "date": 1798637407154,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 185.99999999999994,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 17368.666666666675,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 46.09700000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 64.54899999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1619.212,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 8281,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 213502,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 54696,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 5480,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 6894,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 6314,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 5953,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 1111.6666666666665,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 6782.333333333333,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 66.18299999999999,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 192346,
             "unit": "ms"
           }
         ]
