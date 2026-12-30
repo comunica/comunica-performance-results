@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798639521629,
+  "lastUpdate": 1798641502834,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -4410,6 +4410,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 225694.66666666666,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a9067062aa8f7f80d97e0f30bff224d1b7835efb",
+          "message": "Fix index nested-loop joins ending before they are read (#2201)",
+          "timestamp": "2026-12-30T15:16:29+01:00",
+          "tree_id": "7ac6c3bbb446676479c08036e355e619ee69bdb8",
+          "url": "https://github.com/comunica/comunica/commit/a9067062aa8f7f80d97e0f30bff224d1b7835efb"
+        },
+        "date": 1798641500886,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 172.2,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 16344.33333333333,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 38.447,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 53.085,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1529.6960000000006,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 7187,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 240700,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 51831,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 8667,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 5466,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 6383,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 5209,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 862.6666666666667,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 6673.333333333333,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 67.882,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 182104.33333333328,
             "unit": "ms"
           }
         ]
