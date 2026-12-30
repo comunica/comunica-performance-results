@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798548238233,
+  "lastUpdate": 1798637417804,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -2452,6 +2452,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "WatDiv-HDT-100-HTTP",
             "value": 14374,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f458bc87597f7fff5bd506edcac5ed916c217047",
+          "message": "Update rdf-stores to count distinct objects in file sources again (#2204)",
+          "timestamp": "2026-12-30T14:08:00+01:00",
+          "tree_id": "0ddde5a5b754d61782fd3331694afd6d16ad437b",
+          "url": "https://github.com/comunica/comunica/commit/f458bc87597f7fff5bd506edcac5ed916c217047"
+        },
+        "date": 1798637416253,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 2266,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 2165,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 1016,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 40535,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 14368,
             "unit": "requests",
             "extra": "Queries: 20; Excluded: []"
           }
