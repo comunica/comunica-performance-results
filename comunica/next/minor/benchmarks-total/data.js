@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798637408639,
+  "lastUpdate": 1798639521629,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -4306,6 +4306,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 192346,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c38f82fb09d9350e005968891b20aef867961fce",
+          "message": "Fix bindings not being materialized in FILTERs over variables and functions (#2200)",
+          "timestamp": "2026-12-30T14:43:48+01:00",
+          "tree_id": "7d2c04a882316d8d1fbf5b4ffbbe2ea49eac6089",
+          "url": "https://github.com/comunica/comunica/commit/c38f82fb09d9350e005968891b20aef867961fce"
+        },
+        "date": 1798639519115,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 138,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 16233.333333333334,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 34.571,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 64.344,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1158.1580000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 12098.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 182703,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 47264,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 6451,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 7376,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 7884,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 4316,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 1479.9999999999993,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 5928.000000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 55.243,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 225694.66666666666,
             "unit": "ms"
           }
         ]
