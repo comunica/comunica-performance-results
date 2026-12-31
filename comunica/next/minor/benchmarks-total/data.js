@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798641502834,
+  "lastUpdate": 1798710946295,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks total results": [
@@ -4514,6 +4514,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "Web",
             "value": 182104.33333333328,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3e255ccf4fe2d8646b1e066dfa2c0e1933c9c73a",
+          "message": "Update hdt-js to 0.2.0 (#2207)",
+          "timestamp": "2026-12-31T10:40:44+01:00",
+          "tree_id": "9a62ad24187ae1a20ad418510efff1145bd6ef3f",
+          "url": "https://github.com/comunica/comunica/commit/3e255ccf4fe2d8646b1e066dfa2c0e1933c9c73a"
+        },
+        "date": 1798710944382,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-File",
+            "value": 220.2,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-TPF",
+            "value": 15468.333333333334,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File",
+            "value": 43.65000000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-File-10k",
+            "value": 64.37500000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-TPF",
+            "value": 1261.517,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-File",
+            "value": 8243.5,
+            "unit": "ms"
+          },
+          {
+            "name": "LDBC-SNB-BI-File",
+            "value": 351122,
+            "unit": "ms"
+          },
+          {
+            "name": "Sparqloscope-File",
+            "value": 34517,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 5949,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 8401,
+            "unit": "ms"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 5480,
+            "unit": "ms"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 7363,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100",
+            "value": 924.6666666666669,
+            "unit": "ms"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 6612.000000000001,
+            "unit": "ms"
+          },
+          {
+            "name": "BSBM-HDT-10k",
+            "value": 92.886,
+            "unit": "ms"
+          },
+          {
+            "name": "Web",
+            "value": 146910.33333333334,
             "unit": "ms"
           }
         ]
