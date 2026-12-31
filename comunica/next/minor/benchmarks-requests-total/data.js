@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798641511555,
+  "lastUpdate": 1798710955778,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -2632,6 +2632,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "WatDiv-HDT-100-HTTP",
             "value": 14374,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "rubensworks@users.noreply.github.com",
+            "name": "Ruben Taelman",
+            "username": "rubensworks"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3e255ccf4fe2d8646b1e066dfa2c0e1933c9c73a",
+          "message": "Update hdt-js to 0.2.0 (#2207)",
+          "timestamp": "2026-12-31T10:40:44+01:00",
+          "tree_id": "9a62ad24187ae1a20ad418510efff1145bd6ef3f",
+          "url": "https://github.com/comunica/comunica/commit/3e255ccf4fe2d8646b1e066dfa2c0e1933c9c73a"
+        },
+        "date": 1798710953520,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 2261,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 2160,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 1018,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 40535,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          },
+          {
+            "name": "WatDiv-HDT-100-HTTP",
+            "value": 14368,
             "unit": "requests",
             "extra": "Queries: 20; Excluded: []"
           }
