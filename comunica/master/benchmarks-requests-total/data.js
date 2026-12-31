@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798636615472,
+  "lastUpdate": 1798702642966,
   "repoUrl": "https://github.com/comunica/comunica",
   "entries": {
     "Benchmarks HTTP request total results": [
@@ -1858,6 +1858,60 @@ window.BENCHMARK_DATA = {
           {
             "name": "FedShop-File",
             "value": 44295,
+            "unit": "requests",
+            "extra": "Queries: 12; Excluded: []"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "35114273+jitsedesmet@users.noreply.github.com",
+            "name": "Jitse De Smet",
+            "username": "jitsedesmet"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "29fb39228aaea77c10c94114d8f2392ac838116c",
+          "message": "Optimize SELECT DISTINCT queries with FROM (#2196)",
+          "timestamp": "2026-12-31T08:13:47+01:00",
+          "tree_id": "63a8285dacf53c2d85b17ca8b64caa4a5591543d",
+          "url": "https://github.com/comunica/comunica/commit/29fb39228aaea77c10c94114d8f2392ac838116c"
+        },
+        "date": 1798702641413,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WatDiv-TPF",
+            "value": 128843,
+            "unit": "requests",
+            "extra": "Queries: 20; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File",
+            "value": 3832,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-ASK",
+            "value": 12241,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "LargeRDFBench-File-VoID",
+            "value": 2559,
+            "unit": "requests",
+            "extra": "Queries: 23; Excluded: []"
+          },
+          {
+            "name": "FedShop-File",
+            "value": 44235,
             "unit": "requests",
             "extra": "Queries: 12; Excluded: []"
           }
